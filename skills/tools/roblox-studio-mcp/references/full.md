@@ -134,7 +134,7 @@ Playtest automation works across teleports: during a playtest an agent can telep
 - **Permissions are per person and per game,** set by the user under **MCP > MCP Permissions** (or Assistant **Settings > MCP Permissions**). The client can't enable them itself. Access levels: **Safe**, **Balanced** (the default), **Full access** (scopes that can cost Robux, affect players or publish live) and **Custom**. Each collaborator sets their own. They apply to external MCP clients only, not Assistant.
 - **Live data.** Data store and memory store calls from `execute_luau` also need **Enable Studio Access to API Services** and hit live data. HTTP from scripts needs the network permission plus a domain allowlist.
 - **Permanent effects.** Uploads are permanent and owned by the game's owner. Some scopes aren't available through MCP at all (for example badges, `datastores.control` and legacy scopes); use a normal API key for those (`roblox-cloud`).
-- Load `rbx-open-cloud-usage`, `rbx-permissions` and `rbx-import-asset` before these calls, and treat every write as a release-level action that needs the user's yes (`roblox-collaboration-mode`).
+- Load `rbx-open-cloud-usage`, `rbx-permissions` and `rbx-import-asset` before these calls, and treat every write as a release-level action that needs the user's yes.
 
 ## Studio Test Tools Around MCP
 
@@ -429,7 +429,16 @@ Observed on one or both bridges across several projects; recheck after bridge up
 - **Store assets.** Search results can include paid assets; inserting one fails with a bare "not authorized". In a group-owned place, loading a free store model from MCP returned "not authorized" until the user dragged it in from the Toolbox. Store descriptions aren't reliable about scripts; check the details' script flag and strip scripts and sounds first. Brute-forcing asset id ranges hit HTTP 429 after a few hundred ids; search exact titles.
 - **Version mismatch.** If a Studio MCP plugin updates while its bridge stays older, the bridge reports the plugin disconnected (HTTP 426). Compare versions before debugging further. After one Studio update, Roblox staff advised restarting Studio (once or twice) when MCP reported Studio unreachable (DevForum, 2026-06-04: https://devforum.roblox.com/t/assistant-updates-multiple-chats-and-chat-history/4668130).
 
-Shared-machine rules (ask before focus, input or Play; never disturb a live session; batch playtests) live in `roblox-collaboration-mode`. Generic bug-hunting method lives in `roblox-debugging`.
+### Shared Studio etiquette
+
+The Studio an agent reaches is often the user's own, in use.
+
+- **Ask before taking over the machine.** Bringing Studio to the front, sending simulated keys or clicks and starting or stopping Play take over the user's computer. Ask for that specific run and say how long it takes; a heads-up isn't consent. Without a yes, measure what focus doesn't affect (script time, profiler data, logs) or hand the test to the user. An unfocused Studio throttles its frame rate (`roblox-performance`), so background frame timings are invalid.
+- **Read the session first.** Check play state before running scripts or starting a test; a playtest you didn't start is the user's, so don't stop it. The user may also start playing inside a session you started: look for input you didn't send (an equipped tool, position changes, logs from places you never went).
+- **Hand back clean.** Stop debug sessions you started; zero network simulation; restore time scale, cameras and device simulation; say if anything was left in a debug state.
+- **Batch playtests.** Name the question a playtest answers that reading the code can't, and put every runtime check for a change set into one session.
+
+Generic bug-hunting method lives in `roblox-debugging`.
 
 ## Multiplayer Testing Awareness
 

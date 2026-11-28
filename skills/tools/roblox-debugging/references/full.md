@@ -2,7 +2,7 @@
 
 > **Code in this reference is illustrative. Adapt to your game and verify in Studio before production use.**
 
-This is a method for finding and fixing bugs in Roblox games, for people and for coding agents. Tool mechanics for Studio MCP bridges are in `roblox-studio-mcp`; when someone else's Studio is involved, follow `roblox-collaboration-mode` before touching it. Roblox's own `rbx-debug`, `rbx-perf-profiling` and `rbx-network-simulator` skills (in Studio's Assistant and the official MCP server) cover the current tool procedures; load them when available.
+This is a method for finding and fixing bugs in Roblox games, for people and for coding agents. Tool mechanics for Studio MCP bridges are in `roblox-studio-mcp`; when someone else's Studio is involved, follow its shared-Studio etiquette before touching it. Roblox's own `rbx-debug`, `rbx-perf-profiling` and `rbx-network-simulator` skills (in Studio's Assistant and the official MCP server) cover the current tool procedures; load them when available.
 
 ## 1. The loop
 
@@ -237,7 +237,7 @@ A fix isn't done until it's seen working.
 | Bug only after a while | Leak, state carried across rounds, counters | Passive logger across the session |
 | Lag "sometimes" | Spikes, not steady cost | MicroProfiler, look for tall bars |
 | Agent says "can't reproduce" after many runs | Scripted scenario that can never show the bug | Read the code path first |
-| Numbers look wrong in a shared Studio | Someone else is playing in the same session | Look for input you didn't send (`roblox-collaboration-mode`) |
+| Numbers look wrong in a shared Studio | Someone else is playing in the same session | Look for input you didn't send (`roblox-studio-mcp`) |
 
 ## 14. When Studio itself misbehaves
 

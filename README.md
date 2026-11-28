@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 34 skills:**
+**All 33 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -56,15 +56,14 @@ Installed skills only help if the agent loads them. Many agents pick skills from
 ```markdown
 ## Roblox skills
 Before changing, fixing, reviewing or planning anything in this Roblox project:
-1. Load `roblox-collaboration-mode` first.
-2. Load every `roblox-*` skill that matches the task (for example `roblox-gui` for menus, `roblox-data` for saves, `roblox-networking` for remotes).
-3. Read that skill's `references/full.md` before writing code that depends on its details.
+1. Load every `roblox-*` skill that matches the task (for example `roblox-gui` for menus, `roblox-data` for saves, `roblox-networking` for remotes).
+2. Read that skill's `references/full.md` before writing code that depends on its details.
 Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 ```
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (34)
+## Skills (33)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
@@ -73,7 +72,6 @@ Expand a library to see its skills. The full-repo install includes all four.
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-collaboration-mode` | Peer vs autonomous working mode, risk-scaled initiative, and surfacing uncertainty before domain work |
 | `roblox-luau-core` | Luau syntax, tables, control flow, string patterns, scope, closures, idioms, and language traps |
 | `roblox-luau-types` | Types, generics, narrowing, inference, sealed/unsealed tables, exports, and Roblox-aware typing |
 | `roblox-luau-patterns` | Module boundaries, object lifecycles, signals, scheduling, fallible calls, and cleanup |
