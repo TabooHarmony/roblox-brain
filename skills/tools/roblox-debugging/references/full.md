@@ -53,7 +53,7 @@ Reading the code is often faster than any playtest.
 
 - Trace the exact path: input → client handler → remote → server validation → state change → replication → client display.
 - List candidate causes and what each predicts. Pick the observation that tells them apart.
-- **Feel bugs** (floaty debris, jitter, things that "plop") are usually found by reading. In one project about 15 scripted playtests failed to reproduce a hand-feel bug, while reading the support logic found the cause in minutes (edge and corner contacts counted as support). Playtest only to answer a question the code can't.
+- **Feel bugs** (floaty debris, jitter, things that "plop") are usually found by reading. Repeated scripted playtests can fail to reproduce a hand-feel bug that reading the support logic explains quickly (for example, edge and corner contacts counted as support). Playtest only to answer a question the code can't.
 - When the owner already says a system feels weak, build the fix rather than gathering evidence of how weak it is.
 
 ## 5. Isolate

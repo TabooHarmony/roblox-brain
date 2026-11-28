@@ -466,9 +466,9 @@ These lessons come from first-session tracing in individual projects. Treat the 
 - Count `RenderStepped` frames per window (average and worst second), and read `Stats:GetTotalMemoryUsageMb()` about once a minute.
 - Send through a rate-limited remote, and range-check values on the server before counting them per device type.
 
-**Plan power before a verdict.** State the baseline, the smallest effect that would change the decision, and the sample needed. In one game, the same build's early retention swung between 18% and 41% by hour of day.
+**Plan power before a verdict.** State the baseline, the smallest effect that would change the decision, and the sample needed. The same build's early retention can swing widely by hour of day, so compare arms over the same hours.
 
-- About 350 new players per arm detected a 10-point change; about 1,340 detected 5 points.
+- Halving the effect you need to detect roughly quadruples the players needed per arm.
 - Below that, say "not enough data" (`roblox-growth-design` §2).
 
 **Test the assignment hash.** Plain FNV-1a on a UserId isn't enough: its low bit depends only on how many odd digits the id has, and neighboring ids shared an arm 88% of the time.
@@ -502,7 +502,7 @@ Mirror the same function offline and compare outputs on fixed ids before you shi
 
 **State the comparison base.**
 
-- "Players left after buying X" needs the leave rate after *other* purchases at the same point. In one check, both were 25% within five minutes.
+- "Players left after buying X" needs the leave rate after *other* purchases at the same point. The two rates can turn out the same.
 - Average FPS can be reverse-confounded with session length.
 
 **Check metric definitions.** Write each metric as a precise rule and test it on a hand-checked trace. A second review found an "ever affordable" measure that checked only the last sample, and a reaction time that clamped negative delays to zero.

@@ -278,7 +278,7 @@ These come from about 59 reviewed simulator games and kits, mostly kits, read fr
 
 Prompts that appear before the first reward, or that block movement (such as a full-screen language picker), compete with the core loop. Defer them until after the first payout.
 
-**A fast first action isn't protective by itself.** In one round-based game's first-session traces, players whose first action came within 10 s left quickly more often (28%) than those whose first action came at 30–60 s (10%). What kills a session is dead waiting with nothing to do. Treat second-by-second first-minute scripts as hypotheses to test.
+**A fast first action isn't protective by itself.** In first-session traces, players whose first action came almost at once can still leave quickly more often than players who started later. What kills a session is dead waiting with nothing to do. Treat second-by-second first-minute scripts as hypotheses to test.
 
 **Paid UI timing depends on genre.** Rules that keep paid UI out of the first minutes come from tycoon, RPG, and younger-audience data. Some current physics-sandbox leaders show paid offers from the first second. Pick the timing per genre and test it, and keep prompts on deliberate taps (`roblox-monetization` §8b).
 
