@@ -409,8 +409,8 @@ Measured in one project, or counted across 59 reviewed simulator games and kits.
 
 **Pacing.**
 
-- **Keep cheap early buys.** Removing two cheap post-tutorial purchases doubled the time to the next buys. The share of players with no purchase in ten minutes rose from 15% to 33%, and first-minute leaves rose from 7.4% to 14.3%. After any economy change, check the purchase-gap distribution.
-- **First stage vs. the boredom point.** A dense first stage simulated at 55 minutes and read as "overwhelming", while testers quit a reference game at 28. Aim for about 10 minutes, a few object types, and new ones revealed one at a time.
+- **Keep cheap early buys.** Removing two cheap post-tutorial purchases doubled the time to the next buys. More players went ten minutes without a purchase, and more left in the first minute. After any economy change, check the purchase-gap distribution.
+- **First stage vs. the boredom point.** A dense first stage simulated at 55 minutes and read as "overwhelming", far past the point where testers quit a reference game. Aim for about 10 minutes, a few object types, and new ones revealed one at a time.
 - **Decompose slow stages before buffing damage.** Split a stage's time into hits, hauling, and gates. On one finale, a faster clear saved 0.4 minutes, while fewer, more valuable chunks (same payout) saved 1.8. Check chunks × objects against carry capacity in every late area.
 - **Size bosses by solo hit count.** Hits ≈ effective area ÷ the late tool's effect per hit. One 5,000-square-stud target came to about 800 hits (10 minutes solo), while 700 square studs took about 80 s. Target about a minute solo with the top tool; parties only make it faster.
 - **Give the run currency a finale sink** once the run's tools are bought, gated on the late tool so new players can't starve their tool path.

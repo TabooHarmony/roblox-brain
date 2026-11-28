@@ -501,7 +501,7 @@ A custom on-screen action button (attack, throw, use) replaces a mouse click. Ge
 - **Feedback on the control:** pressed state, cooldown fill and disabled state belong on the button itself, because the player's thumb covers it and the rest of the HUD is out of view.
 - **Hide when it can't act:** unarmed, dead, a window open, a cutscene.
 - **Hold becomes toggle on touch and gamepad.** Hold-to-run gadgets (a drill, a beam) are hard on phones and controllers, where the thumb is also steering. Make the hold a toggle there, keep hold on mouse, and switch off when the gadget leaves the hand. If the trigger was already down when the gadget came out, its release lands in the toggle path; clear the held flag there or the gadget runs forever.
-- **Aim assist for touch and gamepad** should be small, capped and line-of-sight only. Measured in one project: touch players hit at about a third of the desktop rate without assist; a small cone pulling toward the upper body only while aiming or firing, capped in degrees per second with no flick, closed much of that gap. Measure aim error with and without assist, and confirm it never locks through walls. Run assist in a render step bound just before the camera (`roblox-camera`).
+- **Aim assist for touch and gamepad** should be small, capped and line-of-sight only. Without assist, touch players can hit far less often than desktop players; a small cone pulling toward the upper body only while aiming or firing, capped in degrees per second with no flick, closes much of that gap. Measure aim error with and without assist, and confirm it never locks through walls. Run assist in a render step bound just before the camera (`roblox-camera`).
 
 ## Gameplay Input Gating and Cancellation
 

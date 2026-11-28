@@ -46,7 +46,7 @@ Before changing the game, write:
 - Target enrollment with your own criteria (for example, only players with `racesCompleted == 0`). Store the assignment if you need it across sessions.
 - Experiments track D1, D7, playtime, session time, payer conversion, ARPU, and ARPPU regardless of the goal metric. A metric is significant when its confidence interval does not overlap 0%. "Make decision" (or the Open Cloud `:complete` call with a `variantId`) promotes a variant to the default config; completing without a variant falls back to the previous value.
 - Experiments can be created, started or scheduled, monitored, and completed through Open Cloud (`creator-configs-public-api/v1/experimentation`, `universe:read` and `universe:write`). Once started or scheduled, duration, rollout, and variants are immutable.
-- Configs "do nothing unless you use them in code." A code-side fallback such as `snapshot:GetValue("x") or DEFAULT` only applies while the key is absent, so a live key with the same name always wins. Measured in one project: half of a pacing change never reached players because live keys shadowed the new code defaults. Log the effective tuning at server start, diff it against code defaults after every release, and change live keys through the configs draft-then-publish flow.
+- Configs "do nothing unless you use them in code." A code-side fallback such as `snapshot:GetValue("x") or DEFAULT` only applies while the key is absent, so a live key with the same name always wins. Live keys that shadow new code defaults can silently keep part of a pacing change from ever reaching players. Log the effective tuning at server start, diff it against code defaults after every release, and change live keys through the configs draft-then-publish flow.
 
 **Official best practices:** start with a written cause-and-effect hypothesis; skip tests whose MDE is too high (for example over 100%); run the full duration because novelty skews early results; avoid unrelated changes mid-test and simultaneous tests that could interact; read confidence intervals, not only verdicts; weigh results against qualitative feedback and product vision; document decisions.
 
@@ -67,7 +67,7 @@ A small-cohort metric is a measurement with wide uncertainty, not meaningless no
 - Separate **diagnostic evidence** (where players drop, what broke, which cohort differs) from a **keep/kill/pivot verdict**. A small sample can still show that 30 of 40 new players never reached the first reward; it cannot show that the game has no audience.
 - Say "not enough data yet" when the detectable effect is larger than any change you would act on.
 
-Measured in one project: the same build's early retention swung between 18% and 41% by hour of day. About 350 new players per arm detected a 10-point change, and about 1,340 detected 5 points. Ship one change per build below that volume.
+The same build's early retention can swing widely by hour of day, and halving the effect you need to detect roughly quadruples the players needed per arm. Plan the sample before the test, and below that volume ship one change per build.
 
 ### Comparison designs that survive confounds
 
@@ -75,9 +75,9 @@ Measured in one project: the same build's early retention swung between 18% and 
 - **Match time blocks.** If you must compare builds or campaigns, compare the same weekday and time-of-day windows and report the cohort and observation window. Roblox documents weekly seasonality that peaks on Saturday; platform-wide, one dataset ran a Saturday at about 1.7 times a Tuesday, which once got a genre wrongly called dying.
 - **Equal-width bins.** Plot exits in equal-duration intervals before describing a "cliff." A big drop in a wide bin may only reflect more elapsed time.
 - **Fixed-window survivor checks.** To test whether an event protects retention, compare players active at the same window start over the same fixed interval. Otherwise the event looks protective because players had to stay long enough to see it.
-- **Selection bias.** "Players left after buying X" needs a base rate: compare against leaves after other purchases at the same point (in one check both were 25% within five minutes). See `roblox-analytics` for more confounds.
-- **Exposure, not just presence.** Count how many players actually experienced a feature. In one trace set, 93% of new players played alone because reserved friend slots left strangers one open slot; packing servers raised the average from 1.1 to 2.8 players. Total sessions hid that the social design was never seen.
-- **Ad delivery drift.** When most traffic is sponsored, ad delivery can change the audience within an hour with no edit from you. In one case CTR jumped from about 2% to 6% and impressions halved at the same spend, and first-session retention dropped on an unchanged build. Pull hourly ad impressions and clicks (`roblox-cloud`) before calling a build better or worse, and compare builds within the same CTR band.
+- **Selection bias.** "Players left after buying X" needs a base rate: compare against leaves after other purchases at the same point. See `roblox-analytics` for more confounds.
+- **Exposure, not just presence.** Count how many players actually experienced a feature. Reserved friend slots, for example, can leave strangers one open slot so that most new players play alone; packing servers fixes it. Total sessions hid that the social design was never seen.
+- **Ad delivery drift.** When most traffic is sponsored, ad delivery can change the audience within an hour with no edit from you. CTR and impressions can shift sharply at the same spend, and first-session retention can drop on an unchanged build. Pull hourly ad impressions and clicks (`roblox-cloud`) before calling a build better or worse, and compare builds within the same CTR band.
 - **Return from saves.** When dashboard retention lags or is too coarse for a small cohort, compare each traced new player's saved last-seen time with their first join to compute same-week D1/D7 per acquisition cohort, then reconcile with the dashboard once it fills in.
 
 ### What reference evidence can and cannot prove
@@ -185,7 +185,7 @@ Roblox points to core loop, first-time user experience, and performance. Hypothe
 
 - Funnel every tutorial step, then fix the exact drop-off step rather than redesigning the flow.
 - "Show, don't tell" is a strong default for younger audiences; keep required text brief and contextual.
-- Give a concrete reason to return tomorrow: a crop that finishes growing, an escalating reward, a friend's base. Put it where players actually are. Measured in one game: a daily reward claimable only at one hub station was claimed by 4–6% of new players because 87% never returned to that hub after their first visit. Measure how many players ever see the return reason.
+- Give a concrete reason to return tomorrow: a crop that finishes growing, an escalating reward, a friend's base. Put it where players actually are. A daily reward claimable only at one hub station goes mostly unclaimed when most new players never return to that hub after their first visit. Measure how many players ever see the return reason.
 
 ### Retention changes without a release
 
@@ -262,7 +262,7 @@ Study top games for *why* their onboarding and social choices work, and copy fun
 - Match ideas to the team's history; solo devs start simple.
 - Build only the core loop, make it satisfying, and test with people who already like that niche.
 - Release fast and update often; the team should enjoy playing it.
-- When the first test with real strangers keeps sliding behind new prerequisites (finished UI, lobby, monetization, a better map), name the slide and make the test the next step. One project ran 13 days and 7 maps with zero strangers because one person's screenshot judgments gated everything. Tell a look complaint apart from a verdict on the game, and check any pivot against earlier decisions that ended the same format.
+- When the first test with real strangers keeps sliding behind new prerequisites (finished UI, lobby, monetization, a better map), name the slide and make the test the next step. Otherwise weeks of map rework can pass with no stranger ever playing, because one person's screenshot judgments gate everything. Tell a look complaint apart from a verdict on the game, and check any pivot against earlier decisions that ended the same format.
 - YouTube-driven traffic inflates session time (viewers already learned the game); judge platform growth from Home cohorts.
 
 ### Commissioned work and rights

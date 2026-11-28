@@ -291,7 +291,7 @@ Teardowns of 59 simulator games and kits found the same defects again and again.
 
 **Server-wide paid effects.** Of the 59 reviewed games, 23 sold one. The pro-social form is a timed luck or XP boost (often 15 minutes) that helps everyone in the server and names the buyer. Avoid selling disruption to other players, such as a paid "nuke" or a lethal hazard, and keep paid effects out of competitive rounds (`roblox-player-psychology`).
 
-**Prompt placement (measured in one game).** Prompts that opened when a player tried something, such as equipping a locked item at a stand, were closed by reflex. Over three days, 647 prompts closed a median 1.7 s after opening, with no sales. Open a Robux prompt only from a deliberate priced button, and give the "try" action a preview. Log the time from prompt to close per placement.
+**Prompt placement.** Prompts that opened when a player tried something, such as equipping a locked item at a stand, were closed by reflex. Those prompts closed within seconds and sold nothing. Open a Robux prompt only from a deliberate priced button, and give the "try" action a preview. Log the time from prompt to close per placement.
 
 Where offers appeared across the same 59 reviews (counts overlap, and prevalence isn't conversion):
 
