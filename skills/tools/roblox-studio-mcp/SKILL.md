@@ -18,7 +18,7 @@ sources:
 
 ## When to Load
 
-Studio MCP work: scripts, scenes, assets, playtests, captures, input, Open Cloud through Studio. Skip for standalone code generation. Shared-machine rules: `roblox-collaboration-mode`; bug-hunt method: `roblox-debugging`.
+Studio MCP work: scripts, scenes, assets, playtests, captures, input, Open Cloud through Studio. Skip for standalone code generation. On a shared Studio, ask before focus, input or Play; bug-hunt method: `roblox-debugging`.
 
 ## Quick Reference
 

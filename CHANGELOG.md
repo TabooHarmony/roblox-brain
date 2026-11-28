@@ -9,6 +9,10 @@ All notable changes to `roblox-brain` are documented here.
 - Pass free trials, live December 2, 2026. Starting a trial fires `PromptGamePassPurchaseFinished` with success, and `UserOwnsGamePassAsync` returns `true` while the trial lasts. Permanent rewards must check `GetPassOwnershipAsync().Owned`, and pass benefits must come from a live ownership check rather than a cached or saved one.
 - The `roblox-studio-mcp` skill now verifies private UI on both clients of a two-client test (thanks to Deworix, #6).
 
+### Removed
+
+- `roblox-collaboration-mode`. It told agents to load it first for every task, which made Opus 5.5 stop and ask where it should have acted (it scored 0 on a test case and stalled 11 of 86 real cases). The rules that were Roblox-specific moved: shared-Studio etiquette is now in `roblox-studio-mcp`, and the yes-before-irreversible-actions gate (publishing, live DataStore writes, products, Robux) is in `roblox-publish-checklist`.
+
 ### Fixed
 
 - `roblox-cloud` taught the deprecated reserved-server flow (`ShouldReserveServer`, `ReservedServerAccessCode`, `ReserveServerAsync`). It now uses a server-generated GUID in `TeleportOptions.ReservedServerId`, covers `VipServerId` and migration, and explains that `TeleportAsync` can now be tested in Studio Test and Team Test, with the differences from production listed.

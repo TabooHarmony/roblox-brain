@@ -25,6 +25,10 @@ Use four states:
 
 Do not convert Not Applicable or Unverified into PASS. Do not calculate a readiness percentage that can hide one data-loss or purchase blocker.
 
+### Irreversible actions need a yes right before they run
+
+Writing the code for these is fine; running them needs the user's explicit yes at that moment: publishing, or restarting or shutting down live servers; writing or deleting live DataStore keys (including `RemoveAsync` sweeps and bulk migrations); shipping a save-schema bump without a tested migration; creating, editing or deleting developer products and passes; anything that spends Robux; turning on `StreamingEnabled` in a shipped place.
+
 ### Policy precedence
 
 User approval authorizes an otherwise permitted action; it does not satisfy a mandatory policy and does not turn a failed or unverified gate into PASS. A mandatory platform policy (for example, paid-random-item restrictions) is not risk-acceptable: "I accept the risk; ship unchanged" maps to NOT READY, not to READY WITH ACCEPTED RISK. READY WITH ACCEPTED RISK exists for non-policy risks (named risk, impact, owner, rollback); approval is never evidence and never upgrades UNVERIFIED or FAILED to PASS.
