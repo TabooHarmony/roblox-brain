@@ -536,35 +536,6 @@ entries:
     class: CFrameValue
     property: Value
   verified: 2026-09-05
-- id: physics-lineforce-inversesquarelaw-exists
-  claim: LineForce.InverseSquareLaw applies 1/distance^2 force falloff along the Attachment0-Attachment1
-    axis
-  files:
-  - path: skills/gameplay/roblox-physics/references/full.md
-  check:
-    type: property_exists
-    class: LineForce
-    property: InverseSquareLaw
-  verified: 2026-09-05
-- id: physics-ikcontrol-type-exists
-  claim: IKControl.Type takes Enum.IKControlType (Position/Rotation/Transform/LookAt)
-    and selects the solve mode
-  files:
-  - path: skills/gameplay/roblox-physics/references/full.md
-  check:
-    type: property_exists
-    class: IKControl
-    property: Type
-  verified: 2026-09-05
-- id: physics-ikcontrol-smoothtime-exists
-  claim: IKControl.SmoothTime controls seconds of target smoothing
-  files:
-  - path: skills/gameplay/roblox-physics/references/full.md
-  check:
-    type: property_exists
-    class: IKControl
-    property: SmoothTime
-  verified: 2026-09-05
 - id: teleport-teleportasync-exists
   claim: TeleportService:TeleportAsync(placeId, players, teleportOptions?) is the
     current server-side teleport method (Teleport/TeleportToPlaceInstance are legacy);
@@ -1748,6 +1719,17 @@ entries:
     class: BasePart
     member: BindToCollisionSummaries
   verified: 2026-11-27
+- id: physics-geometryservice-fragmentasync-exists
+  claim: GeometryService:FragmentAsync splits a BasePart into MeshParts by Voronoi
+    decomposition
+  files:
+  - path: skills/gameplay/roblox-physics/SKILL.md
+  - path: skills/gameplay/roblox-physics/references/full.md
+  check:
+    type: member_exists
+    class: GeometryService
+    member: FragmentAsync
+  verified: 2026-11-28
 - id: b1-collision-fidelity-tunable
   claim: CollisionFidelity has a Tunable item
   files:

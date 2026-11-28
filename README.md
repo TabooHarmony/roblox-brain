@@ -92,7 +92,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | Skill | Covers |
 | :-- | :-- |
 | `roblox-building` | Geometry, maps, props, generated assets, and build verification |
-| `roblox-physics` | Constraints, vehicles, ragdolls, projectiles, and network ownership |
+| `roblox-physics` | Ragdoll, ownership, raycast and contact-cost traps, with a fix checklist |
 | `roblox-npc-ai` | Pathfinding, state machines, detection, spawning, and network ownership |
 | `roblox-camera` | Camera types, CFrame math, custom controllers, cutscenes, and screen shake |
 | `roblox-input` | Keyboard, mouse, gamepad, touch, and action binding |
