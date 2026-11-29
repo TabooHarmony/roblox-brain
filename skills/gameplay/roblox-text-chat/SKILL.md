@@ -21,7 +21,7 @@ sources:
 
 ## When to Load
 
-Any player-to-player text: chat windows, channels, commands, bubbles, presets, and editable text others can see (signs, names, boards). Remote validation: `roblox-networking`; abuse paths: `roblox-security`; chat UI placement: `roblox-gui`.
+Any player-to-player text: chat windows, channels, commands, bubbles, presets, and editable text others can see (signs, names, boards). Remote validation: `roblox-networking`; abuse paths: `roblox-security`; chat UI placement: `roblox-ui`.
 
 ## Quick Reference
 

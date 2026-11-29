@@ -19,7 +19,7 @@
 | | Library | Skills | For |
 | :-- | :-- | --: | :-- |
 | 🧱 | **Core** | 10 | Luau, architecture, networking, security, data, performance |
-| 🎮 | **Gameplay** | 12 | Building, physics, NPCs, camera, input, GUI, and presentation |
+| 🎮 | **Gameplay** | 11 | Building, physics, NPCs, camera, input, UI, and presentation |
 | 🎨 | **Design** | 6 | Game design, player behavior, growth, analytics, monetization |
 | 🛠️ | **Tools** | 6 | Studio MCP, project tooling, Open Cloud, publishing |
 
@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 32 skills:**
+**All 31 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -56,14 +56,14 @@ Installed skills only help if the agent loads them. Many agents pick skills from
 ```markdown
 ## Roblox skills
 Before changing, fixing, reviewing or planning anything in this Roblox project:
-1. Load every `roblox-*` skill that matches the task (for example `roblox-gui` for menus, `roblox-data` for saves, `roblox-networking` for remotes).
+1. Load every `roblox-*` skill that matches the task (for example `roblox-ui` for menus, `roblox-data` for saves, `roblox-networking` for remotes).
 2. Read the whole `SKILL.md`, and any `references/` file it points to for the part you are working on.
 Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 ```
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (32)
+## Skills (31)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
@@ -85,7 +85,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 </details>
 
 <details>
-<summary><strong>🎮 Gameplay</strong> · 12 skills · What players see and do</summary>
+<summary><strong>🎮 Gameplay</strong> · 11 skills · What players see and do</summary>
 
 | Skill | Covers |
 | :-- | :-- |
@@ -94,8 +94,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | `roblox-npc-ai` | Pathfinding, state machines, detection, spawning, and network ownership |
 | `roblox-camera` | Camera types, CFrame math, custom controllers, cutscenes, and screen shake |
 | `roblox-input` | Keyboard, mouse, gamepad, touch, and action binding |
-| `roblox-gui` | UI layout: containers, scale, safe areas, mobile-first, console and TV, gamepad focus, cross-device checks |
-| `roblox-gui-components` | Menus, shops, dialogs, HUD widgets, text entry, lists, UI effects, reactive UI, and open/close lifecycle |
+| `roblox-ui` | UI traps: safe areas and canvas measurement, scaling, clipping and CanvasGroup, gamepad focus, console/TV, orientation, backpack limits, UI API quirks |
 | `roblox-animation-vfx` | Animations, particles, beams, trails, tweens, and camera feedback |
 | `roblox-lighting` | Lighting, atmosphere, post-processing, and day/night cycles |
 | `roblox-audio` | SoundService, spatial audio, music systems, and SFX |

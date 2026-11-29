@@ -113,7 +113,7 @@ Reject a bad translation by setting `GuiBase2d.AutoLocalize = false` on that ima
 
 - **Text-to-speech:** `AudioTextToSpeech.AutoLocalize` defaults to `true`, translating `Text` and routing to a matching voice in its supported languages (`roblox-audio`). Turn it off for names or lines that must stay verbatim.
 - **Chat:** `TextChatService.ChatTranslationEnabled` controls chat translation; Quick Words are entered in English and auto-translated after review (`roblox-text-chat`).
-- **Translated text can grow.** Size text containers for the longest supported language and test with the locale switched (`roblox-gui`).
+- **Translated text can grow.** Size text containers for the longest supported language and test with the locale switched (`roblox-ui`).
 
 ## Manual Translation
 

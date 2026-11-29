@@ -275,7 +275,7 @@ entries:
 - id: ui-design-core-ui-safe-insets-exists
   claim: Enum.ScreenInsets.CoreUISafeInsets exists
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: enum_item_exists
     enum: ScreenInsets
@@ -301,19 +301,10 @@ entries:
     class: MarketplaceService
     member: BindReceiptHandler
   verified: 2026-07-26
-- id: ui-design-reduced-motion-enabled-exists
-  claim: GuiService.ReducedMotionEnabled exposes the player's reduced-motion preference
-  files:
-  - path: skills/gameplay/roblox-gui/references/full.md
-  check:
-    type: property_exists
-    class: GuiService
-    property: ReducedMotionEnabled
-  verified: 2026-07-26
 - id: ui-design-screen-insets-property-exists
   claim: ScreenGui.ScreenInsets accepts Enum.ScreenInsets values
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: ScreenGui
@@ -449,45 +440,6 @@ entries:
     type: member_exists
     class: UIDragDetector
     member: DragContinue
-  verified: 2026-09-05
-- id: gui-uipagelayout-jumptopage
-  claim: UIPageLayout.JumpTo exists (page-step methods are Next/Previous; 'JumpToPage'
-    is not a real member)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: member_exists
-    class: UIPageLayout
-    member: JumpTo
-  verified: 2026-09-05
-- id: gui-selectionbox-adornee
-  claim: SelectionBox.Adornee is inherited from InstanceAdornment (defined there,
-    not on SelectionBox itself)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: property_exists
-    class: InstanceAdornment
-    property: Adornee
-  verified: 2026-09-05
-- id: gui-decal-texture
-  claim: Decal.Texture exists (ContentId; deprecated in favor of ColorMap/ColorMapContent)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: property_exists
-    class: Decal
-    property: Texture
-  verified: 2026-09-05
-- id: gui-videoplayer-video
-  claim: VideoPlayer.VideoContent exists (Content); VideoPlayer has no 'Video' property
-    (that is VideoFrame)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: property_exists
-    class: VideoPlayer
-    property: VideoContent
   verified: 2026-09-05
 - id: npc-humanoid-applydescription-exists
   claim: Humanoid:ApplyDescription(description) applies avatar appearance at runtime
@@ -690,7 +642,7 @@ entries:
   claim: UIFlexItem children control flex layout through FlexMode, GrowRatio, ShrinkRatio,
     and ItemLineAlignment
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles:
   - UIFlexItem
   check:
@@ -702,7 +654,7 @@ entries:
   claim: UIListLayout gains UIListLayout.HorizontalFlex and UIListLayout.VerticalFlex
     for flex-based list layout
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles:
   - HorizontalFlex
   check:
@@ -930,7 +882,7 @@ entries:
 - id: gui-mobile-submit
   claim: TextBox.ReturnPressedFromOnScreenKeyboard supports the documented workflow
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles: [ReturnPressedFromOnScreenKeyboard]
   check:
     type: member_exists
@@ -940,7 +892,7 @@ entries:
 - id: gui-grid-layout
   claim: UIGridLayout.FillDirectionMaxCells supports the documented workflow
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles: [FillDirectionMaxCells]
   check:
     type: member_exists
@@ -967,16 +919,6 @@ entries:
     class: ChangeHistoryService
     member: TryBeginRecording
   verified: 2026-10-04
-- id: gui-legacy-position-tween-deprecated
-  claim: GuiObject.TweenPosition is deprecated in favor of TweenService
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: method_deprecation_status
-    class: GuiObject
-    member: TweenPosition
-    expected: deprecated
-  verified: 2026-10-04
 - id: preferred-input-enum
   claim: UserInputService.PreferredInput uses Enum.PreferredInput (Touch, Gamepad, KeyboardAndMouse)
   files:
@@ -992,7 +934,7 @@ entries:
 - id: guiservice-tenfoot-deprecated
   claim: GuiService:IsTenFootInterface is deprecated in favor of ViewportDisplaySize
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: method_deprecation_status
     class: GuiService
@@ -1002,8 +944,7 @@ entries:
 - id: guiservice-viewport-display-size
   claim: GuiService.ViewportDisplaySize decides large-display (TV) layout
   files:
-  - path: skills/gameplay/roblox-gui/SKILL.md
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: GuiService
@@ -1012,8 +953,7 @@ entries:
 - id: screeninsets-coreui-safe
   claim: Enum.ScreenInsets.CoreUISafeInsets is the safe area for interactive UI
   files:
-  - path: skills/gameplay/roblox-gui/SKILL.md
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: enum_item_exists
     enum: ScreenInsets
@@ -1022,12 +962,24 @@ entries:
 - id: guiservice-topbar-inset
   claim: GuiService.TopbarInset is the dynamic free strip in the top bar
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: GuiService
     property: TopbarInset
   verified: 2026-10-14
+- id: startergui-screenorientation-exists
+  claim: StarterGui.ScreenOrientation sets mobile orientation on join; PlayerGui.ScreenOrientation changes it for a player already in
+  files:
+  - path: skills/gameplay/roblox-ui/SKILL.md
+  teaching_needles:
+  - StarterGui.ScreenOrientation
+  - PlayerGui.ScreenOrientation
+  check:
+    type: property_exists
+    class: StarterGui
+    property: ScreenOrientation
+  verified: 2026-11-28
 - id: guiservice-menu-is-open
   claim: GuiService.MenuIsOpen reports an open Roblox core menu for gameplay gating
   files:
@@ -1041,8 +993,7 @@ entries:
 - id: guibase2d-selection-group
   claim: GuiBase2d.SelectionGroup bounds gamepad selection with SelectionBehavior
   files:
-  - path: skills/gameplay/roblox-gui/SKILL.md
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: GuiBase2d
@@ -1141,7 +1092,7 @@ entries:
 - id: b2-gui-clips-rotation-rollout
   claim: StarterGui.ClipsDescendantsSupportsRotation controls clipping of rotated descendants
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: StarterGui
@@ -1150,7 +1101,7 @@ entries:
 - id: b2-gui-preloadasync-contentidlist
   claim: ContentProvider:PreloadAsync takes a contentIdList array
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: method_parameter_type
     class: ContentProvider
@@ -1161,7 +1112,7 @@ entries:
 - id: b2-gui-navigation-direction
   claim: GuiNavigationDirection includes Forward and Backward
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles:
   - GuiNavigationDirection
   check:
@@ -1172,8 +1123,7 @@ entries:
 - id: b2-components-uigradient-type
   claim: UIGradient.Type selects the gradient shape
   files:
-  - path: skills/gameplay/roblox-gui-components/SKILL.md
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: UIGradient
@@ -1182,8 +1132,7 @@ entries:
 - id: b2-components-uigradient-tilemode
   claim: UIGradient.TileMode sets Clamp, Repeat or Mirror tiling
   files:
-  - path: skills/gameplay/roblox-gui-components/SKILL.md
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: UIGradient
@@ -1192,7 +1141,7 @@ entries:
 - id: b2-components-gradienttype-elliptical
   claim: GradientType has an Elliptical item
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: enum_item_exists
     enum: GradientType
@@ -1201,7 +1150,7 @@ entries:
 - id: b2-components-particleemitter2d-emissionmode
   claim: ParticleEmitter2D.EmissionMode selects Point or BoundingBox emission
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: ParticleEmitter2D
@@ -1210,7 +1159,7 @@ entries:
 - id: b2-components-particleemitter2d-timescale
   claim: ParticleEmitter2D.TimeScale slows or freezes UI particles
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: ParticleEmitter2D
