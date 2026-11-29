@@ -199,7 +199,6 @@ entries:
   claim: Workspace.StreamingEnabled exists (ReadOnly, set in Studio)
   files:
   - path: skills/core/roblox-performance/SKILL.md
-  - path: skills/core/roblox-performance/references/full.md
   check:
     type: property_exists
     class: Workspace
@@ -209,7 +208,6 @@ entries:
   claim: Workspace.StreamingIntegrityMode replaces removed StreamingPauseMode guidance
   files:
   - path: skills/core/roblox-performance/SKILL.md
-  - path: skills/core/roblox-performance/references/full.md
   check:
     type: property_has_capability
     class: Workspace
@@ -220,7 +218,7 @@ entries:
   claim: Workspace.PredictiveStreamingMode is set from Studio, plugins, or Open Cloud
     Luau execution, not by runtime game scripts
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   teaching_needles:
   - PredictiveStreamingMode
   - PluginOrOpenCloud
@@ -754,7 +752,6 @@ entries:
     for custom MicroProfiler labels and Developer Console memory categories
   files:
   - path: skills/core/roblox-performance/SKILL.md
-  - path: skills/core/roblox-performance/references/full.md
   teaching_needles:
   - debug.profilebegin
   - debug.profileend
@@ -799,7 +796,7 @@ entries:
 - id: performance-actor-parallel-message-binding
   claim: Actor.BindToMessageParallel runs the worker callback in parallel
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   teaching_needles: [BindToMessageParallel]
   check:
     type: member_exists
@@ -1134,7 +1131,7 @@ entries:
   claim: Workspace.PlayerCharacterDestroyBehavior controls automatic destruction of old
     characters and departed Player objects
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: property_exists
     class: Workspace
@@ -1666,7 +1663,7 @@ entries:
 - id: b1-player-frustum-streaming
   claim: Player.FrustumStreaming controls frustum-based streaming per player
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: property_exists
     class: Player
@@ -1675,7 +1672,7 @@ entries:
 - id: b1-frustum-streaming-mode-automatic
   claim: FrustumStreamingMode has an Automatic item
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   teaching_needles:
   - FrustumStreaming
   check:
@@ -1686,7 +1683,7 @@ entries:
 - id: b1-workspace-predictive-streaming-mode
   claim: Workspace.PredictiveStreamingMode exists
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: property_exists
     class: Workspace
@@ -1695,7 +1692,7 @@ entries:
 - id: b1-model-level-of-detail-slim
   claim: ModelLevelOfDetail has a SLIM item
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: enum_item_exists
     enum: ModelLevelOfDetail
@@ -1704,7 +1701,7 @@ entries:
 - id: b1-datamodel-server-low-memory-warning
   claim: DataModel.ServerLowMemoryWarning fires when the server runs low on memory
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: member_exists
     class: DataModel
@@ -2002,7 +1999,7 @@ entries:
 - id: b1-player-request-stream-around-async
   claim: Player:RequestStreamAroundAsync pre-streams an area
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: member_exists
     class: Player
