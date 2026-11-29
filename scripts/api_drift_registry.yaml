@@ -156,8 +156,7 @@ entries:
 - id: localization-formatbykey-exists
   claim: Translator:FormatByKey exists (FormatTranslate does NOT)
   files:
-  - path: skills/gameplay/roblox-localization/SKILL.md
-  - path: skills/gameplay/roblox-localization/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: Translator
@@ -166,7 +165,7 @@ entries:
 - id: localization-autolocalize-exists
   claim: GuiBase2d.AutoLocalize must be true for auto-translation
   files:
-  - path: skills/gameplay/roblox-localization/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: property_exists
     class: GuiBase2d
@@ -1126,7 +1125,6 @@ entries:
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
   - path: skills/gameplay/roblox-audio/references/full.md
-  - path: skills/gameplay/roblox-localization/references/full.md
   check:
     type: property_exists
     class: AudioTextToSpeech
@@ -1155,7 +1153,7 @@ entries:
 - id: b2-textchat-platform-integrated-security
   claim: TextChatService.PlatformIntegratedChat is not script-writable
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: property_write_security
     class: TextChatService
@@ -1165,7 +1163,7 @@ entries:
 - id: b2-textchat-channel-window-target
   claim: TextChannelWindow.Target binds the window to one TextChannel
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   teaching_needles:
   - TextChannelWindow
   check:
@@ -1173,19 +1171,10 @@ entries:
     class: TextChannelWindow
     property: Target
   verified: 2026-11-27
-- id: b2-textchat-matchmode-wholeword
-  claim: TextChatCommandMatchMode has a WholeWord item
-  files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
-  check:
-    type: enum_item_exists
-    enum: TextChatCommandMatchMode
-    item: WholeWord
-  verified: 2026-11-27
 - id: b2-textchat-direct-chat-requester
   claim: TextChannel:SetDirectChatRequester marks direct chat channels
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: TextChannel
@@ -1194,7 +1183,7 @@ entries:
 - id: b2-textchat-chat-groups
   claim: TextChatService:GetChatGroupsAsync returns chat group ids
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: TextChatService
@@ -1203,7 +1192,7 @@ entries:
 - id: b2-textfilter-broadcast
   claim: TextFilterResult:GetNonChatStringForBroadcastAsync filters text everyone sees
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: TextFilterResult
@@ -1252,7 +1241,7 @@ entries:
 - id: b2-localization-guibase2d-autolocalize
   claim: GuiBase2d.AutoLocalize opts an image or text out of translation
   files:
-  - path: skills/gameplay/roblox-localization/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: property_exists
     class: GuiBase2d

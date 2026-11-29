@@ -19,7 +19,7 @@
 | | Library | Skills | For |
 | :-- | :-- | --: | :-- |
 | 🧱 | **Core** | 6 | Luau, architecture, networking, security, data, performance |
-| 🎮 | **Gameplay** | 10 | World building and lighting, physics, NPCs, camera, input, UI, and presentation |
+| 🎮 | **Gameplay** | 9 | World building and lighting, physics, NPCs, camera, input, UI, and presentation |
 | 🎨 | **Design** | 5 | Game design, player behavior, growth, analytics, monetization |
 | 🛠️ | **Tools** | 6 | Studio MCP, project tooling, Open Cloud, publishing |
 
@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 27 skills:**
+**All 26 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -63,7 +63,7 @@ Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (27)
+## Skills (26)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
@@ -82,7 +82,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 </details>
 
 <details>
-<summary><strong>🎮 Gameplay</strong> · 10 skills · What players see and do</summary>
+<summary><strong>🎮 Gameplay</strong> · 9 skills · What players see and do</summary>
 
 | Skill | Covers |
 | :-- | :-- |
@@ -94,8 +94,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | `roblox-ui` | UI traps: safe areas and canvas measurement, scaling, clipping and CanvasGroup, gamepad focus, console/TV, orientation, backpack limits, UI API quirks |
 | `roblox-animation-vfx` | Animations, particles, beams, trails, tweens, and camera feedback |
 | `roblox-audio` | SoundService, spatial audio, music systems, and SFX |
-| `roblox-localization` | Translation tables, locale handling, and auto-translation |
-| `roblox-text-chat` | TextChatService channels, commands, bubble chat, filtering, platform-integrated chat, and legacy migration |
+| `roblox-text` | Text traps: filtering and `####`, player-written text, chat compliance and delivery, platform-integrated chat, translation capture and parameters |
 
 </details>
 
