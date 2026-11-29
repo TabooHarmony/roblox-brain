@@ -255,7 +255,7 @@ end)
 
 | Tool | What it is | Notes |
 |---|---|---|
-| Lune | A standalone Luau runtime with file, process, and `roblox` libraries | Runs pure modules and place-file scripts in CI with no Studio. Quirks: `roblox-tooling` §1g |
+| Lune | A standalone Luau runtime with file, process, and `roblox` libraries | Runs pure modules and place-file scripts in CI with no Studio. Quirks: `roblox-tooling` §5 |
 | Jest Lua | A Lua port of Jest (`describe`, `it`, `expect`), maintained under jsdotlua | Rich matchers, mocks, and snapshots. Runs in Roblox or a runner |
 | TestEZ | Roblox's older BDD framework (`describe`, `it`, `expect`) | Archived. Keep it where a project already uses it; prefer the native framework or Jest Lua for new work |
 
@@ -294,7 +294,7 @@ Lune's `require` resolves paths relative to the script. Packages that call `game
 
 - Engine tests need a running playtest. Start play, run the runner on the Server DataModel, and read the printed summary or return the counts.
 - Edit-mode execution can't run `TestService` (it's disabled there), but it can `require` pure modules.
-- Studio caches `require` results in Edit mode, so require a clone to pick up edits (`roblox-tooling` §1g).
+- Studio caches `require` results in Edit mode, so require a clone to pick up edits (`roblox-tooling` §5).
 
 **Built-in `rbx-unit-test` skill.** Studio's Assistant ships a unit-test skill. It:
 
@@ -304,7 +304,7 @@ Lune's `require` resolves paths relative to the script. Packages that call `game
 
 Load it when the host offers it, and follow the project's existing framework.
 
-**Read live state before trusting a pass.** A sync tool can stop applying edits silently, so a green run may be testing old code. Before a measured run, read back a value you just changed from the running peer (`roblox-tooling` §1g).
+**Read live state before trusting a pass.** A sync tool can stop applying edits silently, so a green run may be testing old code. Before a measured run, read back a value you just changed from the running peer (`roblox-tooling` traps).
 
 ## 6. CI with Open Cloud Luau Execution (official)
 
@@ -348,7 +348,7 @@ The CI job:
 3. Polls the task until it finishes.
 4. Fails the build unless `failed == 0` and `passed > 0`.
 
-Gate on parsed counts, not exit codes or log text (`roblox-tooling` §9). Keep the API key in CI secrets with only the scopes above (`roblox-cloud`).
+Gate on parsed counts, not exit codes or log text (`roblox-tooling` §4). Keep the API key in CI secrets with only the scopes above (`roblox-cloud`).
 
 ## 7. Multi-client playtests
 
