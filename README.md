@@ -104,7 +104,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | Skill | Covers |
 | :-- | :-- |
 | `roblox-growth` | Home recommendations, dashboard stats, the Kids & Select gate, experiments, ads, thumbnails, and LiveOps |
-| `roblox-analytics` | Custom events, economy tracking, funnels, first-session traces, and event taxonomy |
+| `roblox-analytics` | AnalyticsService economy, funnel, Journeys and custom events: limits, custom fields, dashboard traps |
 | `roblox-monetization` | Passes and free trials, Developer Product receipts, subscriptions, paid random items and policy, social-reward limits |
 
 </details>
