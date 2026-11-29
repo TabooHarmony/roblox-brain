@@ -11,7 +11,9 @@ limits, recent changes and a review checklist. 33 skills became 23, and about 1.
 Why: in the 2026-11 probe (86 real cases mined from game projects, Opus 5.5 with and without the skills), the old
 long references made answers broad and hedged, and facts left in an unread `references/full.md` were missed. On the
 first re-test the cut skills scored 95 against 76 for the old ones and 86 with no skills; later cuts were checked on
-held-out cases their cutter never saw.
+held-out cases their cutter never saw. Final check on all 85 graded cases (item score / cases fully passed): no skills
+78 / 52%, v2 83 / 61%, v3 90 / 79%. On the 18 held-out cases, run three times each, v3 and v2 tie (81 vs 79,
+90% interval -5 to +9 points) while v3 answers cost about 27% less and take about half the turns.
 
 ### Breaking: renamed, merged and removed skills
 
