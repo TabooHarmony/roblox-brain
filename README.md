@@ -123,7 +123,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-studio-mcp` | Studio MCP capabilities, reliability, building, and testing workflows |
+| `roblox-studio-mcp` | The built-in Studio MCP: setup, every tool, playtests, AI generation, Open Cloud without an API key |
 | `roblox-tooling` | External third-party tooling such as Rojo, Wally, Selene, StyLua, Lune, Aftman, and CI |
 | `roblox-testing` | Testable code, the native TestService framework, Jest Lua and Lune, multi-client playtests, and CI tests |
 | `roblox-cloud` | Open Cloud REST APIs, API keys, OAuth, webhooks, and token lifecycle |
@@ -145,7 +145,12 @@ The guidance draws on Roblox Creator Hub documentation, compatible external tool
 
 ## Studio connection
 
-For agents working directly in Studio, the open source [robloxstudio-mcp](https://github.com/Chrrxs/robloxstudio-mcp) provides enhanced capabilities such as runtime debugging, multiplayer playtests, profiling, and per-instance routing. The built-in, proprietary [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) is also compatible with this skill library.
+Connect your agent to Studio with the **[Roblox Studio MCP server](https://create.roblox.com/docs/studio/mcp)** that ships with Studio. There's nothing to install:
+
+1. In Studio, open **Assistant -> … -> Manage MCP Servers** and turn on **Enable Studio as MCP server**.
+2. Under **Quick connect**, turn on your client (Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code or Antigravity).
+
+Your agent can then read and edit scripts, explore the game tree, run Luau, playtest, take screenshots and video, simulate input, generate meshes, textures, scenes and animations, and insert assets. With `open_cloud_invoke` it can also upload assets and create developer products and game passes [without an API key](https://create.roblox.com/docs/studio/mcp-open-cloud). You choose which permissions it gets for each game. `roblox-studio-mcp` covers the tools, the traps and the permission model.
 
 ## Contributing
 

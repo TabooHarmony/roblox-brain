@@ -21,9 +21,9 @@ sources:
 
 ## When to Load
 
-Frame time, memory, crashes, load time or streaming. Physics contacts and debris: `roblox-physics`. Pooling and cleanup patterns: `roblox-luau-patterns`.
+Frame time, memory, crashes, load time or streaming. With the Studio MCP, also load `rbx-perf-profiling` / `rbx-scene-analysis`. Physics contacts: `roblox-physics`. Pooling and cleanup patterns: `roblox-luau-patterns`.
 
-"Field-measured" = measured in one of the owner's projects; verify on your content.
+"Field-measured" = measured in one of the owner's projects; verify yours.
 
 ## Traps (symptom -> cause -> fix)
 
