@@ -37,7 +37,7 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 - "My ads boosted my Home ranking" / "ads hurt it" -> neither: Home ranking (RFY) uses only users acquired organically from Home recommendations; ads, search, friends and socials feed only retrieval. Ad traffic is a seed cohort, not a ranking fix (§1).
 - Ad spend/impressions/clicks "not in any API" -> they are: Analytics Query API `SponsoredAdsClicks`, `SponsoredAdsImpressions`, `SponsoredAdsSpendUsd` (hourly or daily; `AdId` dimension). Plays, **CPP**, attributed earnings and ROAS are **only in Ads Manager** (§3). <!-- temporal: 2026-11 -->
 - Own CPP (spend ÷ new joins) disagrees with Ads Manager -> Ads Manager divides spend by **attributed** plays only, and plays/earnings lag **up to 48 h**. Compare creatives per asset in Ads Manager after 48 h and after `LEARNING` ends, over the same dates (§3).
-- "Make an ad video" -> ad creatives are 16:9 **images** (up to 10, evenly distributed; others auto-resized). A sponsored tile can show the game's own **preview video** instead, if the billing account allows it; you can't upload a campaign video. The trailer belongs on the game page **Videos** (shown first on the detail page, can show on Home; 3 uploads/month quota) (§3, §4).
+- "Make an ad video" -> ad creatives are 16:9 **images** (up to 10, evenly distributed; others auto-resized). A sponsored tile can show the game's own **preview video** instead, if the billing account allows it; you can't upload a campaign video. The trailer goes in Creator Dashboard > Configurations > Places > a place > **Videos** (reviewed; shown first on the detail page, can show on Home; 3 uploads/month, rejections count) (§3, §4).
 - Home thumbnails "don't change anything" -> Home thumbnails are a **separate pool** (Home Page tab / Thumbnail Personalization API), not the detail-page images. Needs 2-5 active; judge each by **Qualified Play Through Rate**; personalization shifts impressions to each segment's winner by itself (§4).
 - No Home impressions at all -> default thumbnail only (custom one required), **Exclude from recommendations** on (Home metrics read zero), or a reduced-exposure banner in the Creator Dashboard (§1).
 - Impressions fell, game unchanged -> Saturday weekly peak, school/holiday seasonality, competitors improving, or Roblox exploring less-matched cohorts. Weak start carries no penalty: signals use a moving window and re-test (§1).
@@ -90,7 +90,7 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 - Test new thumbnails with a major update, then leave them until the next update. Creator Hub's Home Page tab also shows a wait-about-7-days-between-tests note (owner-observed, 2026-11, not in the docs).
 - API: a new configuration deactivates the old one and **resets statistics**; updating the active one keeps them. `homepageThumbnailIds` are homepage thumbnail IDs, not image asset IDs.
 - Keep essential text off the thumbnail's bottom edge (player count covers it).
-- Detail-page video must be authentic gameplay; misrepresentation is rejected and still uses the monthly quota. Xbox, PlayStation and VR don't show video thumbnails.
+- Detail-page video must be authentic gameplay. Xbox, PlayStation and VR don't show video thumbnails.
 - Field reports: search every candidate title (an exact match of a big game sits under it and reads as a clone); a higher click rate with worse bounce is a loss.
 
 ## 5. Experiments and live config
