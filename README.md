@@ -74,8 +74,8 @@ Expand a library to see its skills. The full-repo install includes all four.
 | :-- | :-- |
 | `roblox-luau` | Luau traps: task scheduling, coroutine errors, connection leaks, metatables, buffers, type solver and strict-mode gotchas, limits, what changed |
 | `roblox-architecture` | Feature ownership, runtime location, dependencies, startup, and client/server authority |
-| `roblox-networking` | Server-authoritative networking, remote validation, rate limits, and exploit resistance |
-| `roblox-security` | Anti-exploit design, movement, remote, economy, and data hardening |
+| `roblox-networking` | Remote and replication traps: limits, ordering, drops, argument validation, hit tolerances, client-triggered instances |
+| `roblox-security` | Exploits beyond one remote: duplication, purchases, admin, place access, leaks, detection, bans, device trust, audit |
 | `roblox-data` | DataStore, OrderedDataStore, MemoryStore and MessagingService traps, quotas, and what changed |
 | `roblox-performance` | Profiling, optimization, pooling, streaming, and mobile performance |
 

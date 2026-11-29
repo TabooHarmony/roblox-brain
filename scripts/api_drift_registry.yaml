@@ -103,7 +103,7 @@ entries:
 - id: networking-unreliable-remote-event-exists
   claim: UnreliableRemoteEvent is a real class for loss-tolerant ephemeral events
   files:
-  - path: skills/core/roblox-networking/references/full.md
+  - path: skills/core/roblox-networking/SKILL.md
   check:
     type: member_exists
     class: UnreliableRemoteEvent
@@ -225,10 +225,7 @@ entries:
   - path: skills/gameplay/roblox-animation-vfx/references/full.md
   - path: skills/gameplay/roblox-input/SKILL.md
   - path: skills/core/roblox-networking/SKILL.md
-  - path: skills/core/roblox-networking/references/full.md
   - path: skills/gameplay/roblox-physics/SKILL.md
-  - path: skills/core/roblox-security/SKILL.md
-  - path: skills/core/roblox-security/references/full.md
   teaching_needles:
   - BindToSimulation
   - UseFixedSimulation
@@ -526,7 +523,7 @@ entries:
 - id: players-banasync-exists
   claim: Players:BanAsync is the native enforcement API and is gated by Players.BanningEnabled
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   teaching_needles:
   - BanAsync
   - BanningEnabled
@@ -539,7 +536,7 @@ entries:
   claim: Players.BanningEnabled is the property that enables and disables the ban
     API
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Players
@@ -549,7 +546,7 @@ entries:
   claim: Players:UnbanAsync lifts a ban, including a device block that only unban
     can clear
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Players
@@ -558,7 +555,7 @@ entries:
 - id: players-getbanhistoryasync-exists
   claim: Players:GetBanHistoryAsync reads an account's ban history
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Players
@@ -617,25 +614,13 @@ entries:
   claim: Instance.Sandboxed marks an instance as sandboxed and Instance.Capabilities
     grants its thread a capability set
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   teaching_needles:
   - Sandboxed
   check:
     type: property_exists
     class: Instance
     property: Sandboxed
-  verified: 2026-09-13
-- id: runservice-setpredictionmode-exists
-  claim: RunService:SetPredictionMode forces prediction for an instance and is a client-side
-    call
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  teaching_needles:
-  - SetPredictionMode
-  check:
-    type: member_exists
-    class: RunService
-    member: SetPredictionMode
   verified: 2026-09-13
 - id: debug-library-profiler-members
   claim: The debug library exposes profilebegin, profileend, and setmemorycategory
@@ -665,7 +650,7 @@ entries:
 - id: networking-shared-server-clock
   claim: Workspace.GetServerTimeNow supplies the shared clock used in hit validation
   files:
-  - path: skills/core/roblox-networking/references/full.md
+  - path: skills/core/roblox-networking/SKILL.md
   teaching_needles: [GetServerTimeNow]
   check:
     type: member_exists
@@ -681,26 +666,6 @@ entries:
     type: member_exists
     class: Actor
     member: BindToMessageParallel
-  verified: 2026-10-02
-- id: security-filter-nonchat-per-user
-  claim: Non-chat text for one recipient uses GetNonChatStringForUserAsync
-  files:
-  - path: skills/core/roblox-security/references/full.md
-  teaching_needles: [GetNonChatStringForUserAsync]
-  check:
-    type: member_exists
-    class: TextFilterResult
-    member: GetNonChatStringForUserAsync
-  verified: 2026-10-02
-- id: security-filter-nonchat-broadcast
-  claim: Public non-chat text uses GetNonChatStringForBroadcastAsync
-  files:
-  - path: skills/core/roblox-security/references/full.md
-  teaching_needles: [GetNonChatStringForBroadcastAsync]
-  check:
-    type: member_exists
-    class: TextFilterResult
-    member: GetNonChatStringForBroadcastAsync
   verified: 2026-10-02
 - id: animation-ended-event
   claim: AnimationTrack.Ended is the post-fade cleanup signal
@@ -1406,7 +1371,7 @@ entries:
 - id: b3-security-device-trust-callback
   claim: IntegrityService.EvaluatePlayerDeviceTrust accepts or rejects joining players
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: IntegrityService
@@ -1415,7 +1380,7 @@ entries:
 - id: b3-security-device-trust-level
   claim: Player.DeviceTrustLevel reports the device trust level
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: property_exists
     class: Player
@@ -1424,7 +1389,7 @@ entries:
 - id: b3-security-device-trust-unknown
   claim: Enum.PlayerDeviceTrustLevel has Unknown
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: enum_item_exists
     enum: PlayerDeviceTrustLevel
@@ -1433,7 +1398,7 @@ entries:
 - id: b3-security-prompt-age-check
   claim: Player:PromptAgeCheck asks a player to complete an age check
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Player
@@ -1442,38 +1407,11 @@ entries:
 - id: b3-security-age-checked
   claim: Player.AgeChecked reports the age-check status
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: property_exists
     class: Player
     property: AgeChecked
-  verified: 2026-11-27
-- id: b3-networking-server-region
-  claim: DataModel.ServerRegion reports the server's region code
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  check:
-    type: property_exists
-    class: DataModel
-    property: ServerRegion
-  verified: 2026-11-27
-- id: b3-networking-friends-in-server
-  claim: Player:GetFriendsInServerAsync returns friends in the current server
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  check:
-    type: member_exists
-    class: Player
-    member: GetFriendsInServerAsync
-  verified: 2026-11-27
-- id: b3-networking-friends-in-universe
-  claim: Player:GetFriendsInUniverseAsync returns friends across the universe
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  check:
-    type: member_exists
-    class: Player
-    member: GetFriendsInUniverseAsync
   verified: 2026-11-27
 - id: b3-monetization-open-shop
   claim: MarketplaceService:OpenShop opens the in-game Shop overlay
