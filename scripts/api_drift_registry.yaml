@@ -950,7 +950,7 @@ entries:
 - id: tooling-editor-source-update
   claim: ScriptEditorService.UpdateSourceAsync supports the documented workflow
   files:
-  - path: skills/tools/roblox-tooling/references/full.md
+  - path: skills/tools/roblox-tooling/SKILL.md
   teaching_needles: [UpdateSourceAsync]
   check:
     type: member_exists
@@ -960,7 +960,7 @@ entries:
 - id: tooling-undo-recording
   claim: ChangeHistoryService.TryBeginRecording supports the documented workflow
   files:
-  - path: skills/tools/roblox-tooling/references/full.md
+  - path: skills/tools/roblox-tooling/SKILL.md
   teaching_needles: [TryBeginRecording]
   check:
     type: member_exists
