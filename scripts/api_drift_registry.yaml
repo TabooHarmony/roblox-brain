@@ -257,7 +257,6 @@ entries:
   claim: MarketplaceService.ProcessReceipt exists
   files:
   - path: skills/design/roblox-monetization/SKILL.md
-  - path: skills/design/roblox-monetization/references/full.md
   check:
     type: member_exists
     class: MarketplaceService
@@ -267,7 +266,6 @@ entries:
   claim: MarketplaceService:BindReceiptHandler exists
   files:
   - path: skills/design/roblox-monetization/SKILL.md
-  - path: skills/design/roblox-monetization/references/full.md
   check:
     type: member_exists
     class: MarketplaceService
@@ -682,7 +680,7 @@ entries:
 - id: monetization-pass-purchase-refresh
   claim: MarketplaceService.PromptGamePassPurchaseFinished supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [PromptGamePassPurchaseFinished]
   check:
     type: method_description_contains
@@ -693,7 +691,7 @@ entries:
 - id: monetization-subscription-status-query
   claim: MarketplaceService.GetUserSubscriptionStatusAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [GetUserSubscriptionStatusAsync]
   check:
     type: method_description_contains
@@ -704,7 +702,7 @@ entries:
 - id: monetization-subscription-status-event
   claim: Players.UserSubscriptionStatusChanged supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [UserSubscriptionStatusChanged]
   check:
     type: member_exists
@@ -714,7 +712,7 @@ entries:
 - id: monetization-robux-transfer-prompt
   claim: MarketplaceService.PromptRobuxTransferAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [PromptRobuxTransferAsync]
   check:
     type: method_description_contains
@@ -725,7 +723,7 @@ entries:
 - id: monetization-dynamic-product-pricing
   claim: MarketplaceService.GetProductInfoAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [GetProductInfoAsync]
   check:
     type: member_exists
@@ -735,7 +733,7 @@ entries:
 - id: monetization-gift-price-levels
   claim: MarketplaceService.GetUsersPriceLevelsAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [GetUsersPriceLevelsAsync]
   check:
     type: member_exists
@@ -1370,7 +1368,7 @@ entries:
 - id: b3-monetization-open-shop
   claim: MarketplaceService:OpenShop opens the in-game Shop overlay
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   check:
     type: member_exists
     class: MarketplaceService
@@ -1779,3 +1777,25 @@ entries:
     class: ExperienceNotificationService
     member: CanPromptOptInAsync
   verified: 2026-11-28
+- id: v3-monetization-group-cache-client-only
+  claim: Player:IsInGroupAsync caches per peer and PromptJoinAsync clears only the prompting client's cache
+  files:
+  - path: skills/design/roblox-monetization/SKILL.md
+  teaching_needles: [IsInGroupAsync, PromptJoinAsync]
+  check:
+    type: method_description_contains
+    class: Player
+    method: IsInGroupAsync
+    contains: cleared on the client where the prompt was shown
+  verified: 2026-11-29
+- id: v3-monetization-pass-studio-mock
+  claim: Studio mocked pass purchases don't check that the pass belongs to the current game
+  files:
+  - path: skills/design/roblox-monetization/SKILL.md
+  teaching_needles: [TargetId]
+  check:
+    type: method_description_contains
+    class: MarketplaceService
+    method: PromptGamePassPurchase
+    contains: mocked purchases don't check
+  verified: 2026-11-29

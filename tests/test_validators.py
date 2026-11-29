@@ -531,17 +531,15 @@ class ValidatorRegressionTests(unittest.TestCase):
             finally:
                 validate_skills.SKILLS_DIR = original
 
-    def test_monetization_receipt_example_is_not_fragmented(self):
-        text = (ROOT / "skills/design/roblox-monetization/references/full.md").read_text(encoding="utf-8")
-        section = re.search(
-            r"## 3\. Centralize Developer Product receipts(.*?)## 4\.", text, re.S
-        )
-        if section is None:
-            self.fail("Developer Product receipt section not found")
-        receipts = section.group(1)
-        self.assertEqual(receipts.count("MarketplaceService.ProcessReceipt"), 1)
-        self.assertIn("PurchaseGranted", receipts)
-        self.assertNotIn("```luau\n\n```luau", receipts)
+    def test_monetization_states_probe_facts(self):
+        # One-file skill: the off-sale (m-0009), free-trial and social-reward
+        # (m-0067) facts must stay in SKILL.md.
+        skill_dir = ROOT / "skills/design/roblox-monetization"
+        self.assertFalse((skill_dir / "references").exists())
+        text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        for token in ("IsForSale", "Buy button", "GetPassOwnershipAsync", ".Owned",
+                      "AvatarItemType", "IsInGroupAsync", "ArePaidRandomItemsRestricted"):
+            self.assertIn(token, text)
 
     def test_mcp_contract_names_asset_generation_and_completion(self):
         # One-file skill: the built-in Studio MCP's tool map, Open Cloud and
