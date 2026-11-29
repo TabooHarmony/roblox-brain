@@ -21,14 +21,14 @@
 | 🧱 | **Core** | 6 | Luau, architecture, networking, security, data, performance |
 | 🎮 | **Gameplay** | 9 | World building and lighting, physics, NPCs, camera, input, UI, and presentation |
 | 🎨 | **Design** | 5 | Game design, player behavior, growth, analytics, monetization |
-| 🛠️ | **Tools** | 6 | Studio MCP, project tooling, Open Cloud, publishing |
+| 🛠️ | **Tools** | 5 | Studio MCP, project tooling, Open Cloud, debugging and testing, publishing |
 
 Each skill has a short entry point and a deeper reference with examples and API details.
 Start with **Core** for general development work. Add the others when the task calls for them.
 
 ## Install
 
-**All 26 skills:**
+**All 25 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -63,7 +63,7 @@ Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (26)
+## Skills (25)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
@@ -112,15 +112,14 @@ Expand a library to see its skills. The full-repo install includes all four.
 </details>
 
 <details>
-<summary><strong>🛠️ Tools</strong> · 6 skills · Studio and shipping</summary>
+<summary><strong>🛠️ Tools</strong> · 5 skills · Studio and shipping</summary>
 
 | Skill | Covers |
 | :-- | :-- |
 | `roblox-studio-mcp` | The built-in Studio MCP: setup, every tool, playtests, AI generation, Open Cloud without an API key |
 | `roblox-tooling` | External third-party tooling such as Rojo, Wally, Selene, StyLua, Lune, Aftman, and CI |
-| `roblox-testing` | Testable code, the native TestService framework, Jest Lua and Lune, multi-client playtests, and CI tests |
 | `roblox-cloud` | Open Cloud REST APIs, API keys, OAuth, webhooks, and token lifecycle |
-| `roblox-debugging` | Systematic bug hunting: reproduce, isolate client and server, logs, debugger, profilers, verify fixes |
+| `roblox-debugging` | Bug hunting and tests: live-only bugs, Studio vs live gaps, logs, debugger, TestService, Jest, CI test runs |
 | `roblox-publish-checklist` | Publish vs save, places and subplaces, server restarts, asset uploads, ratings gate, owner approval |
 
 </details>
