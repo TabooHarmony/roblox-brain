@@ -395,27 +395,17 @@ entries:
     current server-side teleport method (Teleport/TeleportToPlaceInstance are legacy);
     yields and can throw, so wrap in pcall
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: member_exists
     class: TeleportService
     member: TeleportAsync
   verified: 2026-09-05
-- id: teleport-getlocalplayerteleportdata-exists
-  claim: TeleportService:GetLocalPlayerTeleportData() is the client-side call for
-    reading teleport data on arrival (not GetTeleportData)
-  files:
-  - path: skills/tools/roblox-cloud/references/full.md
-  check:
-    type: member_exists
-    class: TeleportService
-    member: GetLocalPlayerTeleportData
-  verified: 2026-09-05
 - id: teleport-teleportinitfailed-exists
   claim: TeleportService.TeleportInitFailed is the event for teleports that fail after
     initiating (no TeleportFailed event exists)
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: member_exists
     class: TeleportService
@@ -425,27 +415,17 @@ entries:
   claim: BadgeService:AwardBadgeAsync(userId, badgeId) returns a success boolean and
     is the current awarding method; AwardBadge is deprecated
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/tools/roblox-cloud/SKILL.md
   check:
     type: member_exists
     class: BadgeService
     member: AwardBadgeAsync
   verified: 2026-09-05
-- id: badge-getbadgeinfoasync-exists
-  claim: BadgeService:GetBadgeInfoAsync(badgeId) yields a dictionary including IsEnabled;
-    check it before awarding
-  files:
-  - path: skills/tools/roblox-cloud/references/full.md
-  check:
-    type: member_exists
-    class: BadgeService
-    member: GetBadgeInfoAsync
-  verified: 2026-09-05
 - id: httpservice-getsecret-exists
   claim: HttpService:GetSecret(key) returns the experience secret store value and
     works from server scripts
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/tools/roblox-cloud/SKILL.md
   teaching_needles:
   - HttpService:GetSecret
   check:
@@ -456,7 +436,7 @@ entries:
 - id: httpservice-getsecret-returns-secret
   claim: HttpService:GetSecret returns a Secret datatype, not a plain string
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/tools/roblox-cloud/SKILL.md
   check:
     type: method_return_type
     class: HttpService
@@ -878,7 +858,7 @@ entries:
 - id: teleport-should-reserve-server-deprecated
   claim: TeleportOptions.ShouldReserveServer is deprecated in favor of ReservedServerId
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   teaching_needles:
   - ShouldReserveServer
   - ReservedServerId
@@ -892,7 +872,7 @@ entries:
   claim: TeleportOptions.ReservedServerAccessCode is deprecated in favor of ReservedServerId
     and VipServerId
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   teaching_needles:
   - ReservedServerAccessCode
   - VipServerId
@@ -905,7 +885,7 @@ entries:
 - id: teleport-reserved-server-id-exists
   claim: TeleportOptions.ReservedServerId targets a developer-created reserved server
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: property_exists
     class: TeleportOptions
@@ -1651,19 +1631,10 @@ entries:
     class: Workspace
     property: UseNewLuauTypeSolver
   verified: 2026-11-27
-- id: b1-runservice-get-prediction-status
-  claim: RunService:GetPredictionStatus reports whether an instance is predicted
-  files:
-  - path: skills/core/roblox-architecture/references/full.md
-  check:
-    type: member_exists
-    class: RunService
-    member: GetPredictionStatus
-  verified: 2026-11-27
 - id: b1-collectionservice-get-tagged-datamodel
   claim: CollectionService:GetTagged returns tagged DataModel descendants
   files:
-  - path: skills/core/roblox-architecture/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   teaching_needles:
   - GetTagged
   check:
@@ -1672,29 +1643,10 @@ entries:
     method: GetTagged
     contains: descendants of the `Class.DataModel`
   verified: 2026-11-27
-- id: b1-serialization-service-serialize
-  claim: SerializationService:SerializeInstancesAsync returns an rbxm buffer
-  files:
-  - path: skills/core/roblox-architecture/references/full.md
-  check:
-    type: member_exists
-    class: SerializationService
-    member: SerializeInstancesAsync
-  verified: 2026-11-27
-- id: b1-serialization-service-deserialize
-  claim: SerializationService:DeserializeInstancesAsync restores instances
-  files:
-  - path: skills/core/roblox-architecture/references/full.md
-  check:
-    type: member_exists
-    class: SerializationService
-    member: DeserializeInstancesAsync
-  verified: 2026-11-27
 - id: b1-player-load-character-deprecated
   claim: Player:LoadCharacter is deprecated in favor of LoadCharacterAsync
   files:
   - path: skills/core/roblox-architecture/SKILL.md
-  - path: skills/core/roblox-architecture/references/full.md
   teaching_needles:
   - LoadCharacter
   - LoadCharacterAsync
@@ -1707,7 +1659,7 @@ entries:
 - id: b1-player-load-character-async-exists
   claim: Player:LoadCharacterAsync spawns a character
   files:
-  - path: skills/core/roblox-architecture/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: member_exists
     class: Player
@@ -1787,4 +1739,16 @@ entries:
     type: property_exists
     class: Animator
     property: PreferLodEnabled
+  verified: 2026-11-29
+- id: collectionservice-createcollection-exists
+  claim: CollectionService:CreateCollection(query, root) creates a live query-based
+    Collection (root defaults to Workspace) that keeps running until Destroy
+  files:
+  - path: skills/core/roblox-architecture/SKILL.md
+  teaching_needles:
+  - CreateCollection
+  check:
+    type: member_exists
+    class: CollectionService
+    member: CreateCollection
   verified: 2026-11-29
