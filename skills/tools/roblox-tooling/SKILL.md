@@ -40,7 +40,6 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 - Uploads from an agent or CI -> in-engine `CreateAssetAsync` reported "not available yet" (field-observed). Agent in Studio: the MCP's `open_cloud_invoke`, no key; a group game uploads to the group (`roblox-studio-mcp` §2). CI: an Open Cloud key with asset write scope for the group.
 - Two devs with Rojo overwrite each other -> Rojo owns code only; map, models and UI stay in Studio (Team Create). Each dev serves into **their own** dev place, `servePlaceIds` pins each project to its place, and everyone pins the **same Rojo version** in `rokit.toml`.
 - Stray duplicate folders keep coming back -> `$ignoreUnknownInstances: true` leaves Studio-only instances alone. Set it `false` on containers that hold only disk code (deletes anything not on disk); keep `true` on shared services with Studio-made content. A disk folder under `$path` named like an explicit project child creates two same-named folders (field-observed).
-- `stylua --check` or codegen staleness fails on untouched files (Windows) -> `core.autocrlf=true` wrote CRLF. Add `* text eol=lf` to `.gitattributes` before trusting any gate.
 - Rojo 7.7 serve crashes or stops applying edits -> its watcher can crash on atomic writes (a formatter's `*.tmp`, a package manager replacing `Packages/`). Never install packages while serving; format only changed files; restart serve. Before measuring, read back a just-changed value from the live peer.
 - CI publish rejected -> publishing needs a **user-owned** API key with `universe:publish` (+ `universe-places:write` to save versions); group-owned keys can't be granted publish (Roblox's Rojo docs).
 - "0 errors" while types are broken -> luau-lsp prints `TypeError:` lines, so a filter on lowercase `error` misses them.
@@ -51,11 +50,7 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 | Symptom | Check |
 |---|---|
 | Edits not in Studio | Which server/port is connected, which checkout it serves, restarted after project edits? |
-| Studio differs from the build | Leftovers outside mapped paths: diff Studio against a fresh `rojo build` |
 | Package won't resolve | Realm of each dependency, the constraint pair named in the error, lockfile diff |
-| Tool "not found" outside the repo | Rokit global manifest: add the tool globally or run from the project folder |
-| Green CI, nothing tested | Gate on parsed results and counts, not exit codes (§4) |
-| Edit-time builder runs old code | Studio caches `require` in Edit mode (§5) |
 | Open Cloud publish breaks materials | `MaterialVariant` TexturePack ids (§5) |
 
 ## 1. Rojo and Studio sync
@@ -65,7 +60,6 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 - Don't mix MCP or Studio script edits with a running serve on the same tree without deciding which side wins; Script Sync and `rojo serve` are competing writers (§2).
 - Installing models into Studio while Rojo synced the same `.rbxm` stacked 3-9 copies per model (field-observed): count instances by name after every install.
 - Generated UI needs one source of truth: hand or MCP edits to a builder's output are wiped by the next install. Make installers refuse to drop or retype an existing instance, and back up replaced screens.
-- Studio caches textures loaded from its local content folder (`rbxasset://`) for the session: restart Studio or use a new filename per revision.
 
 ## 2. Script writes from plugins and MCP; Script Sync
 
@@ -78,7 +72,6 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 - Rokit is the tool manager for new projects; Aftman is archived and Rokit reads `aftman.toml`/`foreman.toml`. Rokit pins CLI tools, not dependencies. Don't migrate managers during feature work.
 - Wally: a bare version spec (`1.2.0`) is a caret range, not a pin. The resolver doesn't backtrack: read the named conflicting constraint before touching the lockfile, and don't delete a lockfile as a default fix. Realms: a shared `[dependencies]` entry can only use a `shared` package; server and dev sections can use any realm. `wally package --list` is the publish dry-run (there is no `--dry-run`). <!-- temporal: 2026-10 -->
 - Wally link modules don't pass exported types: re-export the types you need from a local wrapper. pesde reads Wally packages via `[wally_indices]` but needs a `sourcemap_generator` script for their types; commit `pesde.lock`.
-- Vendoring single-file community modules is legitimate; add a provenance comment (URL, version).
 
 ## 4. Tests and CI
 

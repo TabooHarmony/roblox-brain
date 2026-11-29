@@ -58,7 +58,6 @@ With `StarterPlayer.AvatarJointUpgrade` on (default for new experiences; a Studi
 | `FindFirstChildOfClass("Motor6D")`, `IsA("Motor6D")` | Finds nothing. Accept `AnimationConstraint`, fall back to `Motor6D` for legacy/custom rigs |
 | Write `C0`/`C1`/`Part0`/`Part1` | Read-only aliases of the attachments. Don't edit `RigAttachment.CFrame` either (breaks retargeting) |
 | `neck.C0 = base * rot` per frame | `joint.Transform = rot * joint.Transform` in `RunService.PreSimulation` (the `Animator` overwrites `Transform` before that); skip frames where `Animator.EvaluationThrottled` |
-| Server writes C0 to replicate a pose | Evaluate on clients; sync inputs (attributes, `UnreliableRemoteEvent`) |
 
 `IsKinematic = false` makes a joint chase `Transform` with force: `LinearStrength`/`AngularStrength` are normalized frequency (`f / 60`; `0` = no force; well above `1` goes unstable), `*Damping` `1` = critical.
 
@@ -66,9 +65,7 @@ With `StarterPlayer.AvatarJointUpgrade` on (default for new experiences; a Studi
 
 Limp test (Studio 2026-11, default R15, mean joint deviation after 4 s): `IsKinematic = true` 0.0°; `IsKinematic = false` with defaults (`AngularStrength = 1`) 2.1°, holds pose; plus `AngularStrength = 0` 44.5°, limp; `Enabled = false` 44.3°. Hand-built sockets doubled 14 to 28 and shook: list the rig's constraints by class first.
 
-- `Humanoid.BreakJointsOnDeath` defaults to `true`: set it `false` for death ragdolls. `Humanoid:ChangeState` works only on the owning side.
 - Recover by restoring recorded values (don't rebuild joints), then `GettingUp`, then return ownership. Stacked stun/ragdoll effects need one recovery owner, or the second snapshots modified joints as "original".
-- Temporary ragdoll: don't destroy the Humanoid (it removes the controller; [DevForum 2026-09](https://devforum.roblox.com/t/ragdoll-freezes-character-in-its-last-animator-frame-position-without-actually-ragdolling/4876539/2)). Destroy it only for finished corpses.
 
 Pelvis twitch (field-measured): the cause is the Root joint, not the waist joint or torso collisions. Disable Root and hold HRP to LowerTorso with a `WeldConstraint` for the ragdoll; on get-up destroy the weld and re-enable Root.
 
@@ -83,16 +80,11 @@ Kill knockback (field-measured): death-frame pushes moved bodies ~3 studs while 
 ## 3. Ownership, velocity, assemblies
 
 - Responsive hits on shared bodies: give ownership to the hitter with hysteresis (last hitter for a few seconds, else nearest player in a radius); damage stays on the server.
-- Impulse "only works the first time": ownership ([DevForum 2026-09](https://devforum.roblox.com/t/applyimpulse-and-applyangularimpulse-only-working-properly-the-first-time-they-are-called-on-a-basepart/4887247/17)). Velocity survives anchor/unanchor: reset `AssemblyLinearVelocity`/`AssemblyAngularVelocity` on re-release.
-- A client can't make a server-anchored part fall by unanchoring it locally: clone into a local folder and hide the original locally.
-- Client moves of an anchored HumanoidRootPart don't replicate; server position checks then silently reject actions.
 - Anchoring a character root to freeze it gives infinite assembly mass: mass-scaled forces become infinite and position goes NaN on unanchor. Freeze with zero walk/jump.
 - Player-owned physics is not a security boundary. Server Authority (`Workspace.AuthorityMode = Server`) keeps core objects server-owned with prediction; `SetNetworkOwner()` is not a substitute. Continuous input goes through `RunService:BindToSimulation()` (needs `Workspace.UseFixedSimulation`); make hit transitions idempotent across resimulation. Movers and `BodyMover`s may need rework ([DevForum 2026-07](https://devforum.roblox.com/t/full-release-ship-fair-and-competitive-games-with-server-authority/4727993/5)). Details: `roblox-networking`.
 
 Field-measured:
 - Judge a launch by `AssemblyCenterOfMass`/`AssemblyLinearVelocity`, not one part (a tipping plate raised a corner 88 studs at zero velocity).
-- Rebuilding welded collision parts right after an impulse drops it (speed read 0 over 10 hits). Apply impulses after any rebuild.
-- Setting `CFrame` on a part welded into a moving assembly moves the whole assembly: disable the weld, resize/move, re-enable.
 - Overlapping client copies launched up to 330 studs/s despite `NoCollisionConstraint`s; cap rise, speed and spin in `Heartbeat`.
 - Dash momentum dies when `LinearVelocity` is disabled (the Humanoid zeroes sideways speed): keep it on, aimed at current velocity minus `Gravity * dt` on Y.
 - `IKControl` on arms flipped 120-180° per frame when a hand crossed the chest or went overhead. Use analytic two-bone IK into `Transform` in `PreSimulation`, elbow bent toward a fixed pole.

@@ -53,7 +53,6 @@ Any bug hunt or test work: errors, wrong behavior, "works in Studio, broken live
 - **Tests pass, game broken** -> handler-only tests skip the client sender. A nil index early in a client action stopped every hit reaching the server while server tests passed (field-observed). Run one action of each kind through the real client and read the client error log.
 - **Breaks on the 2nd or 3rd use, tests green** -> tests start fresh. Fire each tool 5+ times, including after reload, stow and draw, and swap. Start timer tests on a cooldown's last frame, and log every server rejection with its reason (field-observed).
 - **Flaky test** -> hidden time, randomness or order: inject `now` and a seeded `Random`, sort dictionary keys before weighted picks, and wait on a condition with a deadline, not a fixed sleep. Never hide flakes behind an unconditional retry.
-- **Result changes on rerun in one Play session** -> `require` caches modules, so module state survives runs. Use a constructor or reset, or restart Play.
 - **`TestService` throws** -> its APIs work only in a Studio playtest (Test, Test Here, Run) or on a Team Test server. Edit mode, the command bar while editing, and live servers throw. Guard: `if not TestService.Enabled then return end`.
 - **CI green, nothing tested** -> a filter typo makes `RunTestsAsync` return `Enum.TestRunStatus.NoTests`. Pass only on `Status == Enum.TestRunStatus.Pass` with `Total > 0`.
 
@@ -68,7 +67,6 @@ Any bug hunt or test work: errors, wrong behavior, "works in Studio, broken live
 | `LogService:GetLogHistoryAsync` | Team Test only, last 512 messages, yields and can error |
 | Server & Clients, `StudioTestService` (plugin-only) | up to 8 clients; one multiplayer test per Studio |
 | `TestService` test timeout | 30 s default (0-86400, 0 = none) |
-| Open Cloud Luau Execution task | script 4 MB, run 5 min, return 4 MB as JSON |
 
 ## 1. Live-only bugs (the order that works)
 
@@ -83,7 +81,6 @@ Logs: label code for the MicroProfiler with `debug.profilebegin`/`debug.profilee
 
 - **Team Test**: Output **Sources** shows collaborators' client output (not the server's). `LogService:GetLogHistoryAsync(player.User)` reads a collaborator's history; `User.fromId(0)` reads the server's.
 - **Structured logs** <!-- temporal: 2026-11 -->: `LogService:GetLogger("Combat")`, nested with `:GetLogger("Damage")`. Messages take `{key}` placeholders plus a context table, and a logger's `MessageOut` fires on every ancestor. Hold a reference to each logger: one with no references is reclaimed and errors when called.
-- **Log files and MicroProfiler dumps**: `%LOCALAPPDATA%\Roblox\logs` (Windows).
 - **Debugger from an agent**: the Studio MCP `rbx-debug` skill (`ScriptDebuggerService`; `OnStopped` must be set on each play DataModel). Latency: `rbx-network-simulator`. Devices: `rbx-device-simulator-lua`. Profiling: `rbx-perf-profiling`.
 - **Code coverage** <!-- temporal: 2026-11 -->: `ScriptContext:EnableCoverage(root)` then `GetCoverageStats()`. Needs `PluginOrOpenCloud` (plugin, MCP or Luau Execution), not game scripts.
 

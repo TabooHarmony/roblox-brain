@@ -29,7 +29,6 @@ Frame time, memory, crashes, load time or streaming. With the Studio MCP, also l
 
 - Studio hitches but a live game feels smooth -> Studio solo runs server and client in **one process**, so client frames include server work. Profile a local server + 1 client, then confirm on a **published client on a phone** (rendering, memory) (§1).
 - Unattended or agent-driven playtest reads ~15 FPS -> Studio throttles an unfocused client (idle p50 ~66.7 ms). Void captures whose idle p50 isn't ~16.7 ms; compare per-action CPU instead (§1).
-- High crash rate, error log full of script errors -> **script errors never close the client**. Crashes are engine-level: read the Creator Dashboard Performance page's crash breakdown by platform and type; out-of-memory exits on low-RAM phones in long sessions are a big share. Cap memory growth (meshes, debris never destroyed) (§2).
 - "Mesh budget is full", later builds (even map chunks) fail -> runtime-built mesh memory (`EditableMesh`, `CreateMeshPartAsync`) counts against a per-device budget (lower on mobile) **for as long as the objects exist**. Spreading builds over time does not help; the total does. Build lazily on use, keep a small LRU, free the rest; upload fixed models as mesh assets to avoid the runtime cost (§2).
 - Client physics 8 -> 15-46 ms after a blast of small debris -> contacts inside piles. Turn off collision (`CanCollide = false` or a no-collide group) on debris that is fading or being cleared; verify by toggling it in a profiled session (`roblox-physics` §5).
 - Meshed the visuals, Studio and load still heavy -> invisible collider Parts still cost (~3.3 KB per Part whatever its collision flags). Replace voxel colliders with a few coarse boxes/slabs or `Box`/`Hull` fidelity; small decor non-colliding. **StreamingEnabled doesn't replace cutting instances and collision.**
@@ -61,7 +60,6 @@ Frame time, memory, crashes, load time or streaming. With the Studio MCP, also l
 | Symptom | Check |
 |---|---|
 | Lag numbers from Studio | Solo vs server+client, window focus, ~20 Hz server, editor memory; confirm on a phone |
-| Stutter with fine average | Per-frame bars, not averages: a 16 ms average with 40 ms spikes still stutters |
 | Crashes | Dashboard crash type/platform, memory over a long phone session, never-destroyed meshes/debris |
 | Memory grows | Player/Character destroy behavior, connections, runtime meshes held, caches never cleared |
 | A fix "should" help but doesn't | Benchmarked in the reporter's state? Worst frame from another system? Harness work inside the window? |
@@ -82,7 +80,6 @@ Frame time, memory, crashes, load time or streaming. With the Studio MCP, also l
 ## 2. Memory and crashes
 
 - `DataModel.ServerLowMemoryWarning` is best effort, may fire repeatedly, guarantees nothing: make the handler idempotent and cheap (clear rebuildable caches).
-- Runtime mesh scope: e.g. dents on 100 NPCs x 15 parts each need their own mesh copies; dent only a few recent bodies and revert older ones to the shared mesh.
 
 ## 3. Hot paths
 
