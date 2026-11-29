@@ -405,7 +405,7 @@ if channel and channel:IsA("TextChannel") then
 end
 ```
 
-Lay the window out with the same safe-area and mobile rules as any HUD (`roblox-gui`).
+Lay the window out with the same safe-area and mobile rules as any HUD (`roblox-ui`).
 
 ### What this means for design
 
@@ -435,7 +435,7 @@ The chat window and bubble customization options are the same in both systems, b
 - Run every command as an authorized and an unauthorized player, and confirm the server rejects the second.
 - For editable text, submit twice inside a minute and confirm the second is refused, then submit text that should be filtered.
 - Turn on platform-integrated chat in a test copy and look for warnings from APIs that now return `""`: those are your migration list.
-- On a phone, check that the chat window, bubbles and any `TextChannelWindow` don't cover controls (`roblox-gui`).
+- On a phone, check that the chat window, bubbles and any `TextChannelWindow` don't cover controls (`roblox-ui`).
 
 ## 13. Checklist
 

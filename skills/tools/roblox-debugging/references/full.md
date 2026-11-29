@@ -42,7 +42,7 @@ workspace:SetAttribute("InventoryBuild", BUILD_TAG)
 ## 3. Reproduce
 
 - Capture the **real state**, not a fresh one. A change that moved weapon cooldowns broke refire only after a weapon was stowed and drawn again; tests that started fresh never hit it (observed in one project). Script the real sequence a player goes through.
-- Note the **input type and device**: touch, gamepad and mouse take different paths, and phones run slower (`roblox-input`, `roblox-gui`).
+- Note the **input type and device**: touch, gamepad and mouse take different paths, and phones run slower (`roblox-input`, `roblox-ui`).
 - Note **who and how many**: a bug that needs a second player, a late joiner or a teleport won't appear solo. In one project a late joiner added about 20 seconds into a session was the closest Studio case to a live join.
 - Note **where**: Studio, a published test place, or live. Studio playtests run the client and server on one machine with near-zero latency.
 - If you can't reproduce it, don't guess a fix. Add targeted logging around the suspect path, ship it, and read it after the bug happens again.
