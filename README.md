@@ -47,7 +47,7 @@ npx skills add TabooHarmony/roblox-brain/skills/core
 npx skills add TabooHarmony/roblox-brain --skill roblox-building
 ```
 
-Manual install: copy the **whole skill directory**, including `references/full.md`, into your agent's skills folder. For example: `cp -r skills/design/roblox-growth-design ~/.claude/skills/`. This also works with `.codex/skills/` and `.cursor/skills/`. Copying only `SKILL.md` leaves the reference missing.
+Manual install: copy the **whole skill directory** into your agent's skills folder, so any `references/` files come with it. For example: `cp -r skills/design/roblox-growth-design ~/.claude/skills/`. This also works with `.codex/skills/` and `.cursor/skills/`.
 
 ## Make your agent use the skills
 
@@ -57,7 +57,7 @@ Installed skills only help if the agent loads them. Many agents pick skills from
 ## Roblox skills
 Before changing, fixing, reviewing or planning anything in this Roblox project:
 1. Load every `roblox-*` skill that matches the task (for example `roblox-gui` for menus, `roblox-data` for saves, `roblox-networking` for remotes).
-2. Read that skill's `references/full.md` before writing code that depends on its details.
+2. Read the whole `SKILL.md`, and any `references/` file it points to for the part you are working on.
 Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 ```
 
@@ -134,13 +134,11 @@ Expand a library to see its skills. The full-repo install includes all four.
 
 ## How it works
 
-An agent discovers the skill descriptions, loads the relevant `SKILL.md`, then opens `references/full.md` only when it needs the detail:
+An agent discovers the skill descriptions and loads the relevant `SKILL.md`. Each skill is one file: the traps, exact limits, recent changes and review checklist that agents get wrong without it, with the most important facts at the top. A skill keeps a `references/` folder only by exception, for material too long for the one file:
 
 ```text
-skills/gameplay/roblox-gui/
-├── SKILL.md              # quick reference
-└── references/
-    └── full.md           # examples and API notes
+skills/gameplay/roblox-physics/
+└── SKILL.md              # traps, limits, review checklist, details
 ```
 
 The guidance draws on Roblox Creator Hub documentation, compatible external tools, and original synthesis.

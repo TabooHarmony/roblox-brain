@@ -251,7 +251,7 @@ entries:
   - path: skills/gameplay/roblox-input/references/full.md
   - path: skills/core/roblox-networking/SKILL.md
   - path: skills/core/roblox-networking/references/full.md
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   - path: skills/core/roblox-security/SKILL.md
   - path: skills/core/roblox-security/references/full.md
   teaching_needles:
@@ -1713,7 +1713,7 @@ entries:
 - id: b1-basepart-bind-to-collision-summaries
   claim: BasePart:BindToCollisionSummaries exists
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: member_exists
     class: BasePart
@@ -1724,7 +1724,6 @@ entries:
     decomposition
   files:
   - path: skills/gameplay/roblox-physics/SKILL.md
-  - path: skills/gameplay/roblox-physics/references/full.md
   check:
     type: member_exists
     class: GeometryService
@@ -1733,7 +1732,7 @@ entries:
 - id: b1-collision-fidelity-tunable
   claim: CollisionFidelity has a Tunable item
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: enum_item_exists
     enum: CollisionFidelity
@@ -1742,7 +1741,7 @@ entries:
 - id: b1-trianglemeshpart-collision-precision
   claim: TriangleMeshPart.CollisionPrecision exists
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_exists
     class: TriangleMeshPart
@@ -1751,7 +1750,7 @@ entries:
 - id: b1-animationconstraint-is-kinematic
   claim: AnimationConstraint.IsKinematic toggles kinematic vs simulated joints
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_exists
     class: AnimationConstraint
@@ -1760,7 +1759,7 @@ entries:
 - id: b1-animationconstraint-angular-strength
   claim: AnimationConstraint.AngularStrength sets rotational tracking strength
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_exists
     class: AnimationConstraint
@@ -1769,7 +1768,7 @@ entries:
 - id: b1-animationconstraint-transform-writable
   claim: AnimationConstraint.Transform is script-writable
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_write_security
     class: AnimationConstraint
@@ -1779,7 +1778,7 @@ entries:
 - id: b1-starterplayer-avatar-joint-upgrade-security
   claim: StarterPlayer.AvatarJointUpgrade is not script-writable
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_write_security
     class: StarterPlayer

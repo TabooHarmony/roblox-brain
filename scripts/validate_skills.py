@@ -2,18 +2,22 @@
 """
 Validate roblox-brain skills for size and structure compliance.
 
+Skills come in two shapes:
+- One file (the v3 shape): SKILL.md holds everything, under 12,000 chars
+  (when_to_use excluded). No references/full.md.
+- Two files (legacy, until each skill is cut for v3): SKILL.md under 3,000
+  chars with a '## Quick Reference' section, plus references/full.md under
+  50,000 chars. The validator lists the skills still in this shape.
+
 Checks:
-- SKILL.md under 3,000 chars (when_to_use excluded); no skill is exempt
-- references/full.md under 50,000 chars; no skill is exempt
 - Description under 150 chars
 - Frontmatter has name, description, last_reviewed, sources
 - sources field is not empty (use [original] for synthesis)
 - '## When to Load' section exists
-- '## Quick Reference' section exists
+- '## Quick Reference' section exists (two-file skills)
 - No '## Overview' or '## 1. Overview' in SKILL.md
 - No '## Full Reference' in SKILL.md (should be in references/)
 - No unbalanced or nested fenced code blocks
-- references/full.md exists (router skills exempt)
 - Cross-references (backtick-enclosed `roblox-X`) point to existing skills
 - Local `references/...` links point to real files
 - Supporting files under `references/` are linked from the skill
@@ -33,10 +37,13 @@ from pathlib import Path
 
 import yaml
 
-MAX_SKILL_CHARS = 3000
-# Every skill obeys both size caps. An exemption list used to skip them, which
-# let one reference file grow to twice the cap unnoticed; split oversized
-# skills instead of exempting them.
+# One-file skills: everything an agent needs is in SKILL.md, because facts left
+# in an unread references/full.md were missed in the 2026-11 probe.
+MAX_SKILL_CHARS = 12000
+# Legacy two-file skills: a short SKILL.md that points at references/full.md.
+MAX_QUICK_REF_CHARS = 3000
+# No skill is exempt from its caps. An exemption list used to skip them, which
+# let one reference file grow to twice the cap unnoticed.
 MAX_DESC_CHARS = 150
 # when_to_use is listing metadata (trigger phrases), not hot-loaded body text, so it has
 # its own cap and does not count toward MAX_SKILL_CHARS.
@@ -247,10 +254,16 @@ def validate_skill(skill_dir: str) -> list[str]:
             )
             counted -= len(line) + 1
 
-    # Size check
-    if counted > MAX_SKILL_CHARS:
+    ref_path = os.path.join(skill_dir, "references", "full.md")
+    two_file = os.path.exists(ref_path)
+
+    # Size check: the cap depends on the shape
+    cap = MAX_QUICK_REF_CHARS if two_file else MAX_SKILL_CHARS
+    if counted > cap:
+        shape = "two-file" if two_file else "one-file"
         errors.append(
-            f"{skill_name}: SKILL.md is {counted} chars excluding when_to_use (max {MAX_SKILL_CHARS})"
+            f"{skill_name}: SKILL.md is {counted} chars excluding when_to_use "
+            f"(max {cap} for a {shape} skill)"
         )
     for field in ("name", "description", "last_reviewed", "sources"):
         if field not in fm:
@@ -286,8 +299,8 @@ def validate_skill(skill_dir: str) -> list[str]:
     if "## When to Load" not in content:
         errors.append(f"{skill_name}: missing '## When to Load' section")
 
-    # Quick Reference check
-    if "## Quick Reference" not in content:
+    # Quick Reference check (two-file skills point from it to full.md)
+    if two_file and "## Quick Reference" not in content:
         errors.append(f"{skill_name}: missing '## Quick Reference' section")
 
     # Full Reference should NOT be in SKILL.md
@@ -296,14 +309,8 @@ def validate_skill(skill_dir: str) -> list[str]:
             f"{skill_name}: '## Full Reference' found in SKILL.md (move to references/)"
         )
 
-    # references/full.md check (router skills are exempt)
-    ref_path = os.path.join(skill_dir, "references", "full.md")
-    is_router = fm.get("kind") == "router"
-    if not is_router and not os.path.exists(ref_path):
-        errors.append(f"{skill_name}: missing references/full.md")
-
-    # references/full.md size check (router skills exempt)
-    if not is_router and os.path.exists(ref_path):
+    # references/full.md size check (two-file skills)
+    if two_file:
         with open(ref_path, encoding="utf-8") as f:
             ref_content = f.read()
         if len(ref_content) > MAX_REF_CHARS:
@@ -326,7 +333,7 @@ def validate_skill(skill_dir: str) -> list[str]:
         )
     errors.extend(validate_code_fences(content, f"{skill_name}: SKILL.md"))
     # Also check references/full.md
-    if not is_router and os.path.exists(ref_path):
+    if two_file:
         with open(ref_path, encoding="utf-8") as f:
             ref_content = f.read()
         if re.search(r"^ *```lua(?:[\s,]|$)", ref_content, re.MULTILINE):
@@ -561,6 +568,12 @@ def main():
     luau_errors, luau_recognized, luau_compiled = validate_luau_syntax(documents, sources)
     all_errors.extend(luau_errors)
     print(f"Validated {len(directories)} skills")
+    two_file = sorted(d.name for d in directories if (d / "references" / "full.md").is_file())
+    if two_file:
+        print(
+            f"Still two-file (cut to one file for v3): {len(two_file)} of "
+            f"{len(directories)}: {', '.join(two_file)}"
+        )
     print(
         f"Luau snippets: {luau_recognized} recognized, "
         f"{luau_compiled} compiled"
