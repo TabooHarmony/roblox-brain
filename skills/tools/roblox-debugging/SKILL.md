@@ -20,7 +20,7 @@ sources:
 
 ## When to Load
 
-Any bug hunt: wrong behavior, errors, lag, "works in Studio but not live". Studio MCP mechanics: `roblox-studio-mcp`; shared-Studio etiquette: `roblox-studio-mcp`; performance work: `roblox-performance`; Luau errors: `roblox-luau-core`.
+Any bug hunt: wrong behavior, errors, lag, "works in Studio but not live". Studio MCP mechanics: `roblox-studio-mcp`; shared-Studio etiquette: `roblox-studio-mcp`; performance work: `roblox-performance`; Luau errors: `roblox-luau`.
 
 ## Quick Reference
 

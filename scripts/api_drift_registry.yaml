@@ -322,7 +322,7 @@ entries:
 - id: luau-core-encodingservice-base64
   claim: EncodingService:Base64Encode and :Base64Decode exist and operate on buffers
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
@@ -331,7 +331,7 @@ entries:
 - id: luau-core-encodingservice-compress
   claim: EncodingService:CompressBuffer exists (Zstd, compression levels -7 to 22)
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
@@ -340,7 +340,7 @@ entries:
 - id: luau-core-encodingservice-hash
   claim: EncodingService:ComputeStringHash exists (fast hashes, not password hashing)
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
@@ -350,7 +350,7 @@ entries:
   claim: EncodingService:GetDecompressedBufferSize exists; returns nil on corrupt
     input
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
@@ -420,21 +420,12 @@ entries:
     property: ShirtTemplate
   verified: 2026-09-05
 - id: luau-patterns-stringvalue-value-exists
-  claim: StringValue.Value is a string property; Changed fires with the new value
+  claim: StringValue.Value is a string property capped at 200,000 characters
   files:
-  - path: skills/core/roblox-luau-patterns/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: property_exists
     class: StringValue
-    property: Value
-  verified: 2026-09-05
-- id: luau-patterns-cframevalue-value-exists
-  claim: CFrameValue.Value is a CFrame property; Changed fires with the new value
-  files:
-  - path: skills/core/roblox-luau-patterns/references/full.md
-  check:
-    type: property_exists
-    class: CFrameValue
     property: Value
   verified: 2026-09-05
 - id: teleport-teleportasync-exists
@@ -667,7 +658,7 @@ entries:
 - id: luau-core-vector-lerp-exists
   claim: vector.lerp interpolates Luau vectors; Vector3 uses its Lerp method
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   teaching_needles:
   - vector.lerp
   check:
@@ -1761,7 +1752,7 @@ entries:
 - id: b1-buffer-readvectorf32x3
   claim: buffer.readvectorf32x3 reads a Vector3
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: library_member_exists
     library: buffer
@@ -1770,7 +1761,7 @@ entries:
 - id: b1-buffer-writevectorf32x2
   claim: buffer.writevectorf32x2 writes X and Y only
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: library_member_exists
     library: buffer
@@ -1779,7 +1770,7 @@ entries:
 - id: b1-coroutine-finally
   claim: coroutine.finally registers a callback for when a coroutine ends
   files:
-  - path: skills/core/roblox-luau-patterns/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   teaching_needles:
   - coroutine.finally
   check:
@@ -1790,7 +1781,7 @@ entries:
 - id: b1-workspace-use-new-luau-type-solver
   claim: Workspace.UseNewLuauTypeSolver selects the type solver
   files:
-  - path: skills/core/roblox-luau-types/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: property_exists
     class: Workspace
