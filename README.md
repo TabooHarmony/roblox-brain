@@ -18,7 +18,7 @@
 
 | | Library | Skills | For |
 | :-- | :-- | --: | :-- |
-| 🧱 | **Core** | 10 | Luau, architecture, networking, security, data, performance |
+| 🧱 | **Core** | 8 | Luau, architecture, networking, security, data, performance |
 | 🎮 | **Gameplay** | 11 | Building, physics, NPCs, camera, input, UI, and presentation |
 | 🎨 | **Design** | 6 | Game design, player behavior, growth, analytics, monetization |
 | 🛠️ | **Tools** | 6 | Studio MCP, project tooling, Open Cloud, publishing |
@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 31 skills:**
+**All 29 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -63,18 +63,16 @@ Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (31)
+## Skills (29)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
 <details>
-<summary><strong>🧱 Core</strong> · 10 skills · Luau and development foundations</summary>
+<summary><strong>🧱 Core</strong> · 8 skills · Luau and development foundations</summary>
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-luau-core` | Luau syntax, tables, control flow, string patterns, scope, closures, idioms, and language traps |
-| `roblox-luau-types` | Types, generics, narrowing, inference, sealed/unsealed tables, exports, and Roblox-aware typing |
-| `roblox-luau-patterns` | Module boundaries, object lifecycles, signals, scheduling, fallible calls, and cleanup |
+| `roblox-luau` | Luau traps: task scheduling, coroutine errors, connection leaks, metatables, buffers, type solver and strict-mode gotchas, limits, what changed |
 | `roblox-architecture` | Feature ownership, runtime location, dependencies, startup, and client/server authority |
 | `roblox-networking` | Server-authoritative networking, remote validation, rate limits, and exploit resistance |
 | `roblox-security` | Anti-exploit design, movement, remote, economy, and data hardening |
