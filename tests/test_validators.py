@@ -22,18 +22,24 @@ PART_YAML_BYTES = b"id: Part\nproperties:\n  - name: Part.Position\n"
 
 class ValidatorRegressionTests(unittest.TestCase):
     def test_reference_paths_from_full_reference_resolve_at_skill_root(self):
-        document = ROOT / "skills" / "gameplay" / "roblox-audio" / "references" / "full.md"
-        target = validate_skills._resolve_local_reference(document, "references/full.md")
-        self.assertEqual(target, document)
+        with tempfile.TemporaryDirectory() as tmp:
+            document = Path(tmp) / "skills" / "roblox-example" / "references" / "full.md"
+            document.parent.mkdir(parents=True)
+            document.write_text("# Example reference\n")
+            target = validate_skills._resolve_local_reference(document, "references/full.md")
+            self.assertEqual(target, document)
 
     def test_reference_scanner_handles_luau_resources(self):
-        document = ROOT / "skills" / "design" / "roblox-analytics" / "references" / "full.md"
-        matches = list(
-            validate_skills._local_reference_matches(
-                document,
-                "See [`references/event-batcher.luau`](references/event-batcher.luau).",
+        with tempfile.TemporaryDirectory() as tmp:
+            document = Path(tmp) / "skills" / "roblox-example" / "references" / "full.md"
+            document.parent.mkdir(parents=True)
+            document.write_text("# Example reference\n")
+            matches = list(
+                validate_skills._local_reference_matches(
+                    document,
+                    "See [`references/event-batcher.luau`](references/event-batcher.luau).",
+                )
             )
-        )
         self.assertEqual(matches[0][0], "references/event-batcher.luau")
 
     def test_api_registry_rejects_missing_repository_paths(self):
