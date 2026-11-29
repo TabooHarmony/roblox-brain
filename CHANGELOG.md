@@ -40,6 +40,11 @@ Installs that name a skill (`--skill <name>`) need the new name.
 - Descriptions and `when_to_use` lines trigger on the symptoms users report (fix, review, "overlaps on mobile",
   "data not saving"), not only on building.
 - Teleports and reserved servers moved from `roblox-cloud` to `roblox-architecture`.
+- Line quiz: every line was asked of Opus 5.5 with no skills as a developer question, and lines it answered
+  fully in two of two samples were cut (`roblox-luau` lost 17 of 41 lines).
+- Studio-verified 2026-11-29: the default hotbar shows 10 slots on desktop but 3 on touch devices (`roblox-ui`);
+  any partial `Head.Transparency` on a dynamic head drops the skin but leaves eyes and mouth opaque
+  (`roblox-animation-vfx`).
 
 ### Added
 
