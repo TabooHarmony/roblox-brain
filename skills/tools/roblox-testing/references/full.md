@@ -69,7 +69,7 @@ return { makeFakeStore = makeFakeStore, grantCoins = grantCoins }
 
 Real DataStores use `UpdateAsync` for this; the point is the seam, not the save pattern (`roblox-data`).
 
-**Shared rules on both sides.** When client and server both run a rule (weapon state, hitboxes, cooldowns), one pure module serves both. A test of that module covers prediction and validation at once (`roblox-networking` §3b).
+**Shared rules on both sides.** When client and server both run a rule (weapon state, hitboxes, cooldowns), one pure module serves both. A test of that module covers prediction and validation at once (`roblox-networking` §3).
 
 **Make clocks and randomness inputs.** Pass `now` into functions instead of calling `os.clock()` inside them, and pass a `Random` object instead of using `math.random`. Then a test can fix the seed and the time.
 
@@ -369,7 +369,7 @@ Use it for lobby, matchmaking, and join/leave flows. Studio's MCP `start_stop_pl
 - The Device Simulator (`StudioDeviceSimulatorService`) switches device profiles.
 - Both are Studio-only.
 
-**Network conditions.** Test prediction and timers under simulated latency and jitter (Studio's network simulator), not only at zero ping (`roblox-networking` §3b).
+**Network conditions.** Test prediction and timers under simulated latency and jitter (Studio's network simulator), not only at zero ping (`roblox-networking` §3).
 
 ## 8. What to test, by risk
 
@@ -378,7 +378,7 @@ Use it for lobby, matchmaking, and join/leave flows. Studio's MCP `start_stop_pl
 - **Test through the real client sender.** Server tests that call the handler directly passed while the real path was broken. In one case a removed config field silently gated the client code that sent hits. In another, the server dropped packets whose slot argument was out of range because a new weapon reused that field. When you remove a config field, grep everything it gates.
 - **Walk every early return.** When a bug survives a fix, read live state first: both sides stuck at the same value means the server refused before spending. Then walk every early return on the server path for that packet, including range checks.
 - **Fire tools repeatedly.** Bugs that appear on the second or third activation (can't refire, double fire, breaks after the third shot) recurred across sessions. Fire each tool 5 or more times, including after reload and swap, and log every server-side rejection with its reason.
-- **Test from the timer's last frame.** Cooldown and reload boundaries break there, not on a fresh weapon (`roblox-networking` §3b).
+- **Test from the timer's last frame.** Cooldown and reload boundaries break there, not on a fresh weapon (`roblox-networking` §3).
 - **Fuzz entity ids and numbers.** Send NaN, infinity, negatives, fractions, and dead ids to every remote that takes ids or numbers.
 
 **Saves (`roblox-data`).**

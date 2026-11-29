@@ -17,7 +17,7 @@ sources:
 
 ## When to Load
 
-Fixing or reviewing ragdolls, corpses, knockback, ownership, hit queries or physics cost. Server Authority: `roblox-security`.
+Fixing or reviewing ragdolls, corpses, knockback, ownership, hit queries or physics cost. Server Authority: `roblox-networking`.
 
 "Field-measured" = measured in one of the owner's projects; verify on your content.
 
@@ -87,7 +87,7 @@ Kill knockback (field-measured): death-frame pushes moved bodies ~3 studs while 
 - A client can't make a server-anchored part fall by unanchoring it locally: clone into a local folder and hide the original locally.
 - Client moves of an anchored HumanoidRootPart don't replicate; server position checks then silently reject actions.
 - Anchoring a character root to freeze it gives infinite assembly mass: mass-scaled forces become infinite and position goes NaN on unanchor. Freeze with zero walk/jump.
-- Player-owned physics is not a security boundary. Server Authority (`Workspace.AuthorityMode = Server`) keeps core objects server-owned with prediction; `SetNetworkOwner()` is not a substitute. Continuous input goes through `RunService:BindToSimulation()` (needs `Workspace.UseFixedSimulation`); make hit transitions idempotent across resimulation. Movers and `BodyMover`s may need rework ([DevForum 2026-07](https://devforum.roblox.com/t/full-release-ship-fair-and-competitive-games-with-server-authority/4727993/5)). Details: `roblox-security`.
+- Player-owned physics is not a security boundary. Server Authority (`Workspace.AuthorityMode = Server`) keeps core objects server-owned with prediction; `SetNetworkOwner()` is not a substitute. Continuous input goes through `RunService:BindToSimulation()` (needs `Workspace.UseFixedSimulation`); make hit transitions idempotent across resimulation. Movers and `BodyMover`s may need rework ([DevForum 2026-07](https://devforum.roblox.com/t/full-release-ship-fair-and-competitive-games-with-server-authority/4727993/5)). Details: `roblox-networking`.
 
 Field-measured:
 - Judge a launch by `AssemblyCenterOfMass`/`AssemblyLinearVelocity`, not one part (a tipping plate raised a corner 88 studs at zero velocity).
