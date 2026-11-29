@@ -34,17 +34,17 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 
 - Studio shows an old tree -> the Rojo plugin syncs only from the server and port it is connected to; files on disk alone change nothing. Serve the checkout you edited and connect to it. A running serve also keeps its old tree after `*.project.json` edits or package installs (the next sync can delete instances): restart serve and reconnect.
 - Rojo drops the connection every time serve restarts -> the **stock plugin never reconnects after a server restart, whatever its Auto Reconnect and Confirmation settings** (field-observed, Rojo 7.7). Zero-click needs a patched plugin or a bridge that detects the new server, reconnects and accepts the sync for the matching place ID; otherwise reconnect by hand.
-- Meshes sync as grey boxes -> live sync can't set `MeshPart.MeshId`, terrain or CSG (Roblox's Rojo docs). Upload the mesh as an asset and reference its id, or import the built file (`rojo build`) into Studio.
-- Uploads duplicate assets -> asset-sync tools such as Asphalt skip unchanged files by hashes in their lockfile. Re-running with a missing or stale lockfile re-uploads everything as new assets. Commit sources, generated id catalog and lockfile together.
-- Importing thousands of meshes one at a time -> the Studio **Importer queue**: select many files, set one item (including **Creator** = the group), right-click -> **Apply settings to all**, then import all. Don't open several Studios. Scripted uploads go through the Open Cloud Assets API with the group as creator (`roblox-cloud`).
-- Need group uploads from a script or CI -> in-engine `CreateAssetAsync` reported "not available yet" in Studio (field-observed); use an Open Cloud key with asset write scope set up for the group.
+- Meshes sync as grey boxes -> live sync can't set `MeshPart.MeshId`, terrain or CSG (Roblox's Rojo docs). Upload the mesh as an asset and reference its id, or import the built file (`rojo build`). Uploading with an asset-sync tool: keep its lockfile (next trap).
+- Uploads duplicate assets -> Asphalt-style tools skip unchanged files by lockfile hashes; a missing or stale lockfile re-uploads everything as new assets. Commit sources, catalog and lockfile together.
+- Importing thousands of meshes one at a time -> the Studio **Importer queue**: select many files, set one item (including **Creator** = the group), right-click -> **Apply settings to all**, then import all. Don't open several Studios.
+- Uploads from an agent or CI -> in-engine `CreateAssetAsync` reported "not available yet" (field-observed). Agent in Studio: the MCP's `open_cloud_invoke`, no key; a group game uploads to the group (`roblox-studio-mcp` §2). CI: an Open Cloud key with asset write scope for the group.
 - Two devs with Rojo overwrite each other -> Rojo owns code only; map, models and UI stay in Studio (Team Create). Each dev serves into **their own** dev place, `servePlaceIds` pins each project to its place, and everyone pins the **same Rojo version** in `rokit.toml`.
 - Stray duplicate folders keep coming back -> `$ignoreUnknownInstances: true` leaves Studio-only instances alone. Set it `false` on containers that hold only disk code (deletes anything not on disk); keep `true` on shared services with Studio-made content. A disk folder under `$path` named like an explicit project child creates two same-named folders (field-observed).
 - `stylua --check` or codegen staleness fails on untouched files (Windows) -> `core.autocrlf=true` wrote CRLF. Add `* text eol=lf` to `.gitattributes` before trusting any gate.
-- Rojo 7.7 serve crashes or stops applying edits -> its watcher can crash on atomic writes (a formatter's `*.tmp`, a package manager replacing `Packages/`). Never install packages while serving; format only changed files; restart serve. Before a measured playtest, read back a value you just changed from the live peer.
+- Rojo 7.7 serve crashes or stops applying edits -> its watcher can crash on atomic writes (a formatter's `*.tmp`, a package manager replacing `Packages/`). Never install packages while serving; format only changed files; restart serve. Before measuring, read back a just-changed value from the live peer.
 - CI publish rejected -> publishing needs a **user-owned** API key with `universe:publish` (+ `universe-places:write` to save versions); group-owned keys can't be granted publish (Roblox's Rojo docs).
-- "0 errors" while types are broken -> luau-lsp prints `TypeError:` lines, so a filter on lowercase `error` misses them; a combined summary may be selene's alone.
-- Blender FBX import lands mirrored in X -> fix the export's axis/handedness, not the layout. Check with an **asymmetric** anchor (a marker at +X only): front/up anchors can't detect a mirror.
+- "0 errors" while types are broken -> luau-lsp prints `TypeError:` lines, so a filter on lowercase `error` misses them.
+- Blender FBX import lands mirrored in X -> the Blender-to-Studio axis/handedness conversion itself can mirror X, not only a script's axis swap (field-observed). Fix it in the export, not the layout. Check with an **asymmetric** anchor (a marker at +X only): front/up anchors can't detect a mirror.
 
 ## Review checklist
 
@@ -97,5 +97,5 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 
 ## 6. Docs for agents
 
-- Route first: `https://create.roblox.com/docs/llms.txt` (top index), `/docs/reference/engine/llms.txt` (Engine API, Luau in-experience), `/docs/cloud/llms.txt` (Open Cloud HTTP). Mixing them produces non-functional code.
+- Route first: `https://create.roblox.com/docs/llms.txt` (top index), `/docs/reference/engine/llms.txt` (Engine API, Luau in-experience), `/docs/cloud/llms.txt` (Open Cloud HTTP).
 - Append `.md` to any docs URL for page source. For machine-checkable answers read `https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/<Class>.yaml` (types, security, capabilities, `Deprecated` tags).

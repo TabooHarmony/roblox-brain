@@ -544,18 +544,16 @@ class ValidatorRegressionTests(unittest.TestCase):
         self.assertNotIn("```luau\n\n```luau", receipts)
 
     def test_mcp_contract_names_asset_generation_and_completion(self):
-        full = (ROOT / "skills/tools/roblox-studio-mcp" / "references" / "full.md").read_text(encoding="utf-8")
+        # One-file skill: the built-in Studio MCP's tool map, Open Cloud and
+        # read-back rule all live in SKILL.md.
+        skill = (ROOT / "skills/tools/roblox-studio-mcp" / "SKILL.md").read_text(encoding="utf-8")
         building = (ROOT / "skills/gameplay/roblox-building" / "SKILL.md").read_text(encoding="utf-8")
         for token in ("generate_procedural_model", "generate_mesh", "generate_material"):
-            self.assertIn(token, full)
+            self.assertIn(token, skill)
             self.assertIn(token, building)
-        self.assertIn("search_asset", full)
-        self.assertIn("insert_asset", full)
-        self.assertIn("generationId", full)
-        compact = (ROOT / "skills/tools/roblox-studio-mcp" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("generate_*", compact)  # entry point abbreviates the generate tool family
-        self.assertIn("wait_job_finished", compact)
-        self.assertIn("read back", compact.lower())
+        for token in ("search_asset", "insert_asset", "wait_job_finished", "studio_id", "open_cloud_invoke"):
+            self.assertIn(token, skill)
+        self.assertIn("read the target back", skill.lower())
 
     def test_mirror_check_reports_presence_not_freshness(self):
         # F16 regression: --check output must state it is presence-only and

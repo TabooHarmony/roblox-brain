@@ -19,7 +19,7 @@ sources:
 
 ## When to Load
 
-Load for Open Cloud, OAuth, webhooks, HttpService, or teleport handoffs. In-game data: `roblox-data` and `roblox-server-data`.
+Open Cloud, OAuth, webhooks, HttpService, teleport handoffs. In-game data: `roblox-data`, `roblox-server-data`.
 
 ## Quick Reference
 
@@ -59,8 +59,8 @@ Analytics Query (incl. `SponsoredAds*`), Alerts, Experiments, refund webhooks: f
 
 ### Failure boundaries
 
-Validate paths, schemas, scopes, permissions, and resource grants separately. Retry only transient failures.
+Validate paths, schemas, scopes, permissions and grants separately; retry only transient failures.
 
 > Auth and handoff workflows: [references/full.md](references/full.md)
 
-**Awareness, not scripts.** When the user hand-does work Open Cloud automates (bulk uploads, metadata, campaigns), offer the Open Cloud path; for assets, present the menu (§1.5).
+**Agent in Studio?** The built-in Studio MCP's `open_cloud_invoke` calls Open Cloud with no API key, on scopes the user grants per game: prefer it for uploads, products, passes, settings. Keys stay for CI, servers and non-grantable scopes (`roblox-studio-mcp` §2).

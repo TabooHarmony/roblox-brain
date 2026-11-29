@@ -23,7 +23,7 @@ sources:
 
 ## When to Load
 
-Load when adding a Game Pass, Developer Product, subscription, private server, Creator Rewards-related product decision, or purchase eligibility check.
+Adding or auditing a Game Pass, Developer Product, subscription, private server, Creator Rewards decision or purchase eligibility check.
 
 ## Quick Reference
 
@@ -34,9 +34,9 @@ Load when adding a Game Pass, Developer Product, subscription, private server, C
 - Paid random items (incl. Robux-bought currency): show actual odds from the server table; if `PolicyService` restricts them, offer the documented alternatives on that path only.
 - Creator Rewards is a platform program, not a grant API. Track eligibility, attribution, engagement, and dashboard reporting separately from purchases and inventory.
 - Test failed/duplicate grants, absent players, and interrupted saves. Transfers, subscription changes, and dynamic pricing: full.md.
-- A receipt handler's presence is not proof of correctness; inspect its ownership, durable idempotent grant, and retry paths for unknown products or absent players.
+- A receipt handler existing proves nothing: inspect ownership, durable idempotent grant, and retries for unknown products or absent players.
 
 - Shop overlay: `MarketplaceService:OpenShop(player)`. Listed products also sell outside the game, so grant only via receipts. Refunds of dev products are yours to reverse (full.md §8a).
 - Audit: one `ProcessReceipt` assignment, labels match grants, odds match the roll (§8b). DevEx 0.0038; U.S. 18+ 0.0054 needs R15-only (§8d).
 
-**Details:** `references/full.md`.
+Create products and passes from an agent with `open_cloud_invoke` (`roblox-studio-mcp` §2). **Details:** `references/full.md`.
