@@ -27,7 +27,7 @@ sources:
 
 ## When to Load
 
-Diagnosing why a game isn't growing, or planning ads, thumbnails, experiments and LiveOps. Event instrumentation: `roblox-analytics`. Products: `roblox-monetization`. Core loop and FTUE: `roblox-game-design`. Release gates and content ratings: `roblox-publish-checklist`.
+Diagnosing why a game isn't growing, or planning ads, thumbnails, experiments and LiveOps. Event instrumentation: `roblox-analytics`. Products and purchase policy: `roblox-monetization`. Release gates and content ratings: `roblox-publish-checklist`.
 
 Facts below were checked against the creator-docs on 2026-11-25 unless marked "field report" (operator experience, not platform rules).
 

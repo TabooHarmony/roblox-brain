@@ -20,7 +20,7 @@
 | :-- | :-- | --: | :-- |
 | 🧱 | **Core** | 6 | Luau, architecture, networking, security, data, performance |
 | 🎮 | **Gameplay** | 9 | World building and lighting, physics, NPCs, camera, input, UI, and presentation |
-| 🎨 | **Design** | 5 | Game design, player behavior, growth, analytics, monetization |
+| 🎨 | **Design** | 3 | Growth, analytics, monetization |
 | 🛠️ | **Tools** | 5 | Studio MCP, project tooling, Open Cloud, debugging and testing, publishing |
 
 Each skill has a short entry point and a deeper reference with examples and API details.
@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 25 skills:**
+**All 23 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -63,7 +63,7 @@ Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (25)
+## Skills (23)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
@@ -99,15 +99,13 @@ Expand a library to see its skills. The full-repo install includes all four.
 </details>
 
 <details>
-<summary><strong>🎨 Design</strong> · 5 skills · Play, retention, and economy</summary>
+<summary><strong>🎨 Design</strong> · 3 skills · Growth, data, and economy</summary>
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-game-design` | Core loops, tutorials, levels, economy structure, and game feel |
-| `roblox-player-psychology` | First-minute psychology, reward schedules, pricing, RNG/pity, and community loops |
 | `roblox-growth` | Home recommendations, dashboard stats, the Kids & Select gate, experiments, ads, thumbnails, and LiveOps |
 | `roblox-analytics` | Custom events, economy tracking, funnels, first-session traces, and event taxonomy |
-| `roblox-monetization` | Game Passes, Developer Products, receipts, subscriptions, and policy checks |
+| `roblox-monetization` | Passes and free trials, Developer Product receipts, subscriptions, paid random items and policy, social-reward limits |
 
 </details>
 

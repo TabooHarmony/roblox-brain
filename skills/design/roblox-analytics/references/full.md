@@ -452,7 +452,7 @@ These lessons come from first-session tracing in individual projects. Treat the 
 
 - The dashboard shows events about a day later. Verify instrumentation from your own logs first.
 
-**Count sales from server receipts.** Client-reported "bought" events showed up with no matching grant, so a client event is at most an intent signal. Report prompts, closes, and server grants as separate rows (`roblox-monetization` §8b).
+**Count sales from server receipts.** Client-reported "bought" events showed up with no matching grant, so a client event is at most an intent signal. Report prompts, closes, and server grants as separate rows (`roblox-monetization` review checklist).
 
 **Version your counters.** Custom events carry no place version. For per-build comparisons, keep your own counters keyed by `game.PlaceVersion`, and print every key the store holds when you audit.
 
