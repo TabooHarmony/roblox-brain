@@ -321,7 +321,7 @@ The stronger triggers followed a milestone, such as a starter pack after the fir
 - Assign arms with a stable hash of the test id and UserId.
 - Keep past buyers in the control arm.
 - Read prices with `GetProductInfo`, and show a placeholder until it answers.
-- Roblox Experiments can drive the split instead (`roblox-growth-design`).
+- Roblox Experiments can drive the split instead (`roblox-growth` §5).
 
 ## 8c. Rewarded video (official)
 

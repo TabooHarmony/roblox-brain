@@ -378,7 +378,7 @@ Breakdown and filter dimensions use the names `CustomField1`..`CustomField3`, wh
   - Your code must remove developer product benefits (`roblox-monetization`).
 - **Subscription Refunded** is a separate trigger.
 - **Right to Erasure Request** fires for RTBF. Prefer data store deletion templates where they fit (`roblox-data`).
-- **Early Harm Detection** fires when an experiment shows critical harm early (`roblox-growth-design`).
+- **Early Harm Detection** fires when an experiment shows critical harm early (`roblox-growth` §5).
 
 Verify the signature and make each handler idempotent on the transaction id (§6).
 
@@ -413,7 +413,7 @@ Verify the signature and make each handler idempotent on the transaction id (§6
   - Friends still land together, and so do players behind one public IP (siblings on one router): matchmaking treats both as preferred.
   - With "Fill completely", everyone shares servers.
 - `TeleportAsync` with `TeleportOptions.ServerInstanceId` still moves a non-friend into a specific `JobId` past reserved slots, so an invite can be a teleport to the host's `JobId`. A closed `JobId` fails with `TeleportInitFailed` `GameEnded`.
-- Publishing doesn't change the social slot setting; set it per place in Creator Hub. See `roblox-growth-design` §2 for how solo servers hid a social design.
+- Publishing doesn't change the social slot setting; set it per place in Creator Hub. Reserved friend slots can leave strangers one open slot, so most new players play alone: pack servers if the design is social.
 
 **Private and VIP teleports: open reports.** These come from the [announcement thread](https://devforum.roblox.com/t/teleports-to-private-vip-servers-are-now-allowed/4963250) and aren't confirmed in the docs:
 

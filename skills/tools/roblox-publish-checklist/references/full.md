@@ -142,7 +142,7 @@ Dashboard UI and policy can change. Use the linked current Creator Hub pages as 
 
 - A game without content ratings has restricted playability for all players.
 - A game with no restricted content starts at 16+ after the age-restricted question. Once it meets the Kids and Select requirements, Roblox reviewers assign IARC ratings for you to review and accept.
-- Minimal or Mild ratings are required for Kids (5–8) and Select (9–15) eligibility (`roblox-growth-design`).
+- Minimal or Mild ratings are required for Kids (5–8) and Select (9–15) eligibility (`roblox-growth` §2).
 - The questionnaire covers violence, gambling depictions, media sharing, AI interaction, cross-experience content, social hangouts, free-form creation, and continuous feeds.
 - Inaccurate answers expose the game and account to moderation, and moderation checks for discrepancies.
 - Before launch, map innocuous-seeming mechanics to categories. Chasing or hitting can count as violence.

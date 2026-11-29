@@ -2005,3 +2005,25 @@ entries:
     class: Player
     member: RequestStreamAroundAsync
   verified: 2026-11-27
+- id: growth-configservice-getconfigforplayerasync-exists
+  claim: ConfigService:GetConfigForPlayerAsync gives the per-player snapshot experiments need
+  files:
+  - path: skills/design/roblox-growth/SKILL.md
+  teaching_needles:
+  - GetConfigForPlayerAsync
+  check:
+    type: member_exists
+    class: ConfigService
+    member: GetConfigForPlayerAsync
+  verified: 2026-11-28
+- id: growth-notifications-canpromptoptinasync-exists
+  claim: ExperienceNotificationService:CanPromptOptInAsync gates PromptOptIn
+  files:
+  - path: skills/design/roblox-growth/SKILL.md
+  teaching_needles:
+  - CanPromptOptInAsync
+  check:
+    type: member_exists
+    class: ExperienceNotificationService
+    member: CanPromptOptInAsync
+  verified: 2026-11-28
