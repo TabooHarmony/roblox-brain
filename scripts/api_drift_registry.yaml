@@ -40,7 +40,7 @@ entries:
 - id: lighting-style-exists
   claim: Lighting.LightingStyle is the current artistic-intent property
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Lighting
@@ -50,7 +50,7 @@ entries:
   claim: Lighting.PrioritizeLightingQuality is the current quality-distance preference
     property
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Lighting
@@ -59,7 +59,7 @@ entries:
 - id: lighting-style-script-writable
   claim: Lighting.LightingStyle is script-writable
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: Lighting
@@ -69,7 +69,7 @@ entries:
 - id: lighting-prioritize-quality-script-writable
   claim: Lighting.PrioritizeLightingQuality is script-writable
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: Lighting
@@ -80,8 +80,7 @@ entries:
   claim: Lighting.Technology is deprecated (superseded by LightingStyle/PrioritizeLightingQuality)
     and non-scriptable
   files:
-  - path: skills/gameplay/roblox-lighting/SKILL.md
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_deprecation_status
     class: Lighting
@@ -296,7 +295,7 @@ entries:
 - id: building-meshpart-meshid-not-script-writable
   claim: MeshPart.MeshId is read-only to ordinary runtime scripts
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: MeshPart
@@ -306,7 +305,7 @@ entries:
 - id: building-surfaceappearance-colormap-plugin-only
   claim: SurfaceAppearance.ColorMap is not an ordinary runtime-write property
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: SurfaceAppearance
@@ -350,37 +349,10 @@ entries:
     class: EncodingService
     member: GetDecompressedBufferSize
   verified: 2026-09-05
-- id: building-createeditableimage-exists
-  claim: AssetService:CreateEditableImage exists (options table with Size)
-  files:
-  - path: skills/gameplay/roblox-building/references/full.md
-  check:
-    type: member_exists
-    class: AssetService
-    member: CreateEditableImage
-  verified: 2026-09-05
-- id: building-editableimage-writepixelsbuffer
-  claim: EditableImage:WritePixelsBuffer exists and takes a buffer
-  files:
-  - path: skills/gameplay/roblox-building/references/full.md
-  check:
-    type: member_exists
-    class: EditableImage
-    member: WritePixelsBuffer
-  verified: 2026-09-05
-- id: building-editableimage-size-property
-  claim: EditableImage has a read-only Size property (Vector2)
-  files:
-  - path: skills/gameplay/roblox-building/references/full.md
-  check:
-    type: property_exists
-    class: EditableImage
-    property: Size
-  verified: 2026-09-05
 - id: building-editablemesh-raycastlocal
   claim: EditableMesh:RaycastLocal exists (used for paint-on-mesh UV lookup)
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: EditableMesh
@@ -1583,7 +1555,7 @@ entries:
 - id: b1-editablemesh-batch-add
   claim: EditableMesh:BatchAdd exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: EditableMesh
@@ -1592,7 +1564,7 @@ entries:
 - id: b1-editablemesh-batch-set-values
   claim: EditableMesh:BatchSetValues exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: EditableMesh
@@ -1601,7 +1573,7 @@ entries:
 - id: b1-terrain-set-material-slot
   claim: Terrain:SetMaterialSlot assigns custom terrain material slots
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: Terrain
@@ -1610,7 +1582,7 @@ entries:
 - id: b1-assetservice-create-decal-async
   claim: AssetService:CreateDecalAsync exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: AssetService
@@ -1619,7 +1591,7 @@ entries:
 - id: b1-assetservice-prompt-create-platform-content
   claim: AssetService:PromptCreatePlatformContentAsync exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: AssetService
@@ -1648,7 +1620,7 @@ entries:
 - id: b1-lighting-lighting-style
   claim: Lighting.LightingStyle exists
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Lighting
@@ -1657,7 +1629,7 @@ entries:
 - id: b1-lighting-prioritize-quality-writable
   claim: Lighting.PrioritizeLightingQuality is script-writable
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: Lighting
@@ -1667,7 +1639,7 @@ entries:
 - id: b1-lighting-technology-deprecated
   claim: Lighting.Technology is deprecated
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_deprecation_status
     class: Lighting
@@ -1677,7 +1649,7 @@ entries:
 - id: b1-decal-emissive-mask-content
   claim: Decal.EmissiveMaskContent makes decals glow
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Decal
@@ -1786,7 +1758,7 @@ entries:
 - id: b1-editablemesh-add-face-tuple
   claim: EditableMesh:AddFace takes vertex IDs as a tuple (triangles or quads)
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: method_parameter_type
     class: EditableMesh
