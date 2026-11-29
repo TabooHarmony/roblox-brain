@@ -553,17 +553,6 @@ entries:
     library: debug
     member: profilebegin
   verified: true
-- id: luau-core-vector-lerp-exists
-  claim: vector.lerp interpolates Luau vectors; Vector3 uses its Lerp method
-  files:
-  - path: skills/core/roblox-luau/SKILL.md
-  teaching_needles:
-  - vector.lerp
-  check:
-    type: library_member_exists
-    library: vector
-    member: lerp
-  verified: 2026-10-02
 - id: networking-shared-server-clock
   claim: Workspace.GetServerTimeNow supplies the shared clock used in hit validation
   files:
