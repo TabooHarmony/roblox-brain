@@ -220,7 +220,6 @@ entries:
   claim: RunService:BindToSimulation requires Workspace.UseFixedSimulation
   files:
   - path: skills/gameplay/roblox-animation-vfx/SKILL.md
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
   - path: skills/gameplay/roblox-input/SKILL.md
   - path: skills/core/roblox-networking/SKILL.md
   - path: skills/gameplay/roblox-physics/SKILL.md
@@ -639,7 +638,7 @@ entries:
 - id: animation-ended-event
   claim: AnimationTrack.Ended is the post-fade cleanup signal
   files:
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
+  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
   teaching_needles: [Ended]
   check:
     type: member_exists
@@ -1559,7 +1558,7 @@ entries:
 - id: b1-animationtrack-set-parameter
   claim: AnimationTrack:SetParameter drives Animation Graph parameters
   files:
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
+  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
   check:
     type: member_exists
     class: AnimationTrack
@@ -1568,7 +1567,7 @@ entries:
 - id: b1-animation-node-blend-mode-add
   claim: AnimationNodeBlendMode has an Add item
   files:
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
+  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
   teaching_needles:
   - AnimationNodeBlendMode
   check:
@@ -1777,4 +1776,15 @@ entries:
     class: MarketplaceService
     method: PromptGamePassPurchase
     contains: mocked purchases don't check
+  verified: 2026-11-29
+- id: animator-prefer-lod-enabled
+  claim: Animator.PreferLodEnabled controls per-animator animation LOD throttling
+  files:
+  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
+  teaching_needles:
+  - PreferLodEnabled
+  check:
+    type: property_exists
+    class: Animator
+    property: PreferLodEnabled
   verified: 2026-11-29

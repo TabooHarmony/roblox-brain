@@ -92,7 +92,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | `roblox-camera` | Camera types, CFrame math, custom controllers, cutscenes, and screen shake |
 | `roblox-input` | Input traps: reserved default keys, touch action buttons, PreferredInput and TV remotes, menu gating and cancel paths, locked mouse, button glyphs, Input Action System |
 | `roblox-ui` | UI traps: safe areas and canvas measurement, scaling, clipping and CanvasGroup, gamepad focus, console/TV, orientation, backpack limits, UI API quirks |
-| `roblox-animation-vfx` | Animations, particles, beams, trails, tweens, and camera feedback |
+| `roblox-animation-vfx` | Animator playback and replication, priorities, Animation Graphs, particles, trails, Highlight |
 | `roblox-audio` | SoundService, spatial audio, music systems, and SFX |
 | `roblox-text` | Text traps: filtering and `####`, player-written text, chat compliance and delivery, platform-integrated chat, translation capture and parameters |
 
