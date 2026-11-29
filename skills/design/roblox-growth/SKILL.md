@@ -33,7 +33,7 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 
 ## Traps (symptom -> cause -> fix)
 
-- "All-ages game gets no kids" -> new all-ages games reach only age-checked 16+ users until **100 unique plays by highly engaged age-checked users within 60 days** (evaluated hourly; was 500, then 250 in Aug 2026, 100 in Nov 2026). Track it in Creator Hub > game > Publish Settings > **Manage Audience**. **25** is a separate fee-refund number, not the gate (§2). <!-- temporal: 2026-11 -->
+- "All-ages game gets no kids" -> new all-ages games reach only age-checked 16+ users until **100 unique plays by highly engaged age-checked users within 60 days** (evaluated hourly; was 250 until Nov 2026). Track it in Creator Hub > game > Publish Settings > **Manage Audience**. Clearing it only widens the audience: ranking still runs on the §1 signals. **25** is a separate fee-refund number, not the gate (§2). <!-- temporal: 2026-11 -->
 - "My ads boosted my Home ranking" / "ads hurt it" -> neither: Home ranking (RFY) uses only users acquired organically from Home recommendations; ads, search, friends and socials feed only retrieval. Ad traffic is a seed cohort, not a ranking fix (§1).
 - Ad spend/impressions/clicks "not in any API" -> they are: Analytics Query API `SponsoredAdsClicks`, `SponsoredAdsImpressions`, `SponsoredAdsSpendUsd` (hourly or daily; `AdId` dimension). Plays, **CPP**, attributed earnings and ROAS are **only in Ads Manager** (§3). <!-- temporal: 2026-11 -->
 - Own CPP (spend ÷ new joins) disagrees with Ads Manager -> Ads Manager divides spend by **attributed** plays only, and plays/earnings lag **up to 48 h**. Compare creatives per asset in Ads Manager after 48 h and after `LEARNING` ends, over the same dates (§3).
