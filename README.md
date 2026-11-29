@@ -19,8 +19,8 @@
 | | Library | Skills | For |
 | :-- | :-- | --: | :-- |
 | 🧱 | **Core** | 6 | Luau, architecture, networking, security, data, performance |
-| 🎮 | **Gameplay** | 11 | Building, physics, NPCs, camera, input, UI, and presentation |
-| 🎨 | **Design** | 6 | Game design, player behavior, growth, analytics, monetization |
+| 🎮 | **Gameplay** | 10 | World building and lighting, physics, NPCs, camera, input, UI, and presentation |
+| 🎨 | **Design** | 5 | Game design, player behavior, growth, analytics, monetization |
 | 🛠️ | **Tools** | 6 | Studio MCP, project tooling, Open Cloud, publishing |
 
 Each skill has a short entry point and a deeper reference with examples and API details.
@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 28 skills:**
+**All 27 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -63,7 +63,7 @@ Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (28)
+## Skills (27)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
@@ -82,18 +82,17 @@ Expand a library to see its skills. The full-repo install includes all four.
 </details>
 
 <details>
-<summary><strong>🎮 Gameplay</strong> · 11 skills · What players see and do</summary>
+<summary><strong>🎮 Gameplay</strong> · 10 skills · What players see and do</summary>
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-building` | Geometry, maps, props, generated assets, and build verification |
+| `roblox-building` | World-building traps: z-fighting, gaps, map collision, store-asset scripts, EditableMesh budget, Studio MCP generators, lighting tech, light leaks, post effects |
 | `roblox-physics` | Ragdoll, ownership, raycast and contact-cost traps, with a fix checklist |
 | `roblox-npc-ai` | Pathfinding, state machines, detection, spawning, and network ownership |
 | `roblox-camera` | Camera types, CFrame math, custom controllers, cutscenes, and screen shake |
 | `roblox-input` | Input traps: reserved default keys, touch action buttons, PreferredInput and TV remotes, menu gating and cancel paths, locked mouse, button glyphs, Input Action System |
 | `roblox-ui` | UI traps: safe areas and canvas measurement, scaling, clipping and CanvasGroup, gamepad focus, console/TV, orientation, backpack limits, UI API quirks |
 | `roblox-animation-vfx` | Animations, particles, beams, trails, tweens, and camera feedback |
-| `roblox-lighting` | Lighting, atmosphere, post-processing, and day/night cycles |
 | `roblox-audio` | SoundService, spatial audio, music systems, and SFX |
 | `roblox-localization` | Translation tables, locale handling, and auto-translation |
 | `roblox-text-chat` | TextChatService channels, commands, bubble chat, filtering, platform-integrated chat, and legacy migration |
