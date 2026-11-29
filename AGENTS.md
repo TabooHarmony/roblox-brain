@@ -12,7 +12,7 @@ Hosts discover skill names and descriptions from each `SKILL.md`, then load the 
 
 Why one file: in the 2026-11 probe, facts that sat in an unread `references/full.md` were missed, and answers that did read a long reference came out broad and hedged.
 
-A `references/` folder is allowed only by exception (for example a long source file), and `SKILL.md` must link every file in it. Legacy two-file skills (a 3,000-char `SKILL.md` with `## Quick Reference` plus `references/full.md` up to 50,000 chars) still validate until each one is cut for v3; the validator lists them.
+A `references/` folder is allowed only by exception (for example a long source file): `SKILL.md` must link every file in it, and each stays under 50,000 chars.
 
 The README is the human-facing catalogue. Skill hosts discover the individual `SKILL.md` files directly.
 
@@ -59,26 +59,25 @@ Symptom -> what to check -> fix (may be merged into Traps when every trap is sym
 Numbered sections for the evidence and short snippets the top sections point to (`roblox-physics` §2). Code examples in ```luau blocks, only when the trap is the code.
 ```
 
-**Required sections**: `## When to Load` (plus `## Quick Reference` in legacy two-file skills)
+**Required sections**: `## When to Load`
 **Banned sections**: `## Overview`, `## 1. Overview`, `## Full Reference`
 
 ## Adding a New Skill
 
 1. Create `skills/<core|gameplay|design|tools>/roblox-<name>/SKILL.md` following the structure above (one file, under 12,000 chars)
-2. Add a row to `README.md` in the appropriate skills table and update the skill count badge
+2. Add a row to `README.md` in the appropriate skills table and update the skill counts
 3. Run `python3 scripts/validate_skills.py`: must pass
 4. If the skill makes API claims, add focused entries to `scripts/api_drift_registry.yaml`
 
 ## Validation
 
 Run `python3 scripts/validate_skills.py` before committing. Checks:
-- One-file SKILL.md under 12,000 chars (the `when_to_use` line is not counted); legacy two-file: SKILL.md under 3,000 and references/full.md under 50,000
+- SKILL.md under 12,000 chars (the `when_to_use` line is not counted); any exception file under `references/` under 50,000
 - `when_to_use`, when present, is a non-empty string under 300 chars
 - Description under 150 chars
 - Required frontmatter: name, description, last_reviewed, sources
 - sources field is not empty (use `[original]` for synthesis)
 - `## When to Load` section present
-- `## Quick Reference` section present (legacy two-file skills)
 - No `## Overview` or `## 1. Overview` in SKILL.md
 - No `## Full Reference` in SKILL.md
 - No ```lua code blocks (use ```luau)
@@ -117,7 +116,7 @@ CI runs on all branches (`.github/workflows/ci.yml`).
 
 | File | Purpose |
 |------|---------|
-| `skills/{core,gameplay,design,tools}/*/SKILL.md` | The skill (legacy skills also have `references/full.md` until cut) |
+| `skills/{core,gameplay,design,tools}/*/SKILL.md` | The whole skill |
 | `scripts/validate_skills.py` | Validation script for skill structure |
 | `scripts/verify_api_drift.py` | API drift checker against live creator-docs |
 | `scripts/verify_source_urls.py` | Source URL reachability checker |
@@ -136,5 +135,5 @@ CI runs on all branches (`.github/workflows/ci.yml`).
 - Don't leave `sources: []`: use `[original]` for synthesis
 - Don't use ```lua; use ```luau
 - Don't add `## Overview` sections; start with `## When to Load`, then `## Traps`
-- Don't split a skill into SKILL.md + references/full.md; keep it one file unless a reference file is truly needed
+- Don't split a skill into SKILL.md + a reference file; keep it one file unless a reference file is truly needed
 - Don't use `github.com/blob/` URLs; use `raw.githubusercontent.com`

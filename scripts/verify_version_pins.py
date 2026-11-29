@@ -74,7 +74,7 @@ def main() -> int:
     for skill_md in sorted(SKILLS_DIR.glob("**/SKILL.md")):
         skill_dir = skill_md.parent
         entry = skill_dir.name
-        for filepath in [skill_md, skill_dir / "references" / "full.md"]:
+        for filepath in [skill_md, *sorted((skill_dir / "references").glob("*.md"))]:
             if not filepath.exists():
                 continue
             with open(filepath, encoding="utf-8") as f:

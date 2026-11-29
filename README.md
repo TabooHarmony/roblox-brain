@@ -23,7 +23,7 @@
 | 🎨 | **Design** | 3 | Growth, analytics, monetization |
 | 🛠️ | **Tools** | 5 | Studio MCP, project tooling, Open Cloud, debugging and testing, publishing |
 
-Each skill has a short entry point and a deeper reference with examples and API details.
+Each skill is one short file: the traps, exact limits and recent changes a strong model gets wrong without it.
 Start with **Core** for general development work. Add the others when the task calls for them.
 
 ## Install
@@ -86,7 +86,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-building` | World-building traps: z-fighting, gaps, map collision, store-asset scripts, EditableMesh budget, Studio MCP generators, lighting tech, light leaks, post effects |
+| `roblox-building` | World-building traps: z-fighting, gaps, map collision, store-asset scripts, EditableMesh budget, Studio MCP generators, lighting tech, post effects |
 | `roblox-physics` | Ragdoll, ownership, raycast and contact-cost traps, with a fix checklist |
 | `roblox-npc-ai` | NPC traps: MoveTo timeout, path limits and agent defaults, costs, modifiers and links, Blocked handling, ownership, streaming, many-NPC cost |
 | `roblox-camera` | Camera traps: occlusion and raycast verification, screen vs viewport rays, server-only camera settings, orthographic beta, recoil drift, render order, follow lag |
