@@ -29,7 +29,7 @@ sources:
 
 ## When to Load
 
-Luau where scheduling, cleanup, metatables, buffers or the type checker can bite. Module layout and require order: `roblox-architecture`; hot paths: `roblox-performance`; luau-lsp/Selene/StyLua: `roblox-tooling`; bug hunts: `roblox-debugging`.
+Luau where scheduling, cleanup, metatables, buffers or the type checker can bite. Run contexts, load order and `require` scope: `roblox-architecture`; hot paths: `roblox-performance`; luau-lsp/Selene/StyLua: `roblox-tooling`; bug hunts: `roblox-debugging`.
 
 "Probed" = run on the Luau runtime or `luau-analyze` that date; "field case" = seen in the owner's projects.
 

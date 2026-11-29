@@ -73,7 +73,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | Skill | Covers |
 | :-- | :-- |
 | `roblox-luau` | Luau traps: task scheduling, coroutine errors, connection leaks, metatables, buffers, type solver and strict-mode gotchas, limits, what changed |
-| `roblox-architecture` | Feature ownership, runtime location, dependencies, startup, and client/server authority |
+| `roblox-architecture` | Where code runs and loads: RunContext, script containers, startup order, `require` scope, Actors, packages, teleports and reserved servers |
 | `roblox-networking` | Remote and replication traps: limits, ordering, drops, argument validation, hit tolerances, client-triggered instances |
 | `roblox-security` | Exploits beyond one remote: duplication, purchases, admin, place access, leaks, detection, bans, device trust, audit |
 | `roblox-data` | DataStore, OrderedDataStore, MemoryStore and MessagingService traps, quotas, and what changed |
@@ -116,7 +116,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | :-- | :-- |
 | `roblox-studio-mcp` | The built-in Studio MCP: setup, every tool, playtests, AI generation, Open Cloud without an API key |
 | `roblox-tooling` | External third-party tooling such as Rojo, Wally, Selene, StyLua, Lune, Aftman, and CI |
-| `roblox-cloud` | Open Cloud REST APIs, API keys, OAuth, webhooks, and token lifecycle |
+| `roblox-cloud` | Open Cloud from outside Studio: API key expiry and scopes, OAuth tokens, webhook signatures, rate limits, HttpService, secrets, place publishing |
 | `roblox-debugging` | Bug hunting and tests: live-only bugs, Studio vs live gaps, logs, debugger, TestService, Jest, CI test runs |
 | `roblox-publish-checklist` | Publish vs save, places and subplaces, server restarts, asset uploads, ratings gate, owner approval |
 

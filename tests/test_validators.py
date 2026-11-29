@@ -22,7 +22,7 @@ PART_YAML_BYTES = b"id: Part\nproperties:\n  - name: Part.Position\n"
 
 class ValidatorRegressionTests(unittest.TestCase):
     def test_reference_paths_from_full_reference_resolve_at_skill_root(self):
-        document = ROOT / "skills" / "tools" / "roblox-cloud" / "references" / "full.md"
+        document = ROOT / "skills" / "gameplay" / "roblox-audio" / "references" / "full.md"
         target = validate_skills._resolve_local_reference(document, "references/full.md")
         self.assertEqual(target, document)
 

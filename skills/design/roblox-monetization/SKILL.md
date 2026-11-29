@@ -65,7 +65,7 @@ Checked against the creator-docs mirror of 2026-11-25 unless marked "field".
 - Displayed odds -> generated from the server's weight table, sum to exactly 100% (or rounded with the docs' disclaimer); pity counters enforced on the server (field: several kits promised pity nothing enforced).
 - Retired products -> developer products can't be deleted: set them off sale, never re-create one under the same name (field).
 - Dev vs prod universe -> a developer product sells only in the universe that owns it; Managed Pricing was refused on a dev universe (`InvalidManagedPricing`), so prices there stay at list (field). One generated ID module per universe.
-- Refunds -> Roblox revokes passes automatically; Developer Product benefits are yours to reverse, keyed on the transaction ID (Transaction Refunded webhook: `roblox-cloud` §8.9).
+- Refunds -> Roblox revokes passes automatically; Developer Product benefits are yours to reverse, keyed on the transaction ID (Transaction Refunded webhook: `roblox-cloud` §2).
 
 ## 1. Passes and free trials
 
