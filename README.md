@@ -47,6 +47,15 @@ npx skills add TabooHarmony/roblox-brain/skills/core
 npx skills add TabooHarmony/roblox-brain --skill roblox-building
 ```
 
+**Upgrading from v2:** installing v3 leaves your old v2 skills in place next to the new ones, and they give conflicting advice (an install of v3 over v2 ended up with 38 skills, not 23). Remove the old names first, then add v3:
+
+```bash
+npx skills remove roblox-collaboration-mode roblox-game-design roblox-growth-design roblox-gui roblox-gui-components roblox-lighting roblox-liveops roblox-localization roblox-luau-core roblox-luau-patterns roblox-luau-types roblox-player-psychology roblox-server-data roblox-testing roblox-text-chat --yes
+npx skills add TabooHarmony/roblox-brain
+```
+
+Add `-g` to both commands if you installed globally. `npx skills update` refreshes skills you already have, but it doesn't remove renamed ones or add new ones. The [CHANGELOG](CHANGELOG.md) maps each old name to its new one.
+
 Manual install: copy the **whole skill directory** into your agent's skills folder, so any `references/` files come with it. For example: `cp -r skills/design/roblox-growth ~/.claude/skills/`. This also works with `.codex/skills/` and `.cursor/skills/`.
 
 ## Make your agent use the skills

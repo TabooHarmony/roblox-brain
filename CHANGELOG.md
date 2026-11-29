@@ -17,7 +17,9 @@ held-out cases their cutter never saw. Final check on all 85 graded cases (item 
 
 ### Breaking: renamed, merged and removed skills
 
-Installs that name a skill (`--skill <name>`) need the new name.
+Installs that name a skill (`--skill <name>`) need the new name. Adding v3 over v2 does not delete the old
+skills, so remove them first with the `npx skills remove ...` line under "Upgrading from v2" in the README
+(tested 2026-11-29: v3 over v2 left 38 skills installed, the remove line brought it back to 23).
 
 | Old skill | Now |
 |---|---|
