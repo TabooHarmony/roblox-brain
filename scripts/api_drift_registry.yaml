@@ -129,7 +129,7 @@ entries:
 - id: analytics-logcustomevent-exists
   claim: AnalyticsService:LogCustomEvent exists
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -138,7 +138,7 @@ entries:
 - id: analytics-logfunnelstepevent-exists
   claim: AnalyticsService:LogFunnelStepEvent exists for recurring funnels
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -147,7 +147,7 @@ entries:
 - id: analytics-logonboardingfunnelstepevent-exists
   claim: AnalyticsService:LogOnboardingFunnelStepEvent exists for onboarding
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -283,7 +283,7 @@ entries:
 - id: analytics-custom-field-key-exists
   claim: Enum.AnalyticsCustomFieldKeys.CustomField01 exists for analytics custom fields
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: enum_item_exists
     enum: AnalyticsCustomFieldKeys
@@ -656,27 +656,6 @@ entries:
     class: DataModel
     member: ServerRestartScheduled
   verified: 2026-10-02
-- id: analytics-trace-shutdown-budget
-  claim: BindToClose waits at most 30 seconds for all bound functions
-  files:
-  - path: skills/design/roblox-analytics/references/full.md
-  teaching_needles: [BindToClose, 30-second]
-  check:
-    type: method_description_contains
-    class: DataModel
-    method: BindToClose
-    contains: waits 30 seconds
-  verified: 2026-10-04
-- id: analytics-trace-serialized-size-check
-  claim: HttpService.JSONEncode provides the serialized representation for trace size checks
-  files:
-  - path: skills/design/roblox-analytics/references/full.md
-  teaching_needles: [JSONEncode]
-  check:
-    type: member_exists
-    class: HttpService
-    member: JSONEncode
-  verified: 2026-10-04
 - id: monetization-pass-purchase-refresh
   claim: MarketplaceService.PromptGamePassPurchaseFinished supports the documented entitlement or pricing flow
   files:
@@ -1377,7 +1356,7 @@ entries:
 - id: b3-analytics-log-journey-event
   claim: AnalyticsService:LogJourneyEvent logs a journey node
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -1386,7 +1365,7 @@ entries:
 - id: b3-analytics-player-segments
   claim: AnalyticsService:GetPlayerSegmentsAsync returns player segments
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -1395,7 +1374,7 @@ entries:
 - id: b3-analytics-acquisition-home
   claim: Enum.UserAcquisitionSource has HomeRecommendation
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: enum_item_exists
     enum: UserAcquisitionSource
@@ -1404,7 +1383,7 @@ entries:
 - id: b3-analytics-engagement-high
   claim: Enum.EngagementLevel has High
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: enum_item_exists
     enum: EngagementLevel
