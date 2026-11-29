@@ -297,7 +297,7 @@ class ValidatorRegressionTests(unittest.TestCase):
             (skill_dir / "SKILL.md").write_text(
                 "---\nname: roblox-example\ndescription: example\n"
                 "last_reviewed: 2026-07-26\nsources: [original]\nkind: router\n---\n"
-                "# Example\n\n## When to Load\nNow.\n\n## Quick Reference\nRule.\n\n"
+                "# Example\n\n## When to Load\nNow.\n\n## Traps\nRule.\n\n"
                 "## Full Reference Notes\nAllowed heading.\n\n"
                 "```lua,linenos\nlocal x = 1\n```\n"
             )
@@ -305,16 +305,16 @@ class ValidatorRegressionTests(unittest.TestCase):
             self.assertTrue(any("found ```lua" in error for error in errors))
             self.assertFalse(any("'## Full Reference' found" in error for error in errors))
 
-    def test_size_caps_apply_to_every_skill_including_growth_design(self):
-        # roblox-growth-design used to sit on an exemption list and passed at
-        # roughly twice the reference cap. No skill name may skip the caps.
+    def test_size_caps_apply_to_every_skill_and_reference_file(self):
+        # A skill once sat on an exemption list and passed at roughly twice the
+        # reference cap. No skill name may skip the caps.
         self.assertFalse(hasattr(validate_skills, "CHAR_CAP_EXEMPT"))
         with tempfile.TemporaryDirectory() as tmp:
-            skill_dir = Path(tmp) / "roblox-growth-design"
+            skill_dir = Path(tmp) / "roblox-growth"
             (skill_dir / "references").mkdir(parents=True)
-            body = "## When to Load\nNow.\n\n## Quick Reference\n" + "x" * 3100 + "\n"
+            body = "## When to Load\nNow.\n\n## Traps\n" + "x" * (validate_skills.MAX_SKILL_CHARS + 1) + "\n"
             (skill_dir / "SKILL.md").write_text(
-                "---\nname: roblox-growth-design\ndescription: example\n"
+                "---\nname: roblox-growth\ndescription: example\n"
                 "last_reviewed: 2026-07-26\nsources: [original]\n---\n# Example\n\n" + body,
                 encoding="utf-8",
             )
@@ -333,33 +333,34 @@ class ValidatorRegressionTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def test_one_file_skill_needs_no_reference_or_quick_reference(self):
+    def test_skill_needs_no_reference_or_quick_reference(self):
         with tempfile.TemporaryDirectory() as tmp:
             skill_dir = Path(tmp) / "roblox-example"
-            # Bigger than the legacy 3,000 cap, inside the one-file cap.
+            # Bigger than the old 3,000 two-file cap, inside the 12,000 cap.
             body = "## When to Load\nNow.\n\n## Traps\n" + "x" * 5000 + "\n"
             self._write_one_file_skill(skill_dir, body)
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertEqual(errors, [])
 
-    def test_one_file_skill_obeys_its_cap(self):
+    def test_skill_obeys_its_cap(self):
         with tempfile.TemporaryDirectory() as tmp:
             skill_dir = Path(tmp) / "roblox-example"
             body = "## When to Load\nNow.\n\n## Traps\n" + "x" * validate_skills.MAX_SKILL_CHARS + "\n"
             self._write_one_file_skill(skill_dir, body)
             errors = validate_skills.validate_skill(str(skill_dir))
-            self.assertTrue(any("for a one-file skill" in error for error in errors))
+            self.assertTrue(any(f"(max {validate_skills.MAX_SKILL_CHARS})" in error for error in errors))
 
-    def test_two_file_skill_keeps_short_skill_md_and_quick_reference(self):
+    def test_reference_file_does_not_shrink_the_skill_cap(self):
+        # The old two-file shape capped SKILL.md at 3,000 chars whenever a
+        # references/full.md existed. A reference file is now only an exception
+        # and changes nothing about SKILL.md.
         with tempfile.TemporaryDirectory() as tmp:
             skill_dir = Path(tmp) / "roblox-example"
             body = "## When to Load\nNow.\n\n## Traps\n" + "x" * 5000 + "\n"
             self._write_one_file_skill(skill_dir, body)
             (skill_dir / "references").mkdir()
             (skill_dir / "references" / "full.md").write_text("# Full\n", encoding="utf-8")
-            errors = validate_skills.validate_skill(str(skill_dir))
-            self.assertTrue(any("for a two-file skill" in error for error in errors))
-            self.assertTrue(any("missing '## Quick Reference'" in error for error in errors))
+            self.assertEqual(validate_skills.validate_skill(str(skill_dir)), [])
 
     def test_skill_schema_rejects_name_date_and_sources_mutations(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -368,7 +369,7 @@ class ValidatorRegressionTests(unittest.TestCase):
             (skill_dir / "SKILL.md").write_text(
                 "---\nname: roblox-wrong\ndescription: example\n"
                 "last_reviewed: not-a-date\nsources: []\nkind: router\n---\n"
-                "# Example\n\n## When to Load\nNow.\n\n## Quick Reference\nRule.\n"
+                "# Example\n\n## When to Load\nNow.\n\n## Traps\nRule.\n"
             )
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertTrue(any("frontmatter name must match" in error for error in errors))
@@ -379,7 +380,7 @@ class ValidatorRegressionTests(unittest.TestCase):
                 "---\nname: roblox-example\ndescription: example\n"
                 "last_reviewed: 2026-07-26T12:00:00Z\nsources: [original]\n"
                 "kind: router\n---\n# Example\n\n## When to Load\nNow.\n\n"
-                "## Quick Reference\nRule.\n"
+                "## Traps\nRule.\n"
             )
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertTrue(any("last_reviewed" in error for error in errors))
@@ -388,7 +389,7 @@ class ValidatorRegressionTests(unittest.TestCase):
                 "---\nname: roblox-example\ndescription: ''\n"
                 "last_reviewed: 2099-01-01\nsources: [original]\n"
                 "kind: router\n---\n# Example\n\n## When to Load\nNow.\n\n"
-                "## Quick Reference\nRule.\n"
+                "## Traps\nRule.\n"
             )
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertTrue(any("description must be non-empty" in error for error in errors))

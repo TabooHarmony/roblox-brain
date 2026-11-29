@@ -2,7 +2,44 @@
 
 All notable changes to `roblox-brain` are documented here.
 
-## [Unreleased]
+## [3.0.0] - Unreleased
+
+v3 rewrites the library for strong models (tuned on Claude Opus 5.5). Each skill is one `SKILL.md` of at most
+12,000 characters, holding only what the model gets wrong without it: traps (symptom -> cause -> fix), exact
+limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 250 KB.
+
+Why: in the 2026-11 probe (86 real cases mined from game projects, Opus 5.5 with and without the skills), the old
+long references made answers broad and hedged, and facts left in an unread `references/full.md` were missed. On the
+first re-test the cut skills scored 95 against 76 for the old ones and 86 with no skills; later cuts were checked on
+held-out cases their cutter never saw.
+
+### Breaking: renamed, merged and removed skills
+
+Installs that name a skill (`--skill <name>`) need the new name.
+
+| Old skill | Now |
+|---|---|
+| `roblox-gui`, `roblox-gui-components` | `roblox-ui` |
+| `roblox-growth-design`, `roblox-liveops` | `roblox-growth` |
+| `roblox-luau-core`, `roblox-luau-patterns`, `roblox-luau-types` | `roblox-luau` |
+| `roblox-server-data` | `roblox-data` |
+| `roblox-lighting` | `roblox-building` |
+| `roblox-text-chat`, `roblox-localization` | `roblox-text` |
+| `roblox-testing` | `roblox-debugging` |
+| `roblox-game-design`, `roblox-player-psychology` | removed; Roblox policy and platform rules (paid random items, odds, verifiable social rewards) moved to `roblox-monetization` |
+| `roblox-collaboration-mode` | removed; see below |
+
+### Changed
+
+- Every skill is one file. `references/full.md` is gone; a `references/` folder is allowed only by exception and
+  must be linked from `SKILL.md`. The validator no longer accepts the old two-file shape (3K `SKILL.md` with
+  `## Quick Reference` plus a 50K reference).
+- `roblox-studio-mcp` targets Roblox's built-in Studio MCP server only, with setup in two steps, the full tool set
+  (generation, video capture, subagents, `rbx-*` skills) and Open Cloud through `open_cloud_invoke` with no API key.
+  Other skills point there for uploads, products, passes, settings and live data.
+- Descriptions and `when_to_use` lines trigger on the symptoms users report (fix, review, "overlaps on mobile",
+  "data not saving"), not only on building.
+- Teleports and reserved servers moved from `roblox-cloud` to `roblox-architecture`.
 
 ### Added
 
