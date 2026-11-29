@@ -37,7 +37,7 @@ User approval authorizes an otherwise permitted action; it does not satisfy a ma
 
 ### Persistence, conditional on stored state
 
-Load `roblox-data` for player profiles and `roblox-server-data` for shared or cross-server state. Verify the actual storage abstraction used by the project.
+Load `roblox-data` for player profiles and shared or cross-server state. Verify the actual storage abstraction used by the project.
 
 - Existing data loads without being replaced by defaults.
 - Schema migrations are deterministic and safe to retry.

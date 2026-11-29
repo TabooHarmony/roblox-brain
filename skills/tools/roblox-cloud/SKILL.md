@@ -19,7 +19,7 @@ sources:
 
 ## When to Load
 
-Open Cloud, OAuth, webhooks, HttpService, teleport handoffs. In-game data: `roblox-data`, `roblox-server-data`.
+Open Cloud, OAuth, webhooks, HttpService, teleport handoffs. In-game data: `roblox-data`.
 
 ## Quick Reference
 
