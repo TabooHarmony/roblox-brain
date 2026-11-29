@@ -1,7 +1,7 @@
 ---
 name: roblox-building
 description: "Use when building, fixing or reviewing Roblox worlds: geometry, maps, props, generated assets, lighting, atmosphere and post effects."
-when_to_use: "Also for map gaps, z-fighting, wrong scale, players escaping the map, store assets with hidden scripts, EditableMesh budget errors, a scene that looks flat, too dark or washed out, wrong shadows, light through walls, or lighting hurting mobile."
+when_to_use: "Also for map gaps, z-fighting, wrong scale, players escaping the map, store assets with hidden scripts, EditableMesh budget errors, a scene that looks flat, too dark or washed out, wrong shadows, or lighting hurting mobile."
 last_reviewed: 2026-11-29
 sources:
   - original
@@ -34,14 +34,10 @@ Building, fixing or reviewing world geometry, maps, props, generated or store as
 - **Hairline gaps between parts** -> arbitrary decimals (0.333, 1.17) compounding. Snap sizes and offsets to 0.125/0.25/0.5 and offset sub-parts from an anchor part's CFrame, never from guessed world coordinates.
 - **Players walk through, get stuck in, or escape the map** -> visible mesh used as collision. `CollisionFidelity` is never 1:1 (`PreciseConvexDecomposition` is closest and costliest; `Box` is a bounding box, `Hull` fills cavities). On low-poly mesh maps set meshes `CanCollide`/`CanQuery` false and put invisible box/wedge Parts under anything sticking out 0.5 studs or more. Walk every gate on the path before handover.
 - **Props slide off shelves or piles collapse seconds after play** -> anchored only the base (a quarter of a pile slid, field case). Anchor display props; record what each rests on (an attribute) so breaking the support can release them.
-- **Resized rig parts overlap instead of the body growing** -> Motor6D `C0`/`C1` don't scale with `Size`. Recompute each joint offset from the new sizes.
-- **Uploaded mesh vertex colours come out darker** -> import treats them as sRGB and stores linear (OBJ (70,160,240) read back (15,89,222), field case). Pre-encode each channel with linear_to_srgb before upload; check with `CreateEditableMeshAsync` + `GetColor`.
 - **"No scripts" store pack ships scripts** -> descriptions aren't evidence (packs said "No scripts" and held 6-8 scripts plus audio, field case). Read the whole inserted hierarchy and the script flag before play; third-party models can carry backdoors. Paid or cross-owner assets: show creator, ID, price and rights and get consent before `insert_asset`. Store `ProceduralModel`s are inserted with their generator module sandboxed.
 - **Gameplay mesh build fails ("EditableMesh budget is full")** -> static decor ate the per-device editable budget (eleven decor props broke a core action, field case). Upload meshes that never change; see §2.
 - **Rotated model "didn't move"** -> `Model:GetBoundingBox` is oriented to the pivot. Measure world extents from part corners. `CFrame.Angles(0, t, 0).LookVector` = `(-sin t, 0, -cos t)`, so a -Z-front model faces +X at `t = -pi/2`.
 - **Props float or sink on smooth terrain** -> raycasts miss terrain written the same frame, and the visible surface sat 1-1.5 studs above the written occupancy (field case). Wait a frame, place on a raycast hit, tilt to its normal.
-- **Light leaks through walls** -> a light with `Shadows = false` lights everything in `Range`, walls included. Turn shadows on where it matters, or tighten `Range` to the room.
-- **Lighting shifts as the player walks** -> a pool of lights moved or toggled onto the nearest lamps. Give each lamp its own fixed light, dim and short-ranged.
 - **Room burns white** -> lamp pools add up: 32 PointLights at Brightness 1.5 blew a room out; 0.25 with Range 16 read right (field case). Ported lamp data often lists several bulbs per fixture: merge bulbs within ~2 studs. Neon at ordinary bright colours blooms to near-white; keep hue with dark values (45,70,120).
 - **Roofed interior turns blue or dark** -> `ClockTime` still tints fully roofed rooms (14.5 -> 17.4 turned one blue, field case). Leave it; tune `Ambient` and one `ColorCorrectionEffect`.
 - **Metal and smooth surfaces look flat** -> `EnvironmentDiffuseScale` and `EnvironmentSpecularScale` default to 0 in the API. Raise them (specular makes smooth objects reflect the sky) and lower `Ambient`/`OutdoorAmbient` to match.
