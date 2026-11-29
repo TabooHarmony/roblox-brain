@@ -26,7 +26,7 @@ sources:
 
 ## When to Load
 
-Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and CI. Open Cloud keys and scopes: `roblox-cloud`. Writing tests: `roblox-testing`.
+Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and CI. Open Cloud keys and scopes: `roblox-cloud`. Writing tests: `roblox-debugging`.
 
 "Field-observed" = seen in the owner's projects; reproduce on your setup.
 

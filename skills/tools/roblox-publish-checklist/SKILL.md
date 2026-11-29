@@ -21,7 +21,7 @@ sources:
 
 ## When to Load
 
-Publishing, updating or restarting a live game, and checking a build is really live. All-ages gate and fees: `roblox-growth` §2. Open Cloud from Studio with no API key: `roblox-studio-mcp` §2. Test layers: `roblox-testing`.
+Publishing, updating or restarting a live game, and checking a build is really live. All-ages gate and fees: `roblox-growth` §2. Open Cloud from Studio with no API key: `roblox-studio-mcp` §2. Tests and live-only bugs: `roblox-debugging`.
 
 ## Owner's yes before irreversible actions
 

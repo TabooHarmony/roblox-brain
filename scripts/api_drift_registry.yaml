@@ -1201,27 +1201,16 @@ entries:
 - id: b2-debugging-getlogger
   claim: LogService:GetLogger returns a named Logger
   files:
-  - path: skills/tools/roblox-debugging/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: LogService
     member: GetLogger
   verified: 2026-11-27
-- id: b2-debugging-logger-fullpath
-  claim: Logger.FullPath is the dot-joined logger path
-  files:
-  - path: skills/tools/roblox-debugging/references/full.md
-  teaching_needles:
-  - Logger
-  check:
-    type: property_exists
-    class: Logger
-    property: FullPath
-  verified: 2026-11-27
 - id: b2-debugging-loghistoryasync
   claim: LogService:GetLogHistoryAsync reads logs of Team Test participants
   files:
-  - path: skills/tools/roblox-debugging/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: LogService
@@ -1230,7 +1219,7 @@ entries:
 - id: b2-debugging-profilebegin
   claim: debug.profilebegin labels code in the MicroProfiler
   files:
-  - path: skills/tools/roblox-debugging/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   teaching_needles:
   - profilebegin
   check:
@@ -1248,28 +1237,48 @@ entries:
     property: AutoLocalize
 
 # --- B3 November 2026 refresh ---
+- id: v3-debugging-scriptcontext-error
+  claim: ScriptContext.Error fires for unhandled script errors (not watchdog timeouts)
+  files:
+  - path: skills/tools/roblox-debugging/SKILL.md
+  teaching_needles:
+  - ScriptContext.Error
+  check:
+    type: member_exists
+    class: ScriptContext
+    member: Error
+  verified: 2026-11-29
+- id: v3-debugging-scriptcontext-coverage
+  claim: ScriptContext:EnableCoverage marks scripts for code coverage (PluginOrOpenCloud)
+  files:
+  - path: skills/tools/roblox-debugging/SKILL.md
+  check:
+    type: member_exists
+    class: ScriptContext
+    member: EnableCoverage
+  verified: 2026-11-29
+- id: v3-debugging-getservertimenow
+  claim: Workspace:GetServerTimeNow gives a shared clock for timestamping the client-server path
+  files:
+  - path: skills/tools/roblox-debugging/SKILL.md
+  check:
+    type: member_exists
+    class: Workspace
+    member: GetServerTimeNow
+  verified: 2026-11-29
 - id: b3-testing-testservice-runtestsasync
   claim: TestService:RunTestsAsync runs registered tests and returns a TestRunResult
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: TestService
     member: RunTestsAsync
   verified: 2026-11-27
-- id: b3-testing-testservice-registersuite
-  claim: TestService:RegisterSuite groups tests that share tags and a timeout
-  files:
-  - path: skills/tools/roblox-testing/references/full.md
-  check:
-    type: member_exists
-    class: TestService
-    member: RegisterSuite
-  verified: 2026-11-27
 - id: b3-testing-testservice-enabled
   claim: TestService.Enabled gates the test APIs to playtests
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: property_exists
     class: TestService
@@ -1278,7 +1287,7 @@ entries:
 - id: b3-testing-testcase-check
   claim: TestCase:Check records a failed comparison and continues
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: TestCase
@@ -1287,34 +1296,16 @@ entries:
 - id: b3-testing-testcase-require
   claim: TestCase:Require stops the test on a failed comparison
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: TestCase
     member: Require
   verified: 2026-11-27
-- id: b3-testing-context-skip
-  claim: TestExecutionContext:Skip records a test as skipped
-  files:
-  - path: skills/tools/roblox-testing/references/full.md
-  check:
-    type: member_exists
-    class: TestExecutionContext
-    member: Skip
-  verified: 2026-11-27
-- id: b3-testing-testcasestatus-timedout
-  claim: Enum.TestCaseStatus has TimedOut
-  files:
-  - path: skills/tools/roblox-testing/references/full.md
-  check:
-    type: enum_item_exists
-    enum: TestCaseStatus
-    item: TimedOut
-  verified: 2026-11-27
 - id: b3-testing-testrunstatus-notests
   claim: Enum.TestRunStatus has NoTests
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: enum_item_exists
     enum: TestRunStatus
@@ -1323,7 +1314,9 @@ entries:
 - id: b3-testing-studiotestservice-multiplayer
   claim: StudioTestService:ExecuteMultiplayerTestAsync runs scripted multi-client tests
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
+  teaching_needles:
+  - StudioTestService
   check:
     type: member_exists
     class: StudioTestService
