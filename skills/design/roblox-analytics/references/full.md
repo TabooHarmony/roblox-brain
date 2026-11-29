@@ -469,7 +469,7 @@ These lessons come from first-session tracing in individual projects. Treat the 
 **Plan power before a verdict.** State the baseline, the smallest effect that would change the decision, and the sample needed. The same build's early retention can swing widely by hour of day, so compare arms over the same hours.
 
 - Halving the effect you need to detect roughly quadruples the players needed per arm.
-- Below that, say "not enough data" (`roblox-growth-design` §2).
+- Below that, say "not enough data" (`roblox-growth` Traps).
 
 **Test the assignment hash.** Plain FNV-1a on a UserId isn't enough: its low bit depends only on how many odd digits the id has, and neighboring ids shared an arm 88% of the time.
 

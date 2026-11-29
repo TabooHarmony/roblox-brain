@@ -47,6 +47,6 @@ Key rules:
 
 - Segments (`GetPlayerSegmentsAsync`: `UserAcquisitionSource`, `EngagementLevel`) are for measuring, not reordering the store. One analytics module; count sales from server receipts; test UserId hashes before A/B (full.md §9–10).
 
-**Cross-refs:** `roblox-growth-design` (audit workflow); `roblox-liveops` (event KPIs); `roblox-monetization` (purchase funnel).
+**Cross-refs:** `roblox-growth` (stats diagnosis, experiments, event KPIs); `roblox-monetization` (purchase funnel).
 
 **Details:** `references/full.md`.

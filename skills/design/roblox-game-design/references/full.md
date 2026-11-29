@@ -5,7 +5,7 @@ Structural craft: core loops, tutorials/FTUE, level design, economies, retention
 Sections 1–8 are design guidance; sections 9 and 10 link to Roblox's Today's Picks and Moments posts.
 
 **Scope boundaries (cross-references):**
-- Funnel metrics, discovery algorithms, experiments → `roblox-growth-design`; LiveOps cadence, events, packaging → `roblox-liveops`
+- Funnel metrics, discovery algorithms, experiments, LiveOps cadence, events, packaging → `roblox-growth`
 - Persuasion mechanics: first-minute timelines, cognitive effects, reward-schedule detail, pricing psychology, RNG/pity, community loops → `roblox-player-psychology` (reinforcement schedules are covered there; one-line summary in §6 here)
 - Juice/particle implementation in Luau → `roblox-animation-vfx`
 - Economy telemetry and dashboards → `roblox-analytics`
@@ -48,7 +48,7 @@ Published by Department of Play on Unity LevelUp. Core thesis: as a game matures
 
 ### Long-term (D30–D90)
 - **Social comparison**: players stay to see how they stack up: PvP, leaderboards, power rankings.
-- **LiveOps**: fresh content, timed events, seasons to prevent boredom. (Cadence and planning → `roblox-liveops`.)
+- **LiveOps**: fresh content, timed events, seasons to prevent boredom. (Cadence and planning → `roblox-growth`.)
 
 ### Terminal (D90+)
 - **Meaningful social interaction**: friendships, clan allegiance, rivalries, not gameplay.
@@ -174,7 +174,7 @@ Players earn more per minute as they progress. A sword costing 100 gold at level
 
 **Case studies:** *Artifact* died partly of economic design; a pure marketplace model let card prices crash within days (a $20 hero card → $0.50), and with no free path to play, churn was near-total. *Hades* runs multiple scarce currencies (Darkness, Keys, Gems, Nectar) and uses "Prophecies" (quests) to nudge players toward untried playstyles before boredom sets in.
 
-Cross-reference: instrument these flows → `roblox-analytics`; monetization packaging and pricing → `roblox-growth-design` and `roblox-player-psychology`.
+Cross-reference: instrument these flows → `roblox-analytics`; monetization packaging and pricing → `roblox-monetization` and `roblox-player-psychology`.
 
 ---
 

@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 33 skills:**
+**All 32 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -47,7 +47,7 @@ npx skills add TabooHarmony/roblox-brain/skills/core
 npx skills add TabooHarmony/roblox-brain --skill roblox-building
 ```
 
-Manual install: copy the **whole skill directory** into your agent's skills folder, so any `references/` files come with it. For example: `cp -r skills/design/roblox-growth-design ~/.claude/skills/`. This also works with `.codex/skills/` and `.cursor/skills/`.
+Manual install: copy the **whole skill directory** into your agent's skills folder, so any `references/` files come with it. For example: `cp -r skills/design/roblox-growth ~/.claude/skills/`. This also works with `.codex/skills/` and `.cursor/skills/`.
 
 ## Make your agent use the skills
 
@@ -63,7 +63,7 @@ Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (33)
+## Skills (32)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
@@ -105,14 +105,13 @@ Expand a library to see its skills. The full-repo install includes all four.
 </details>
 
 <details>
-<summary><strong>🎨 Design</strong> · 6 skills · Play, retention, and economy</summary>
+<summary><strong>🎨 Design</strong> · 5 skills · Play, retention, and economy</summary>
 
 | Skill | Covers |
 | :-- | :-- |
 | `roblox-game-design` | Core loops, tutorials, levels, economy structure, and game feel |
 | `roblox-player-psychology` | First-minute psychology, reward schedules, pricing, RNG/pity, and community loops |
-| `roblox-growth-design` | Diagnosing stats, discovery, Home recommendations, retention, experiments, and Kids & Select |
-| `roblox-liveops` | LiveOps cadence, events, season passes, sponsored ads, and packaging (icons, thumbnails, titles) |
+| `roblox-growth` | Home recommendations, dashboard stats, the Kids & Select gate, experiments, ads, thumbnails, and LiveOps |
 | `roblox-analytics` | Custom events, economy tracking, funnels, first-session traces, and event taxonomy |
 | `roblox-monetization` | Game Passes, Developer Products, receipts, subscriptions, and policy checks |
 
@@ -167,7 +166,7 @@ python3 scripts/verify_version_pins.py
 ## Contributors
 
 - [MrFearTick](https://www.roblox.com/users/1880599950/profile): code references, networking, and monetization expansion
-- [eeyq](https://www.roblox.com/users/192217155/profile): content and references for `roblox-growth-design`
+- [eeyq](https://www.roblox.com/users/192217155/profile): content and references for `roblox-growth`
 
 ## Featured in
 
