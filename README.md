@@ -123,7 +123,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | `roblox-testing` | Testable code, the native TestService framework, Jest Lua and Lune, multi-client playtests, and CI tests |
 | `roblox-cloud` | Open Cloud REST APIs, API keys, OAuth, webhooks, and token lifecycle |
 | `roblox-debugging` | Systematic bug hunting: reproduce, isolate client and server, logs, debugger, profilers, verify fixes |
-| `roblox-publish-checklist` | Change-scoped release gates, evidence, dashboard checks, and rollback readiness |
+| `roblox-publish-checklist` | Publish vs save, places and subplaces, server restarts, asset uploads, ratings gate, owner approval |
 
 </details>
 
