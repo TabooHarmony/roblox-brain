@@ -3,7 +3,6 @@ entries:
   claim: CFrame.new(pos, lookAt) is legacy/replaced; use CFrame.lookAt
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   teaching_needles:
   - CFrame.new
   - CFrame.lookAt
@@ -20,7 +19,6 @@ entries:
   claim: Camera:SetRoll is outdated/deprecated
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: method_deprecation_status
     class: Camera
@@ -30,7 +28,7 @@ entries:
 - id: camera-getroll-deprecated
   claim: Camera:GetRoll is outdated/deprecated
   files:
-  - path: skills/gameplay/roblox-camera/references/full.md
+  - path: skills/gameplay/roblox-camera/SKILL.md
   check:
     type: method_deprecation_status
     class: Camera
@@ -209,7 +207,6 @@ entries:
     placement
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
   check:
     type: property_has_capability
     class: SoundService
@@ -236,7 +233,6 @@ entries:
   claim: Workspace.PathfindingUseImprovedSearch is a Studio-only setting
   files:
   - path: skills/gameplay/roblox-npc-ai/SKILL.md
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
   check:
     type: property_has_tag
     class: Workspace
@@ -353,33 +349,6 @@ entries:
     type: member_exists
     class: EditableMesh
     member: RaycastLocal
-  verified: 2026-09-05
-- id: npc-humanoid-applydescription-exists
-  claim: Humanoid:ApplyDescription(description) applies avatar appearance at runtime
-  files:
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
-  check:
-    type: member_exists
-    class: Humanoid
-    member: ApplyDescription
-  verified: 2026-09-05
-- id: npc-humanoiddescription-shirt-exists
-  claim: HumanoidDescription.Shirt holds the classic shirt asset ID
-  files:
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
-  check:
-    type: property_exists
-    class: HumanoidDescription
-    property: Shirt
-  verified: 2026-09-05
-- id: npc-shirt-shirttemplate-exists
-  claim: Shirt.ShirtTemplate is the classic clothing content ID
-  files:
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
-  check:
-    type: property_exists
-    class: Shirt
-    property: ShirtTemplate
   verified: 2026-09-05
 - id: luau-patterns-stringvalue-value-exists
   claim: StringValue.Value is a string property capped at 200,000 characters
@@ -1000,7 +969,7 @@ entries:
   claim: Workspace.PlayerScriptsUseInputActionSystem opts default player scripts into the Input Action System
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
+  - path: skills/gameplay/roblox-camera/SKILL.md
   check:
     type: property_exists
     class: Workspace
@@ -1010,7 +979,6 @@ entries:
   claim: Camera.ProjectionType selects Perspective or Orthographic
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: property_exists
     class: Camera
@@ -1020,7 +988,6 @@ entries:
   claim: Camera.OrthographicSize sets the orthographic view size in studs
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: property_exists
     class: Camera
@@ -1029,7 +996,7 @@ entries:
 - id: b2-camera-orthographicmode-maxaxis
   claim: OrthographicMode has a MaxAxis item
   files:
-  - path: skills/gameplay/roblox-camera/references/full.md
+  - path: skills/gameplay/roblox-camera/SKILL.md
   teaching_needles:
   - OrthographicMode
   check:
@@ -1041,7 +1008,6 @@ entries:
   claim: Player:GetCameraState returns camera state under Server Authority
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: member_exists
     class: Player
@@ -1051,7 +1017,6 @@ entries:
   claim: SoundService.AcousticSimulationEnabled is the global acoustic simulation switch
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
   check:
     type: property_exists
     class: SoundService
@@ -1061,7 +1026,6 @@ entries:
   claim: AudioEmitter.DistanceAttenuationMode selects a preset or custom curve
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
   check:
     type: property_exists
     class: AudioEmitter
@@ -1070,7 +1034,7 @@ entries:
 - id: b2-audio-emitter-simulation-fidelity
   claim: AudioEmitter.SimulationFidelity controls simulation detail
   files:
-  - path: skills/gameplay/roblox-audio/references/full.md
+  - path: skills/gameplay/roblox-audio/SKILL.md
   check:
     type: property_exists
     class: AudioEmitter
@@ -1080,25 +1044,15 @@ entries:
   claim: AudioTextToSpeech.AutoLocalize translates text-to-speech
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
   check:
     type: property_exists
     class: AudioTextToSpeech
     property: AutoLocalize
   verified: 2026-11-27
-- id: b2-audio-search-sorttype
-  claim: AudioSearchParams.SortType orders audio search results
-  files:
-  - path: skills/gameplay/roblox-audio/references/full.md
-  check:
-    type: property_exists
-    class: AudioSearchParams
-    property: SortType
-  verified: 2026-11-27
 - id: b2-audio-stream-reader-read
   claim: AudioStreamReader:Read reads raw samples
   files:
-  - path: skills/gameplay/roblox-audio/references/full.md
+  - path: skills/gameplay/roblox-audio/SKILL.md
   teaching_needles:
   - AudioStreamReader
   check:
