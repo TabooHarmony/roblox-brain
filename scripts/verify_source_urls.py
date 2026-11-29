@@ -58,7 +58,7 @@ def check_url(url: str) -> tuple[str, str]:
         req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "roblox-brain-source-check"})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
             code = response.status
-            if code == 200:
+            if 200 <= code < 300:
                 return "pass", f"{code} OK"
             return "fail", f"HTTP {code}"
     except urllib.error.HTTPError as exc:
@@ -66,7 +66,7 @@ def check_url(url: str) -> tuple[str, str]:
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "roblox-brain-source-check"})
                 with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
-                    if response.status == 200:
+                    if 200 <= response.status < 300:
                         return "pass", "200 OK (GET fallback)"
                     return "fail", f"HTTP {response.status}"
             except Exception as exc2:
