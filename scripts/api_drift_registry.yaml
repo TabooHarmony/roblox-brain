@@ -110,25 +110,6 @@ entries:
     class: UnreliableRemoteEvent
     member: FireAllClients
   verified: 2026-07-23
-- id: input-touchmoved-exists
-  claim: UserInputService.TouchMoved is the real touch-move event (not TouchChanged)
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: UserInputService
-    member: TouchMoved
-  verified: 2026-07-23
-- id: input-getmousedelta-exists
-  claim: UserInputService:GetMouseDelta exists and returns Vector2
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: method_return_type
-    class: UserInputService
-    method: GetMouseDelta
-    expected: Vector2
-  verified: 2026-07-26
 - id: server-data-getsortedasync-exists
   claim: OrderedDataStore:GetSortedAsync returns sorted DataStorePages
   files:
@@ -246,7 +227,6 @@ entries:
   - path: skills/gameplay/roblox-animation-vfx/SKILL.md
   - path: skills/gameplay/roblox-animation-vfx/references/full.md
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   - path: skills/core/roblox-networking/SKILL.md
   - path: skills/core/roblox-networking/references/full.md
   - path: skills/gameplay/roblox-physics/SKILL.md
@@ -411,35 +391,6 @@ entries:
     type: member_exists
     class: EditableMesh
     member: RaycastLocal
-  verified: 2026-09-05
-- id: input-dragdetector-dragstart-exists
-  claim: DragDetector exposes DragStart/DragContinue/DragEnd events (not DragStarted/DragMoved/DragEnded)
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: DragDetector
-    member: DragStart
-  verified: 2026-09-05
-- id: input-dragdetector-setdragstylefunction-exists
-  claim: DragDetector:SetDragStyleFunction exists; function receives the cursor Ray
-    (Scriptable DragStyle)
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: DragDetector
-    member: SetDragStyleFunction
-  verified: 2026-09-05
-- id: input-uidragdetector-dragcontinue-exists
-  claim: UIDragDetector exposes DragStart/DragContinue/DragEnd events carrying a Vector2
-    input position
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: UIDragDetector
-    member: DragContinue
   verified: 2026-09-05
 - id: npc-humanoid-applydescription-exists
   claim: Humanoid:ApplyDescription(description) applies avatar appearance at runtime
@@ -724,17 +675,6 @@ entries:
     library: vector
     member: lerp
   verified: 2026-10-02
-- id: input-dpadup-keycode-exists
-  claim: Enum.KeyCode.DPadUp is a digital gamepad input for ContextActionService
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  teaching_needles:
-  - Enum.KeyCode.DPadUp
-  check:
-    type: enum_item_exists
-    enum: KeyCode
-    item: DPadUp
-  verified: 2026-10-02
 - id: networking-shared-server-clock
   claim: Workspace.GetServerTimeNow supplies the shared clock used in hit validation
   files:
@@ -923,7 +863,6 @@ entries:
   claim: UserInputService.PreferredInput uses Enum.PreferredInput (Touch, Gamepad, KeyboardAndMouse)
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   teaching_needles:
   - PreferredInput
   check:
@@ -984,7 +923,6 @@ entries:
   claim: GuiService.MenuIsOpen reports an open Roblox core menu for gameplay gating
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: property_exists
     class: GuiService
@@ -1003,7 +941,6 @@ entries:
   claim: GetStringForKeyCode accepts Enum.KeyCodeStringFormat.Abbreviated
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: enum_item_exists
     enum: KeyCodeStringFormat
@@ -1013,7 +950,6 @@ entries:
   claim: UserInputService:GetImageForKeyCode returns the platform icon for a key
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: member_exists
     class: UserInputService
@@ -1023,7 +959,6 @@ entries:
   claim: Default control scripts bind ButtonR2 through ContextActionService:BindActivate
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   teaching_needles:
   - BindActivate
   check:
@@ -1036,7 +971,6 @@ entries:
   claim: Tool.ManualActivationOnly suppresses BindActivate (gamepad R2) activation
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: property_exists
     class: Tool
@@ -1168,26 +1102,16 @@ entries:
 - id: b2-input-preferredinput-microgamepad
   claim: Enum.PreferredInput has a MicroGamepad item
   files:
-  - path: skills/gameplay/roblox-input/references/full.md
+  - path: skills/gameplay/roblox-input/SKILL.md
   check:
     type: enum_item_exists
     enum: PreferredInput
     item: MicroGamepad
   verified: 2026-11-27
-- id: b2-input-inputactionlabel-resolvedtext
-  claim: InputActionLabel.ResolvedText exposes the resolved hint text
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: property_exists
-    class: InputActionLabel
-    property: ResolvedText
-  verified: 2026-11-27
 - id: b2-input-clickableprompt
   claim: ProximityPrompt.ClickablePrompt controls click activation
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: property_exists
     class: ProximityPrompt
@@ -1196,7 +1120,7 @@ entries:
 - id: b2-input-ias-playerscripts
   claim: Workspace.PlayerScriptsUseInputActionSystem opts default player scripts into the Input Action System
   files:
-  - path: skills/gameplay/roblox-input/references/full.md
+  - path: skills/gameplay/roblox-input/SKILL.md
   - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: property_exists
