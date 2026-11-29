@@ -18,7 +18,7 @@
 
 | | Library | Skills | For |
 | :-- | :-- | --: | :-- |
-| 🧱 | **Core** | 8 | Luau, architecture, networking, security, data, performance |
+| 🧱 | **Core** | 6 | Luau, architecture, networking, security, data, performance |
 | 🎮 | **Gameplay** | 11 | Building, physics, NPCs, camera, input, UI, and presentation |
 | 🎨 | **Design** | 6 | Game design, player behavior, growth, analytics, monetization |
 | 🛠️ | **Tools** | 6 | Studio MCP, project tooling, Open Cloud, publishing |
@@ -28,7 +28,7 @@ Start with **Core** for general development work. Add the others when the task c
 
 ## Install
 
-**All 29 skills:**
+**All 28 skills:**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
@@ -63,12 +63,12 @@ Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 
 Ask the agent which skills it loaded when a result looks like it ignored them.
 
-## Skills (29)
+## Skills (28)
 
 Expand a library to see its skills. The full-repo install includes all four.
 
 <details>
-<summary><strong>🧱 Core</strong> · 8 skills · Luau and development foundations</summary>
+<summary><strong>🧱 Core</strong> · 6 skills · Luau and development foundations</summary>
 
 | Skill | Covers |
 | :-- | :-- |
@@ -76,8 +76,7 @@ Expand a library to see its skills. The full-repo install includes all four.
 | `roblox-architecture` | Feature ownership, runtime location, dependencies, startup, and client/server authority |
 | `roblox-networking` | Server-authoritative networking, remote validation, rate limits, and exploit resistance |
 | `roblox-security` | Anti-exploit design, movement, remote, economy, and data hardening |
-| `roblox-data` | Player persistence, schemas, migrations, retries, session ownership, and budgets |
-| `roblox-server-data` | OrderedDataStore, MessagingService, global state, and cross-server coordination |
+| `roblox-data` | DataStore, OrderedDataStore, MemoryStore and MessagingService traps, quotas, and what changed |
 | `roblox-performance` | Profiling, optimization, pooling, streaming, and mobile performance |
 
 </details>

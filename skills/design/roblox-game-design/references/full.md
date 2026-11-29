@@ -445,7 +445,7 @@ Measured in one project, or counted across 59 reviewed simulator games and kits.
 - **Storage caps:** storage pressure appeared in about 58%, and paid capacity in about 29%. Give caps a free expansion path and a sink for duplicates.
 - **Cost curves:** about ×1.25–1.7 per level for core stats, ×1.08 for cheap frequent upgrades, and ×4–×100 steps for capacity or rebirth gates.
 - **Timers:** restocks every 3–5 minutes, server boosts of 15 minutes, events about hourly, and free wheels every 1–3 hours.
-- **Offline earnings** (21 of the 59): usually 10–50% of the online rate, capped most often at 8 hours. Pay them on the server from saved state (`roblox-data` §8b).
+- **Offline earnings** (21 of the 59): usually 10–50% of the online rate, capped most often at 8 hours. Pay them on the server from saved state (`roblox-data` §4).
 - **Friend boosts** (19 of the 59): +5–10% per friend in the server, capped at +25–50%, recomputed about every 60 s. Compute the boost on the server from the live roster (`Player:IsFriendsWith`), and show the value the server applies. Several kits displayed a bonus that never changed earnings.
 
 ## Tutorial fairness and completion checks

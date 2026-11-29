@@ -92,8 +92,7 @@ entries:
   claim: GlobalDataStore:SetAsync takes a string key, including for OrderedDataStore
     usage
   files:
-  - path: skills/core/roblox-server-data/SKILL.md
-  - path: skills/core/roblox-server-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   check:
     type: method_parameter_type
     class: GlobalDataStore
@@ -113,8 +112,7 @@ entries:
 - id: server-data-getsortedasync-exists
   claim: OrderedDataStore:GetSortedAsync returns sorted DataStorePages
   files:
-  - path: skills/core/roblox-server-data/SKILL.md
-  - path: skills/core/roblox-server-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   check:
     type: member_exists
     class: OrderedDataStore
@@ -123,8 +121,7 @@ entries:
 - id: server-data-messaging-publish-exists
   claim: MessagingService:PublishAsync exists for cross-server messaging
   files:
-  - path: skills/core/roblox-server-data/SKILL.md
-  - path: skills/core/roblox-server-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   check:
     type: member_exists
     class: MessagingService
@@ -506,7 +503,7 @@ entries:
   claim: DataStoreGetOptions.UseCache exists, defaults to true, and lets GetAsync
     return a locally cached value
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - UseCache
   check:
@@ -518,7 +515,7 @@ entries:
   claim: Player.User is the domain-scoped identity value and the documented standard
     for identifying users in new code
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - player.User
   check:
@@ -571,7 +568,7 @@ entries:
   claim: Data store version history is read through ListVersionsAsync, GetVersionAsync,
     GetVersionAtTimeAsync, and RemoveVersionAsync
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - ListVersionsAsync
   - GetVersionAtTimeAsync
@@ -608,8 +605,7 @@ entries:
   claim: GlobalDataStore:BatchGetAsync reads multiple keys in one call and is supported
     on ordered data stores
   files:
-  - path: skills/core/roblox-data/references/full.md
-  - path: skills/core/roblox-server-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - BatchGetAsync
   check:
@@ -719,7 +715,7 @@ entries:
 - id: data-scheduled-restart-event
   claim: DataModel.ServerRestartScheduled supplies advance restart notice
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles: [ServerRestartScheduled]
   check:
     type: member_exists

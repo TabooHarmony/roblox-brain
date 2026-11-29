@@ -182,7 +182,7 @@ The exact signature algorithm and headers belong to the current webhook document
 
 Deduplication must survive process restarts if repeating the side effect would be harmful. A memory-only set is insufficient for durable grants or destructive actions.
 
-Cross-owner atomicity: durable acceptance and deduplication must not acknowledge an event before its work is recoverable; see `roblox-data` full reference, section Cross-owner atomicity limits.
+Cross-owner atomicity: durable acceptance and deduplication must not acknowledge an event before its work is recoverable; see `roblox-data` §3.
 
 ## 7. Security review
 
@@ -332,7 +332,7 @@ A teleport moves the player to a server that will re-acquire their profile. The 
 3. `pcall` the teleport. If the call throws, the player is still connected and local: re-acquire the profile on this server, or disconnect the player cleanly with data already saved — never leave a released lock behind a live session.
 4. If `TeleportInitFailed` fires, the player remains in the source server unless another attempt succeeds. Keep gameplay frozen; re-acquire ownership before resuming, or disconnect cleanly. A released profile cannot remain writable just because the player is still connected.
 
-Cross-reference: session ownership protocol in `roblox-data` §4; ticket records use the MemoryStore patterns in `roblox-server-data`.
+Cross-reference: session ownership and MemoryStore rules for ticket records in `roblox-data`.
 
 ## 8.7 BadgeService (in-experience)
 
@@ -405,7 +405,7 @@ Verify the signature and make each handler idempotent on the transaction id (§6
 - For Studio, use Local Secrets (Experience Settings > Security). A hand-rolled local credential module must be gitignored and read only under `RunService:IsStudio()`. Rojo builds everything in a mapped folder, so a local build or publish from a checkout that has the module ships the key in the place file. Publish from CI (`roblox-tooling`).
 - Code that depends on a secret should record to memory and warn once, never error, when the secret or HTTP is unavailable.
 
-**Messaging from outside.** Open Cloud `publishMessage` reaches live servers, not Studio playtests (observed). Test on a private live server, and announce what you'll send first (`roblox-server-data`).
+**Messaging from outside.** Open Cloud `publishMessage` reaches live servers, not Studio playtests (observed). Test on a private live server, and announce what you'll send first (`roblox-data`).
 
 **Social slots and invites (measured with two accounts in one private universe).**
 

@@ -26,7 +26,7 @@ Record the changed places, scripts, assets, configuration, schemas, products, su
 
 ### 2. Block on high-consequence failures
 
-- **Persistence changed:** load, save, migration, duplicate-session, disconnect, and shutdown behavior. Load `roblox-data` or `roblox-server-data`.
+- **Persistence changed:** load, save, migration, duplicate-session, disconnect, and shutdown behavior. Load `roblox-data`.
 - **Remotes or authority changed:** validate types, bounds, state, ownership, replay, and abusive frequency. Load `roblox-networking` and `roblox-security`.
 - **Purchases changed:** test durable, idempotent receipt grants and retries. Load `roblox-monetization`.
 - **Cloud auth or webhooks changed:** verify secrets, scopes, callback state, retries, signatures, and deduplication. Load `roblox-cloud`.
