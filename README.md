@@ -51,13 +51,13 @@ Manual install: copy the **whole skill directory** into your agent's skills fold
 
 ## Make your agent use the skills
 
-Installed skills only help if the agent loads them. Many agents pick skills from their descriptions alone and will skip them on a quick edit. Add this to your game project's `AGENTS.md` (Codex, Cursor, Gemini, Copilot and most others) or `CLAUDE.md` (Claude Code):
+Installed skills only help if the agent loads them. Many agents pick skills from their descriptions alone and will skip them on a quick edit, more often when many other skills are installed: in our 2026-11 test on 30 real Roblox requests, Claude Opus 5.5 loaded no skill on 2 of 30 with only these skills installed and on 6 of 30 next to 16 other skills; with the note below it loaded one on 85 of 85. Add this to your game project's `AGENTS.md` (Codex, Cursor, Gemini, Copilot and most others) or `CLAUDE.md` (Claude Code):
 
 ```markdown
 ## Roblox skills
 Before changing, fixing, reviewing or planning anything in this Roblox project:
 1. Load every `roblox-*` skill that matches the task (for example `roblox-ui` for menus, `roblox-data` for saves, `roblox-networking` for remotes).
-2. Read the whole `SKILL.md`, and any `references/` file it points to for the part you are working on.
+2. Read the whole `SKILL.md`.
 Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 ```
 

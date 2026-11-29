@@ -51,7 +51,6 @@ Checked against the creator-docs mirror of 2026-11-25 unless marked "field".
 
 | Thing | Value |
 |---|---|
-| Dev product price | 1 to 1,000,000,000 Robux |
 | Free trial | one per player per pass, one active at a time, one session; continues if a system error ends it and they rejoin within 1 h; new passes default off |
 | Robux transfer | 10-500 Robux per transaction; sender must be a Roblox Plus subscriber; game earns 10%, DevEx-eligible, no Roblox fee |
 | `GetUsersPriceLevelsAsync` | 1-1000 (1000 = full price) |
