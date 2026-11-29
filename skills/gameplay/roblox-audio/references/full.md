@@ -278,7 +278,7 @@ end)
 - **Emitter position.** `AudioEmitter.PositionType` and `PositionInstance` let an emitter follow an instance other than its parent.
 - **Raw samples (Studio only).** `AudioStreamReader` reads and `AudioStreamWriter` writes raw sample buffers in the audio graph (`Read`/`Peek`, `Write`/`Space`, with `SampleRate`, `WindowSize`, `Layout`, and a read-only `SampleFormat`). They are Studio-only and don't work in Team Create; use them for analysis and tooling plugins, not live gameplay.
 - **Audio search ordering.** `AudioSearchParams.SortType` (`Enum.AudioSortType`: `Relevance`, `MostUsed`, `Trending`, `RecentlyCreated`, `ShortestToLongest`, `LongestToShortest`) orders `AssetService:SearchAudioAsync` results.
-- **Text-to-speech translation.** `AudioTextToSpeech.AutoLocalize` defaults to `true`: `Text` is translated into the player's language and routed to a matching voice (for example, a female English voice routes to a female voice elsewhere). It currently covers Arabic, Chinese (Mandarin), English, French, German, Hindi, Italian, Japanese, Korean, Portuguese and Spanish. Set it false for names or lines that must stay verbatim (`roblox-localization`).
+- **Text-to-speech translation.** `AudioTextToSpeech.AutoLocalize` defaults to `true`: `Text` is translated into the player's language and routed to a matching voice (for example, a female English voice routes to a female voice elsewhere). It currently covers Arabic, Chinese (Mandarin), English, French, German, Hindi, Italian, Japanese, Korean, Portuguese and Spanish. Set it false for names or lines that must stay verbatim (`roblox-text`).
 
 ## Flat vs 3D Voices
 

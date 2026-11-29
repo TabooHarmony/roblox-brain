@@ -30,7 +30,7 @@ sources:
 
 ## When to Load
 
-Any Roblox screen, world or menu UI: placement, scaling, layering, gamepad focus, UI effects. Touch/gamepad bindings and on-screen action buttons: `roblox-input`; translated text length: `roblox-localization`; UI cost: `roblox-performance`; player text: `roblox-text-chat`.
+Any Roblox screen, world or menu UI: placement, scaling, layering, gamepad focus, UI effects. Touch/gamepad bindings and on-screen action buttons: `roblox-input`; UI cost: `roblox-performance`; player text and translation: `roblox-text`.
 
 "Field-measured" = measured in one of the owner's projects; verify on your content.
 

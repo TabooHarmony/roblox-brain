@@ -21,7 +21,7 @@ sources:
 
 ## When to Load
 
-What attackers exploit beyond one remote: duplication, economy, purchases, admin paths, place access, leaks, detection and bans, plus the pre-release audit. Validating a single remote (types, NaN, tables, rate, hit tolerances): `roblox-networking`; saves and cross-key moves: `roblox-data`; receipts: `roblox-monetization`; text filtering: `roblox-text-chat`.
+What attackers exploit beyond one remote: duplication, economy, purchases, admin paths, place access, leaks, detection and bans, plus the pre-release audit. Validating a single remote (types, NaN, tables, rate, hit tolerances): `roblox-networking`; saves and cross-key moves: `roblox-data`; receipts: `roblox-monetization`; text filtering: `roblox-text`.
 
 ## Traps and review checklist (symptom -> cause -> fix)
 
