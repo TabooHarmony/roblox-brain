@@ -15,9 +15,10 @@
 Coding agents write decent Luau from memory, then walk into the same Roblox traps: an API that changed last month, a limit they misremember, a default that differs on phones. `roblox-brain` holds only those facts, in 23 short skill files.
 
 > [!IMPORTANT]
-> **Already on v2?** v3 is a full rewrite and a strongly recommended update. Do not install it over v2: see [Upgrading from v2](#upgrading-from-v2).
+> **Already on v2?**
+> v3 is a full rewrite and a strongly recommended update. Do not install it over v2: see [Upgrading from v2](#upgrading-from-v2).
 
-## Quick start
+## ⚡ Quick start
 
 **1. Install the skills**
 
@@ -73,7 +74,7 @@ Inspect the game tree, edit scripts, run Luau, playtest, capture screenshots and
 
 </details>
 
-## Skills (23)
+## 📚 Skills (23)
 
 <img src="assets/skills-dark.png" alt="The 23 skills in four libraries. Core (6): luau, architecture, networking, security, data, performance. Gameplay (9): building, physics, npc-ai, camera, input, ui, animation-vfx, audio, text. Design (3): growth, analytics, monetization. Tools (5): studio-mcp, tooling, cloud, debugging, publish-checklist." width="100%">
 
@@ -142,7 +143,7 @@ Inspect the game tree, edit scripts, run Luau, playtest, capture screenshots and
 
 </details>
 
-## Roblox Assistant
+## 🤖 Roblox Assistant
 
 The skills also work inside Studio's built-in Assistant. Your connected agent installs them for you through the Studio MCP: do the [Quick start](#quick-start), then paste the prompt below into your agent with Studio open.
 
@@ -172,8 +173,8 @@ The three skipped skills cover external agents and tooling that Assistant does n
 
 They show up in Assistant's [Skills tab](https://create.roblox.com/docs/assistant/skills) and load when a request matches, or when you type `/` and pick one.
 
-## Upgrading from v2
-
+## ⬆️ Upgrading from v2
+ 
 v3 merges 33 skills into 23. Installing it over v2 leaves old and new side by side (38 skills) giving conflicting advice, and `npx skills update` does not fix that. Remove the old names first:
 
 ```bash
@@ -183,7 +184,7 @@ npx skills add TabooHarmony/roblox-brain
 
 <sub>Add `-g` to both commands if you installed globally. The full rename table is in [CHANGELOG.md](CHANGELOG.md).</sub>
 
-## Benchmarks
+## 📊 Benchmarks
 
 Measured in November 2026 with Claude Opus 5.5 on 85 real cases taken from Roblox game projects, plus 18 held-out cases run 3 times each. Results depend on your model and workflow.
 
@@ -206,7 +207,7 @@ On the held-out cases v3 also cost about 27% less and took about half the turns 
 
 </details>
 
-## Contributing
+## 🫶 Contributing
 
 Corrections, production traps and Studio-verified fixes are welcome, with sourcing we can reuse.
 
