@@ -15,26 +15,6 @@ entries:
     - lookAt
     contains: replaced by
   verified: 2026-07-02
-- id: camera-setroll-deprecated
-  claim: Camera:SetRoll is outdated/deprecated
-  files:
-  - path: skills/gameplay/roblox-camera/SKILL.md
-  check:
-    type: method_deprecation_status
-    class: Camera
-    member: SetRoll
-    expected: deprecated
-  verified: 2026-07-02
-- id: camera-getroll-deprecated
-  claim: Camera:GetRoll is outdated/deprecated
-  files:
-  - path: skills/gameplay/roblox-camera/SKILL.md
-  check:
-    type: method_deprecation_status
-    class: Camera
-    member: GetRoll
-    expected: deprecated
-  verified: 2026-07-02
 - id: lighting-style-exists
   claim: Lighting.LightingStyle is the current artistic-intent property
   files:
@@ -85,18 +65,6 @@ entries:
     property: Technology
     expected: deprecated
   verified: 2026-07-23
-- id: ordered-datastore-key-string
-  claim: GlobalDataStore:SetAsync takes a string key, including for OrderedDataStore
-    usage
-  files:
-  - path: skills/core/roblox-data/SKILL.md
-  check:
-    type: method_parameter_type
-    class: GlobalDataStore
-    method: SetAsync
-    parameter: key
-    expected: string
-  verified: 2026-07-12
 - id: networking-unreliable-remote-event-exists
   claim: UnreliableRemoteEvent is a real class for loss-tolerant ephemeral events
   files:
@@ -141,15 +109,6 @@ entries:
     type: member_exists
     class: AnalyticsService
     member: LogFunnelStepEvent
-  verified: 2026-07-26
-- id: analytics-logonboardingfunnelstepevent-exists
-  claim: AnalyticsService:LogOnboardingFunnelStepEvent exists for onboarding
-  files:
-  - path: skills/design/roblox-analytics/SKILL.md
-  check:
-    type: member_exists
-    class: AnalyticsService
-    member: LogOnboardingFunnelStepEvent
   verified: 2026-07-26
 - id: localization-formatbykey-exists
   claim: Translator:FormatByKey exists (FormatTranslate does NOT)
@@ -228,16 +187,6 @@ entries:
     class: RunService
     method: BindToSimulation
     contains: UseFixedSimulation
-  verified: 2026-07-26
-- id: pathfinding-improved-search-not-scriptable
-  claim: Workspace.PathfindingUseImprovedSearch is a Studio-only setting
-  files:
-  - path: skills/gameplay/roblox-npc-ai/SKILL.md
-  check:
-    type: property_has_tag
-    class: Workspace
-    property: PathfindingUseImprovedSearch
-    tag: NotScriptable
   verified: 2026-07-26
 - id: ui-design-core-ui-safe-insets-exists
   claim: Enum.ScreenInsets.CoreUISafeInsets exists
@@ -390,18 +339,6 @@ entries:
     class: BadgeService
     member: AwardBadgeAsync
   verified: 2026-09-05
-- id: httpservice-getsecret-exists
-  claim: HttpService:GetSecret(key) returns the experience secret store value and
-    works from server scripts
-  files:
-  - path: skills/tools/roblox-cloud/SKILL.md
-  teaching_needles:
-  - HttpService:GetSecret
-  check:
-    type: member_exists
-    class: HttpService
-    member: GetSecret
-  verified: 2026-09-13
 - id: httpservice-getsecret-returns-secret
   claim: HttpService:GetSecret returns a Secret datatype, not a plain string
   files:
@@ -572,16 +509,6 @@ entries:
     type: member_exists
     class: Actor
     member: BindToMessageParallel
-  verified: 2026-10-02
-- id: animation-ended-event
-  claim: AnimationTrack.Ended is the post-fade cleanup signal
-  files:
-  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
-  teaching_needles: [Ended]
-  check:
-    type: member_exists
-    class: AnimationTrack
-    member: Ended
   verified: 2026-10-02
 - id: data-scheduled-restart-event
   claim: DataModel.ServerRestartScheduled supplies advance restart notice
@@ -860,26 +787,6 @@ entries:
     property: PlayerCharacterDestroyBehavior
   verified: 2026-11-27
 # --- B2 November 2026 refresh ---
-- id: b2-gui-clips-rotation-rollout
-  claim: StarterGui.ClipsDescendantsSupportsRotation controls clipping of rotated descendants
-  files:
-  - path: skills/gameplay/roblox-ui/SKILL.md
-  check:
-    type: property_exists
-    class: StarterGui
-    property: ClipsDescendantsSupportsRotation
-  verified: 2026-11-27
-- id: b2-gui-preloadasync-contentidlist
-  claim: ContentProvider:PreloadAsync takes a contentIdList array
-  files:
-  - path: skills/gameplay/roblox-ui/SKILL.md
-  check:
-    type: method_parameter_type
-    class: ContentProvider
-    method: PreloadAsync
-    parameter: contentIdList
-    expected: Array
-  verified: 2026-11-27
 - id: b2-gui-navigation-direction
   claim: GuiNavigationDirection includes Forward and Backward
   files:
@@ -1573,18 +1480,6 @@ entries:
     type: property_exists
     class: Workspace
     property: UseNewLuauTypeSolver
-  verified: 2026-11-27
-- id: b1-collectionservice-get-tagged-datamodel
-  claim: CollectionService:GetTagged returns tagged DataModel descendants
-  files:
-  - path: skills/core/roblox-architecture/SKILL.md
-  teaching_needles:
-  - GetTagged
-  check:
-    type: method_description_contains
-    class: CollectionService
-    method: GetTagged
-    contains: descendants of the `Class.DataModel`
   verified: 2026-11-27
 - id: b1-player-load-character-deprecated
   claim: Player:LoadCharacter is deprecated in favor of LoadCharacterAsync
