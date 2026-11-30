@@ -2,143 +2,229 @@
 
 # roblox-brain 🧠
 
-**The Roblox Studio knowledge your coding agent is missing.**
-
-[![GitHub Release](https://img.shields.io/github/v/release/TabooHarmony/roblox-brain?display_name=tag&sort=date)](https://github.com/TabooHarmony/roblox-brain/releases)
-[![License](https://img.shields.io/github/license/TabooHarmony/roblox-brain)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/TabooHarmony/roblox-brain?display_name=tag&sort=date&style=flat-square)](https://github.com/TabooHarmony/roblox-brain/releases)
 [![skills.sh](https://skills.sh/b/TabooHarmony/roblox-brain)](https://skills.sh/TabooHarmony/roblox-brain)
+[![License](https://img.shields.io/github/license/TabooHarmony/roblox-brain?style=flat-square)](LICENSE)
 
-<img src="assets/before-after.png" alt="Side-by-side examples of Roblox code without and with roblox-brain: shop menu on phones, cheater-proof purchases, saving progress, and server memory over time" width="100%">
+<img src="assets/hero-dark.png" alt="roblox-brain v3: Roblox skills for your coding agent. Tasks fully passed on 85 real Roblox cases with Claude Opus 5.5: 52% with no skills, 61% with v2, 79% with v3. Install with npx skills add TabooHarmony/roblox-brain" width="100%">
 
-<sub><em>These are illustrative examples. Results depend on your model and how you use it.</em></sub>
+[Quick start](#quick-start) · [Skills](#skills-23) · [Roblox Assistant](#roblox-assistant) · [Upgrading from v2](#upgrading-from-v2) · [Benchmarks](#benchmarks)
 
 </div>
 
-## Pick a skill set for your agent
+Coding agents write decent Luau from memory, then walk into the same Roblox traps: an API that changed last month, a limit they misremember, a default that differs on phones. `roblox-brain` holds only those facts, in 23 short skill files.
 
-| | Library | Skills | For |
-| :-- | :-- | --: | :-- |
-| 🧱 | **Core** | 10 | Luau, architecture, networking, security, data, performance |
-| 🎮 | **Gameplay** | 12 | Building, physics, NPCs, camera, input, GUI, and presentation |
-| 🎨 | **Design** | 6 | Game design, player behavior, growth, analytics, monetization |
-| 🛠️ | **Tools** | 6 | Studio MCP, project tooling, Open Cloud, publishing |
+> [!IMPORTANT]
+> **Already on v2?**
+> v3 is a full rewrite and a strongly recommended update. Do not install it over v2: see [Upgrading from v2](#upgrading-from-v2).
 
-Each skill has a short entry point and a deeper reference with examples and API details.
-Start with **Core** for general development work. Add the others when the task calls for them.
+<a id="quick-start"></a>
 
-## Install
+## ⚡ Quick start
 
-**All 34 skills:**
+**1. Install the skills**
 
 ```bash
 npx skills add TabooHarmony/roblox-brain
 ```
 
-**One library:**
+<details>
+<summary>Install one library, one skill, or by hand</summary>
+
+<br />
 
 ```bash
+# One library: core, gameplay, design or tools
 npx skills add TabooHarmony/roblox-brain/skills/core
-# or: gameplay, design, tools
-```
 
-**One skill:**
-
-```bash
+# One skill
 npx skills add TabooHarmony/roblox-brain --skill roblox-building
+
+# By hand: copy a skill folder into .claude/skills/, .codex/skills/ or .cursor/skills/
+cp -r skills/design/roblox-growth ~/.claude/skills/
 ```
 
-Manual install: copy the **whole skill directory**, including `references/full.md`, into your agent's skills folder. For example: `cp -r skills/design/roblox-growth-design ~/.claude/skills/`. This also works with `.codex/skills/` and `.cursor/skills/`. Copying only `SKILL.md` leaves the reference missing.
+</details>
 
-## Skills (34)
+**2. Tell your agent to use them**
 
-Expand a library to see its skills. The full-repo install includes all four.
+Agents often skip installed skills on quick edits. Add this to your project's `AGENTS.md` or `CLAUDE.md`:
+
+```markdown
+## Roblox skills
+Before changing, fixing, reviewing or planning anything in this Roblox project:
+1. Load every `roblox-*` skill that matches the task (for example `roblox-ui` for menus, `roblox-data` for saves, `roblox-networking` for remotes).
+2. Read the whole `SKILL.md`.
+Prefer the skills over memory for Roblox APIs; say which skills you loaded.
+```
+
+<sub>In our tests Opus 5.5 skipped the skills on 6 of 30 real prompts next to 16 other skills. With this note it loaded them on 85 of 85.</sub>
+
+**3. Connect Studio**
+
+Turn on Roblox's [built-in Studio MCP server](https://create.roblox.com/docs/studio/mcp) so your agent can see and test the game. Nothing extra to install.
+
+- In Studio: **Assistant → … → Manage MCP Servers → Enable Studio as MCP server**
+- Under **Quick connect**, enable your client (Claude Code, Codex CLI, Cursor, Gemini CLI, VS Code, Antigravity)
 
 <details>
-<summary><strong>🧱 Core</strong> · 10 skills · Luau and development foundations</summary>
+<summary>What your agent can do once connected</summary>
+
+<br />
+
+Inspect the game tree, edit scripts, run Luau, playtest, capture screenshots and video, simulate input, generate assets, and upload assets or manage passes and products [without an API key](https://create.roblox.com/docs/studio/mcp-open-cloud). `roblox-studio-mcp` covers every tool and its traps.
+
+</details>
+
+<a id="skills-23"></a>
+
+## 📚 Skills (23)
+
+<img src="assets/skills-dark.png" alt="The 23 skills in four libraries. Core (6): luau, architecture, networking, security, data, performance. Gameplay (9): building, physics, npc-ai, camera, input, ui, animation-vfx, audio, text. Design (3): growth, analytics, monetization. Tools (5): studio-mcp, tooling, cloud, debugging, publish-checklist." width="100%">
+
+<br />
+
+<details>
+<summary><strong>Core</strong> · 6 skills · Luau and the foundations every game needs</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-collaboration-mode` | Peer vs autonomous working mode, risk-scaled initiative, and surfacing uncertainty before domain work |
-| `roblox-luau-core` | Luau syntax, tables, control flow, string patterns, scope, closures, idioms, and language traps |
-| `roblox-luau-types` | Types, generics, narrowing, inference, sealed/unsealed tables, exports, and Roblox-aware typing |
-| `roblox-luau-patterns` | Module boundaries, object lifecycles, signals, scheduling, fallible calls, and cleanup |
-| `roblox-architecture` | Feature ownership, runtime location, dependencies, startup, and client/server authority |
-| `roblox-networking` | Server-authoritative networking, remote validation, rate limits, and exploit resistance |
-| `roblox-security` | Anti-exploit design, movement, remote, economy, and data hardening |
-| `roblox-data` | Player persistence, schemas, migrations, retries, session ownership, and budgets |
-| `roblox-server-data` | OrderedDataStore, MessagingService, global state, and cross-server coordination |
-| `roblox-performance` | Profiling, optimization, pooling, streaming, and mobile performance |
+| `roblox-luau` | Task scheduling, connection leaks, metatables, buffers, strict mode |
+| `roblox-architecture` | Where code runs and loads, startup order, Actors, reserved servers |
+| `roblox-networking` | Remote limits, ordering, drops, argument validation |
+| `roblox-security` | Duplication, purchases, admin, place access, detection, bans |
+| `roblox-data` | DataStore, MemoryStore and MessagingService traps and quotas |
+| `roblox-performance` | Profiling, pooling, streaming and mobile performance |
 
 </details>
 
 <details>
-<summary><strong>🎮 Gameplay</strong> · 12 skills · What players see and do</summary>
+<summary><strong>Gameplay</strong> · 9 skills · What players see and do</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-building` | Geometry, maps, props, generated assets, and build verification |
-| `roblox-physics` | Constraints, vehicles, ragdolls, projectiles, and network ownership |
-| `roblox-npc-ai` | Pathfinding, state machines, detection, spawning, and network ownership |
-| `roblox-camera` | Camera types, CFrame math, custom controllers, cutscenes, and screen shake |
-| `roblox-input` | Keyboard, mouse, gamepad, touch, and action binding |
-| `roblox-gui` | UI layout: containers, scale, safe areas, mobile-first, console and TV, gamepad focus, cross-device checks |
-| `roblox-gui-components` | Menus, shops, dialogs, HUD widgets, text entry, lists, UI effects, reactive UI, and open/close lifecycle |
-| `roblox-animation-vfx` | Animations, particles, beams, trails, tweens, and camera feedback |
-| `roblox-lighting` | Lighting, atmosphere, post-processing, and day/night cycles |
-| `roblox-audio` | SoundService, spatial audio, music systems, and SFX |
-| `roblox-localization` | Translation tables, locale handling, and auto-translation |
-| `roblox-text-chat` | TextChatService channels, commands, bubble chat, filtering, platform-integrated chat, and legacy migration |
+| `roblox-building` | Z-fighting, gaps, map collision, store assets, lighting, post effects |
+| `roblox-physics` | Ragdolls, network ownership, raycasts and contact cost |
+| `roblox-npc-ai` | `MoveTo` timeout, path limits, links, the cost of many NPCs |
+| `roblox-camera` | Occlusion, screen and viewport rays, recoil drift, follow lag |
+| `roblox-input` | Reserved keys, touch buttons, TV remotes, the Input Action System |
+| `roblox-ui` | Safe areas, scaling, clipping, gamepad focus, console, backpack limits |
+| `roblox-animation-vfx` | Animator replication, priorities, particles, trails, Highlight |
+| `roblox-audio` | Upload permissions, the audio API, flat and 3D cues, leveling |
+| `roblox-text` | Filtering and `####`, player-written text, chat compliance, translation |
 
 </details>
 
 <details>
-<summary><strong>🎨 Design</strong> · 6 skills · Play, retention, and economy</summary>
+<summary><strong>Design</strong> · 3 skills · Growth, data and economy</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-game-design` | Core loops, tutorials, levels, economy structure, and game feel |
-| `roblox-player-psychology` | First-minute psychology, reward schedules, pricing, RNG/pity, and community loops |
-| `roblox-growth-design` | Diagnosing stats, discovery, Home recommendations, retention, experiments, and Kids & Select |
-| `roblox-liveops` | LiveOps cadence, events, season passes, sponsored ads, and packaging (icons, thumbnails, titles) |
-| `roblox-analytics` | Custom events, economy tracking, funnels, first-session traces, and event taxonomy |
-| `roblox-monetization` | Game Passes, Developer Products, receipts, subscriptions, and policy checks |
+| `roblox-growth` | Home recommendations, dashboard stats, experiments, thumbnails, LiveOps |
+| `roblox-analytics` | Economy, funnel, Journeys and custom events, with their limits |
+| `roblox-monetization` | Passes and free trials, receipts, subscriptions, paid random items |
 
 </details>
 
 <details>
-<summary><strong>🛠️ Tools</strong> · 6 skills · Studio and shipping</summary>
+<summary><strong>Tools</strong> · 5 skills · Studio and shipping</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
-| `roblox-studio-mcp` | Studio MCP capabilities, reliability, building, and testing workflows |
-| `roblox-tooling` | External third-party tooling such as Rojo, Wally, Selene, StyLua, Lune, Aftman, and CI |
-| `roblox-testing` | Testable code, the native TestService framework, Jest Lua and Lune, multi-client playtests, and CI tests |
-| `roblox-cloud` | Open Cloud REST APIs, API keys, OAuth, webhooks, and token lifecycle |
-| `roblox-debugging` | Systematic bug hunting: reproduce, isolate client and server, logs, debugger, profilers, verify fixes |
-| `roblox-publish-checklist` | Change-scoped release gates, evidence, dashboard checks, and rollback readiness |
+| `roblox-studio-mcp` | The built-in Studio MCP: setup, every tool, playtests, generation |
+| `roblox-tooling` | Rojo, Wally, Selene, StyLua, Lune, Aftman and CI |
+| `roblox-cloud` | Open Cloud: API keys and scopes, OAuth, webhooks, rate limits |
+| `roblox-debugging` | Live-only bugs, logs, the debugger, TestService, Jest, CI test runs |
+| `roblox-publish-checklist` | Publish and save, subplaces, server restarts, the ratings gate |
 
 </details>
 
-## How it works
+<a id="roblox-assistant"></a>
 
-An agent discovers the skill descriptions, loads the relevant `SKILL.md`, then opens `references/full.md` only when it needs the detail:
+## 🤖 Roblox Assistant
+
+The skills also work inside Studio's built-in Assistant. Your connected agent installs them for you through the Studio MCP: do the [Quick start](#quick-start), then paste the prompt below into your agent with Studio open.
+
+<details>
+<summary>Prompt to install into Roblox Assistant</summary>
+
+<br />
 
 ```text
-skills/gameplay/roblox-gui/
-├── SKILL.md              # quick reference
-└── references/
-    └── full.md           # examples and API notes
+Install the roblox-brain skills into Roblox Assistant.
+
+The skills are the roblox-* folders in your skills directory, each with a SKILL.md
+(installed with: npx skills add TabooHarmony/roblox-brain). If they are not installed,
+get them from https://github.com/TabooHarmony/roblox-brain (the skills/ folder).
+
+For each one except roblox-studio-mcp, roblox-cloud and roblox-tooling, read its
+SKILL.md and call the Studio MCP tool create_skill with:
+- skill_name: the name from the frontmatter
+- skill_description: the description and when_to_use joined into one line
+- skill_body: everything below the frontmatter, unchanged
+If a skill already exists, update it with edit_skill. List what you installed.
 ```
 
-The guidance draws on Roblox Creator Hub documentation, compatible external tools, and original synthesis.
+The three skipped skills cover external agents and tooling that Assistant does not use.
 
-## Studio connection
+</details>
 
-For agents working directly in Studio, the open source [robloxstudio-mcp](https://github.com/Chrrxs/robloxstudio-mcp) provides enhanced capabilities such as runtime debugging, multiplayer playtests, profiling, and per-instance routing. The built-in, proprietary [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) is also compatible with this skill library.
+They show up in Assistant's [Skills tab](https://create.roblox.com/docs/assistant/skills) and load when a request matches, or when you type `/` and pick one.
 
-## Contributing
+<a id="upgrading-from-v2"></a>
 
-Corrections, production patterns, and examples with compatible sourcing are welcome. Keep skills focused and practical. Before opening a PR, run:
+## ⬆️ Upgrading from v2
+
+v3 merges 33 skills into 23. Installing it over v2 leaves old and new side by side (38 skills) giving conflicting advice, and `npx skills update` does not fix that. Remove the old names first:
+
+```bash
+npx skills remove roblox-collaboration-mode roblox-game-design roblox-growth-design roblox-gui roblox-gui-components roblox-lighting roblox-liveops roblox-localization roblox-luau-core roblox-luau-patterns roblox-luau-types roblox-player-psychology roblox-server-data roblox-testing roblox-text-chat --yes
+npx skills add TabooHarmony/roblox-brain
+```
+
+<sub>Add `-g` to both commands if you installed globally. The full rename table is in [CHANGELOG.md](CHANGELOG.md).</sub>
+
+<a id="benchmarks"></a>
+
+## 📊 Benchmarks
+
+Measured in November 2026 with Claude Opus 5.5 on 85 real cases taken from Roblox game projects, plus 18 held-out cases run 3 times each. Results depend on your model and workflow.
+
+| | No skills | v2 | **v3** |
+| :-- | --: | --: | --: |
+| Skills and total size | n/a | 33, ~1.2 MB | **23, ~222 KB** |
+| 85 real cases, tasks fully passed | 52% | 61% | **79%** |
+| 85 real cases, item score | 78 | 83 | **90** |
+| 18 held-out cases, item score | n/a | 79 | **81** |
+
+On the held-out cases v3 also cost about 27% less and took about half the turns of v2.
+
+<details>
+<summary>How the library stays small and correct</summary>
+
+<br />
+
+- **Pruned by quiz.** Every line was put to Opus 5.5 with no skills loaded and cut if the model answered it cleanly twice in a row. Safety rules and release gates stayed.
+- **Checked in CI.** Each commit validates structure, compiles the Luau snippets and verifies 160 API claims against the live Roblox creator docs. Fast-changing policy and limit facts carry a date.
+
+</details>
+
+## 🫶 Contributing
+
+Corrections, production traps and Studio-verified fixes are welcome, with sourcing we can reuse.
+
+<details>
+<summary>Checks to run before opening a PR</summary>
+
+<br />
 
 ```bash
 python3 scripts/validate_skills.py
@@ -148,15 +234,12 @@ python3 scripts/verify_source_urls.py
 python3 scripts/verify_version_pins.py
 ```
 
-## Contributors
+</details>
 
-- [MrFearTick](https://www.roblox.com/users/1880599950/profile): code references, networking, and monetization expansion
-- [eeyq](https://www.roblox.com/users/192217155/profile): content and references for `roblox-growth-design`
+## Credits
 
-## Featured in
+- [MrFearTick](https://www.roblox.com/users/1880599950/profile): code references, networking, monetization
+- [eeyq](https://www.roblox.com/users/192217155/profile): `roblox-growth`
+- Featured in [GameDevTool's roundup of free AI tools for Roblox Studio](https://gamedevtool.com/ai-tools-for-roblox-studio/roblox-brain), thanks to [fzsheik](https://github.com/fzsheik)
 
-- [GameDevTool's roundup of free AI tools for Roblox Studio](https://gamedevtool.com/ai-tools-for-roblox-studio/roblox-brain), thanks to [fzsheik](https://github.com/fzsheik)
-
-## License
-
-MIT
+[MIT](LICENSE). Not affiliated with Roblox Corporation.

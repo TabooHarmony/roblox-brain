@@ -2,12 +2,77 @@
 
 All notable changes to `roblox-brain` are documented here.
 
-## [Unreleased]
+## [3.0.0] - 2026-11-30
+
+v3 rewrites the library for strong models (tuned on Claude Opus 5.5). Each skill is one `SKILL.md` of at most
+12,000 characters, holding only what the model gets wrong without it: traps (symptom -> cause -> fix), exact
+limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 222 KB.
+
+Why: in the 2026-11 probe (86 real cases mined from game projects, Opus 5.5 with and without the skills), the old
+long references made answers broad and hedged, and facts left in an unread `references/full.md` were missed. On the
+first re-test the cut skills scored 95 against 76 for the old ones and 86 with no skills; later cuts were checked on
+held-out cases their cutter never saw. Final check on all 85 graded cases (item score / cases fully passed): no skills
+78 / 52%, v2 83 / 61%, v3 90 / 79%. On the 18 held-out cases, run three times each, v3 and v2 tie (81 vs 79,
+90% interval -5 to +9 points) while v3 answers cost about 27% less and take about half the turns.
+
+### Breaking: renamed, merged and removed skills
+
+Installs that name a skill (`--skill <name>`) need the new name. Adding v3 over v2 does not delete the old
+skills, so remove them first with the `npx skills remove ...` line under "Upgrading from v2" in the README
+(tested 2026-11-29: v3 over v2 left 38 skills installed, the remove line brought it back to 23).
+
+| Old skill | Now |
+|---|---|
+| `roblox-gui`, `roblox-gui-components` | `roblox-ui` |
+| `roblox-growth-design`, `roblox-liveops` | `roblox-growth` |
+| `roblox-luau-core`, `roblox-luau-patterns`, `roblox-luau-types` | `roblox-luau` |
+| `roblox-server-data` | `roblox-data` |
+| `roblox-lighting` | `roblox-building` |
+| `roblox-text-chat`, `roblox-localization` | `roblox-text` |
+| `roblox-testing` | `roblox-debugging` |
+| `roblox-game-design`, `roblox-player-psychology` | removed; Roblox policy and platform rules (paid random items, odds, verifiable social rewards) moved to `roblox-monetization` |
+| `roblox-collaboration-mode` | removed; see below |
+
+### Added
+
+- The skills can be installed into Studio's built-in Assistant through the Studio MCP `create_skill` tool. The
+  README has the prompt to paste into your agent.
+- README: new hero and skills graphics, a three-step quick start, and collapsible detail sections.
+
+### Changed
+
+- Every skill is one file. `references/full.md` is gone; a `references/` folder is allowed only by exception and
+  must be linked from `SKILL.md`. The validator no longer accepts the old two-file shape (3K `SKILL.md` with
+  `## Quick Reference` plus a 50K reference).
+- `roblox-studio-mcp` targets Roblox's built-in Studio MCP server only, with setup in two steps, the full tool set
+  (generation, video capture, subagents, `rbx-*` skills) and Open Cloud through `open_cloud_invoke` with no API key.
+  Other skills point there for uploads, products, passes, settings and live data.
+- Descriptions and `when_to_use` lines trigger on the symptoms users report (fix, review, "overlaps on mobile",
+  "data not saving"), not only on building.
+- Teleports and reserved servers moved from `roblox-cloud` to `roblox-architecture`.
+- Line quiz: every line was asked of Opus 5.5 with no skills as a developer question, and lines it answered
+  fully in two of two samples were cut: `roblox-luau` 17 of 41, analytics 13 of 40, ui 11 of 45, data 10 of 49,
+  cloud 9, networking 9, security 9, physics 8, publish-checklist 8, camera 7, npc-ai 7, text 7, tooling 7,
+  input 6, audio 5, animation-vfx 5, architecture 4, debugging 3, performance 3, studio-mcp 3, monetization 1;
+  growth and building none. Write-time rules and release gates stayed even when known (paid random item odds,
+  `AnimationConstraint` rigs, the asset and rating gates).
+- Fast-changing facts carry a date, since installs stay on the version they got: the skills heavy on policy, tools
+  and limits (`roblox-monetization`, `roblox-growth`, `roblox-analytics`, `roblox-studio-mcp`, `roblox-cloud`,
+  `roblox-ui`, `roblox-publish-checklist`) state the month their values are from, and betas, rollouts and policy
+  changes are dated where they appear.
+- Studio-verified 2026-11-29: the default hotbar shows 10 slots on desktop but 3 on touch devices (`roblox-ui`);
+  a Model with no `PrimaryPart` freezes its `WorldPivot` once `PivotTo` sets it, so effects parented to the model
+  stop following welded parts (`roblox-animation-vfx`); `SerializationService` backs up instances to `.rbxm` from
+  MCP Luau (`roblox-studio-mcp`).
 
 ### Added
 
 - Pass free trials, live December 2, 2026. Starting a trial fires `PromptGamePassPurchaseFinished` with success, and `UserOwnsGamePassAsync` returns `true` while the trial lasts. Permanent rewards must check `GetPassOwnershipAsync().Owned`, and pass benefits must come from a live ownership check rather than a cached or saved one.
 - The `roblox-studio-mcp` skill now verifies private UI on both clients of a two-client test (thanks to Deworix, #6).
+
+### Removed
+
+- `roblox-collaboration-mode`. It told agents to load it first for every task, which made Opus 5.5 stop and ask where it should have acted (it scored 0 on a test case and stalled 11 of 86 real cases). The rules that were Roblox-specific moved: shared-Studio etiquette is now in `roblox-studio-mcp`, and the yes-before-irreversible-actions gate (publishing, live DataStore writes, products, Robux) is in `roblox-publish-checklist`.
 
 ### Fixed
 

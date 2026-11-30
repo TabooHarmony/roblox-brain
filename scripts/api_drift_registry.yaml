@@ -3,7 +3,6 @@ entries:
   claim: CFrame.new(pos, lookAt) is legacy/replaced; use CFrame.lookAt
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   teaching_needles:
   - CFrame.new
   - CFrame.lookAt
@@ -16,31 +15,10 @@ entries:
     - lookAt
     contains: replaced by
   verified: 2026-07-02
-- id: camera-setroll-deprecated
-  claim: Camera:SetRoll is outdated/deprecated
-  files:
-  - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
-  check:
-    type: method_deprecation_status
-    class: Camera
-    member: SetRoll
-    expected: deprecated
-  verified: 2026-07-02
-- id: camera-getroll-deprecated
-  claim: Camera:GetRoll is outdated/deprecated
-  files:
-  - path: skills/gameplay/roblox-camera/references/full.md
-  check:
-    type: method_deprecation_status
-    class: Camera
-    member: GetRoll
-    expected: deprecated
-  verified: 2026-07-02
 - id: lighting-style-exists
   claim: Lighting.LightingStyle is the current artistic-intent property
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Lighting
@@ -50,7 +28,7 @@ entries:
   claim: Lighting.PrioritizeLightingQuality is the current quality-distance preference
     property
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Lighting
@@ -59,7 +37,7 @@ entries:
 - id: lighting-style-script-writable
   claim: Lighting.LightingStyle is script-writable
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: Lighting
@@ -69,7 +47,7 @@ entries:
 - id: lighting-prioritize-quality-script-writable
   claim: Lighting.PrioritizeLightingQuality is script-writable
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: Lighting
@@ -80,60 +58,26 @@ entries:
   claim: Lighting.Technology is deprecated (superseded by LightingStyle/PrioritizeLightingQuality)
     and non-scriptable
   files:
-  - path: skills/gameplay/roblox-lighting/SKILL.md
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_deprecation_status
     class: Lighting
     property: Technology
     expected: deprecated
   verified: 2026-07-23
-- id: ordered-datastore-key-string
-  claim: GlobalDataStore:SetAsync takes a string key, including for OrderedDataStore
-    usage
-  files:
-  - path: skills/core/roblox-server-data/SKILL.md
-  - path: skills/core/roblox-server-data/references/full.md
-  check:
-    type: method_parameter_type
-    class: GlobalDataStore
-    method: SetAsync
-    parameter: key
-    expected: string
-  verified: 2026-07-12
 - id: networking-unreliable-remote-event-exists
   claim: UnreliableRemoteEvent is a real class for loss-tolerant ephemeral events
   files:
-  - path: skills/core/roblox-networking/references/full.md
+  - path: skills/core/roblox-networking/SKILL.md
   check:
     type: member_exists
     class: UnreliableRemoteEvent
     member: FireAllClients
   verified: 2026-07-23
-- id: input-touchmoved-exists
-  claim: UserInputService.TouchMoved is the real touch-move event (not TouchChanged)
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: UserInputService
-    member: TouchMoved
-  verified: 2026-07-23
-- id: input-getmousedelta-exists
-  claim: UserInputService:GetMouseDelta exists and returns Vector2
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: method_return_type
-    class: UserInputService
-    method: GetMouseDelta
-    expected: Vector2
-  verified: 2026-07-26
 - id: server-data-getsortedasync-exists
   claim: OrderedDataStore:GetSortedAsync returns sorted DataStorePages
   files:
-  - path: skills/core/roblox-server-data/SKILL.md
-  - path: skills/core/roblox-server-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   check:
     type: member_exists
     class: OrderedDataStore
@@ -142,8 +86,7 @@ entries:
 - id: server-data-messaging-publish-exists
   claim: MessagingService:PublishAsync exists for cross-server messaging
   files:
-  - path: skills/core/roblox-server-data/SKILL.md
-  - path: skills/core/roblox-server-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   check:
     type: member_exists
     class: MessagingService
@@ -152,7 +95,7 @@ entries:
 - id: analytics-logcustomevent-exists
   claim: AnalyticsService:LogCustomEvent exists
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -161,26 +104,16 @@ entries:
 - id: analytics-logfunnelstepevent-exists
   claim: AnalyticsService:LogFunnelStepEvent exists for recurring funnels
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
     member: LogFunnelStepEvent
   verified: 2026-07-26
-- id: analytics-logonboardingfunnelstepevent-exists
-  claim: AnalyticsService:LogOnboardingFunnelStepEvent exists for onboarding
-  files:
-  - path: skills/design/roblox-analytics/references/full.md
-  check:
-    type: member_exists
-    class: AnalyticsService
-    member: LogOnboardingFunnelStepEvent
-  verified: 2026-07-26
 - id: localization-formatbykey-exists
   claim: Translator:FormatByKey exists (FormatTranslate does NOT)
   files:
-  - path: skills/gameplay/roblox-localization/SKILL.md
-  - path: skills/gameplay/roblox-localization/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: Translator
@@ -189,7 +122,7 @@ entries:
 - id: localization-autolocalize-exists
   claim: GuiBase2d.AutoLocalize must be true for auto-translation
   files:
-  - path: skills/gameplay/roblox-localization/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: property_exists
     class: GuiBase2d
@@ -199,7 +132,6 @@ entries:
   claim: Workspace.StreamingEnabled exists (ReadOnly, set in Studio)
   files:
   - path: skills/core/roblox-performance/SKILL.md
-  - path: skills/core/roblox-performance/references/full.md
   check:
     type: property_exists
     class: Workspace
@@ -209,7 +141,6 @@ entries:
   claim: Workspace.StreamingIntegrityMode replaces removed StreamingPauseMode guidance
   files:
   - path: skills/core/roblox-performance/SKILL.md
-  - path: skills/core/roblox-performance/references/full.md
   check:
     type: property_has_capability
     class: Workspace
@@ -220,7 +151,7 @@ entries:
   claim: Workspace.PredictiveStreamingMode is set from Studio, plugins, or Open Cloud
     Luau execution, not by runtime game scripts
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   teaching_needles:
   - PredictiveStreamingMode
   - PluginOrOpenCloud
@@ -235,7 +166,6 @@ entries:
     placement
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
   check:
     type: property_has_capability
     class: SoundService
@@ -246,14 +176,9 @@ entries:
   claim: RunService:BindToSimulation requires Workspace.UseFixedSimulation
   files:
   - path: skills/gameplay/roblox-animation-vfx/SKILL.md
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   - path: skills/core/roblox-networking/SKILL.md
-  - path: skills/core/roblox-networking/references/full.md
-  - path: skills/gameplay/roblox-physics/references/full.md
-  - path: skills/core/roblox-security/SKILL.md
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   teaching_needles:
   - BindToSimulation
   - UseFixedSimulation
@@ -263,21 +188,10 @@ entries:
     method: BindToSimulation
     contains: UseFixedSimulation
   verified: 2026-07-26
-- id: pathfinding-improved-search-not-scriptable
-  claim: Workspace.PathfindingUseImprovedSearch is a Studio-only setting
-  files:
-  - path: skills/gameplay/roblox-npc-ai/SKILL.md
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
-  check:
-    type: property_has_tag
-    class: Workspace
-    property: PathfindingUseImprovedSearch
-    tag: NotScriptable
-  verified: 2026-07-26
 - id: ui-design-core-ui-safe-insets-exists
   claim: Enum.ScreenInsets.CoreUISafeInsets exists
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: enum_item_exists
     enum: ScreenInsets
@@ -287,7 +201,6 @@ entries:
   claim: MarketplaceService.ProcessReceipt exists
   files:
   - path: skills/design/roblox-monetization/SKILL.md
-  - path: skills/design/roblox-monetization/references/full.md
   check:
     type: member_exists
     class: MarketplaceService
@@ -297,25 +210,15 @@ entries:
   claim: MarketplaceService:BindReceiptHandler exists
   files:
   - path: skills/design/roblox-monetization/SKILL.md
-  - path: skills/design/roblox-monetization/references/full.md
   check:
     type: member_exists
     class: MarketplaceService
     member: BindReceiptHandler
   verified: 2026-07-26
-- id: ui-design-reduced-motion-enabled-exists
-  claim: GuiService.ReducedMotionEnabled exposes the player's reduced-motion preference
-  files:
-  - path: skills/gameplay/roblox-gui/references/full.md
-  check:
-    type: property_exists
-    class: GuiService
-    property: ReducedMotionEnabled
-  verified: 2026-07-26
 - id: ui-design-screen-insets-property-exists
   claim: ScreenGui.ScreenInsets accepts Enum.ScreenInsets values
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: ScreenGui
@@ -324,7 +227,7 @@ entries:
 - id: analytics-custom-field-key-exists
   claim: Enum.AnalyticsCustomFieldKeys.CustomField01 exists for analytics custom fields
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: enum_item_exists
     enum: AnalyticsCustomFieldKeys
@@ -333,7 +236,7 @@ entries:
 - id: building-meshpart-meshid-not-script-writable
   claim: MeshPart.MeshId is read-only to ordinary runtime scripts
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: MeshPart
@@ -343,7 +246,7 @@ entries:
 - id: building-surfaceappearance-colormap-plugin-only
   claim: SurfaceAppearance.ColorMap is not an ordinary runtime-write property
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: SurfaceAppearance
@@ -353,7 +256,7 @@ entries:
 - id: luau-core-encodingservice-base64
   claim: EncodingService:Base64Encode and :Base64Decode exist and operate on buffers
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
@@ -362,7 +265,7 @@ entries:
 - id: luau-core-encodingservice-compress
   claim: EncodingService:CompressBuffer exists (Zstd, compression levels -7 to 22)
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
@@ -371,7 +274,7 @@ entries:
 - id: luau-core-encodingservice-hash
   claim: EncodingService:ComputeStringHash exists (fast hashes, not password hashing)
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
@@ -381,216 +284,46 @@ entries:
   claim: EncodingService:GetDecompressedBufferSize exists; returns nil on corrupt
     input
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: member_exists
     class: EncodingService
     member: GetDecompressedBufferSize
   verified: 2026-09-05
-- id: building-createeditableimage-exists
-  claim: AssetService:CreateEditableImage exists (options table with Size)
-  files:
-  - path: skills/gameplay/roblox-building/references/full.md
-  check:
-    type: member_exists
-    class: AssetService
-    member: CreateEditableImage
-  verified: 2026-09-05
-- id: building-editableimage-writepixelsbuffer
-  claim: EditableImage:WritePixelsBuffer exists and takes a buffer
-  files:
-  - path: skills/gameplay/roblox-building/references/full.md
-  check:
-    type: member_exists
-    class: EditableImage
-    member: WritePixelsBuffer
-  verified: 2026-09-05
-- id: building-editableimage-size-property
-  claim: EditableImage has a read-only Size property (Vector2)
-  files:
-  - path: skills/gameplay/roblox-building/references/full.md
-  check:
-    type: property_exists
-    class: EditableImage
-    property: Size
-  verified: 2026-09-05
 - id: building-editablemesh-raycastlocal
   claim: EditableMesh:RaycastLocal exists (used for paint-on-mesh UV lookup)
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: EditableMesh
     member: RaycastLocal
   verified: 2026-09-05
-- id: input-dragdetector-dragstart-exists
-  claim: DragDetector exposes DragStart/DragContinue/DragEnd events (not DragStarted/DragMoved/DragEnded)
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: DragDetector
-    member: DragStart
-  verified: 2026-09-05
-- id: input-dragdetector-setdragstylefunction-exists
-  claim: DragDetector:SetDragStyleFunction exists; function receives the cursor Ray
-    (Scriptable DragStyle)
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: DragDetector
-    member: SetDragStyleFunction
-  verified: 2026-09-05
-- id: input-uidragdetector-dragcontinue-exists
-  claim: UIDragDetector exposes DragStart/DragContinue/DragEnd events carrying a Vector2
-    input position
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: member_exists
-    class: UIDragDetector
-    member: DragContinue
-  verified: 2026-09-05
-- id: gui-uipagelayout-jumptopage
-  claim: UIPageLayout.JumpTo exists (page-step methods are Next/Previous; 'JumpToPage'
-    is not a real member)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: member_exists
-    class: UIPageLayout
-    member: JumpTo
-  verified: 2026-09-05
-- id: gui-selectionbox-adornee
-  claim: SelectionBox.Adornee is inherited from InstanceAdornment (defined there,
-    not on SelectionBox itself)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: property_exists
-    class: InstanceAdornment
-    property: Adornee
-  verified: 2026-09-05
-- id: gui-decal-texture
-  claim: Decal.Texture exists (ContentId; deprecated in favor of ColorMap/ColorMapContent)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: property_exists
-    class: Decal
-    property: Texture
-  verified: 2026-09-05
-- id: gui-videoplayer-video
-  claim: VideoPlayer.VideoContent exists (Content); VideoPlayer has no 'Video' property
-    (that is VideoFrame)
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: property_exists
-    class: VideoPlayer
-    property: VideoContent
-  verified: 2026-09-05
-- id: npc-humanoid-applydescription-exists
-  claim: Humanoid:ApplyDescription(description) applies avatar appearance at runtime
-  files:
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
-  check:
-    type: member_exists
-    class: Humanoid
-    member: ApplyDescription
-  verified: 2026-09-05
-- id: npc-humanoiddescription-shirt-exists
-  claim: HumanoidDescription.Shirt holds the classic shirt asset ID
-  files:
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
-  check:
-    type: property_exists
-    class: HumanoidDescription
-    property: Shirt
-  verified: 2026-09-05
-- id: npc-shirt-shirttemplate-exists
-  claim: Shirt.ShirtTemplate is the classic clothing content ID
-  files:
-  - path: skills/gameplay/roblox-npc-ai/references/full.md
-  check:
-    type: property_exists
-    class: Shirt
-    property: ShirtTemplate
-  verified: 2026-09-05
 - id: luau-patterns-stringvalue-value-exists
-  claim: StringValue.Value is a string property; Changed fires with the new value
+  claim: StringValue.Value is a string property capped at 200,000 characters
   files:
-  - path: skills/core/roblox-luau-patterns/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: property_exists
     class: StringValue
     property: Value
-  verified: 2026-09-05
-- id: luau-patterns-cframevalue-value-exists
-  claim: CFrameValue.Value is a CFrame property; Changed fires with the new value
-  files:
-  - path: skills/core/roblox-luau-patterns/references/full.md
-  check:
-    type: property_exists
-    class: CFrameValue
-    property: Value
-  verified: 2026-09-05
-- id: physics-lineforce-inversesquarelaw-exists
-  claim: LineForce.InverseSquareLaw applies 1/distance^2 force falloff along the Attachment0-Attachment1
-    axis
-  files:
-  - path: skills/gameplay/roblox-physics/references/full.md
-  check:
-    type: property_exists
-    class: LineForce
-    property: InverseSquareLaw
-  verified: 2026-09-05
-- id: physics-ikcontrol-type-exists
-  claim: IKControl.Type takes Enum.IKControlType (Position/Rotation/Transform/LookAt)
-    and selects the solve mode
-  files:
-  - path: skills/gameplay/roblox-physics/references/full.md
-  check:
-    type: property_exists
-    class: IKControl
-    property: Type
-  verified: 2026-09-05
-- id: physics-ikcontrol-smoothtime-exists
-  claim: IKControl.SmoothTime controls seconds of target smoothing
-  files:
-  - path: skills/gameplay/roblox-physics/references/full.md
-  check:
-    type: property_exists
-    class: IKControl
-    property: SmoothTime
   verified: 2026-09-05
 - id: teleport-teleportasync-exists
   claim: TeleportService:TeleportAsync(placeId, players, teleportOptions?) is the
     current server-side teleport method (Teleport/TeleportToPlaceInstance are legacy);
     yields and can throw, so wrap in pcall
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: member_exists
     class: TeleportService
     member: TeleportAsync
   verified: 2026-09-05
-- id: teleport-getlocalplayerteleportdata-exists
-  claim: TeleportService:GetLocalPlayerTeleportData() is the client-side call for
-    reading teleport data on arrival (not GetTeleportData)
-  files:
-  - path: skills/tools/roblox-cloud/references/full.md
-  check:
-    type: member_exists
-    class: TeleportService
-    member: GetLocalPlayerTeleportData
-  verified: 2026-09-05
 - id: teleport-teleportinitfailed-exists
   claim: TeleportService.TeleportInitFailed is the event for teleports that fail after
     initiating (no TeleportFailed event exists)
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: member_exists
     class: TeleportService
@@ -600,38 +333,16 @@ entries:
   claim: BadgeService:AwardBadgeAsync(userId, badgeId) returns a success boolean and
     is the current awarding method; AwardBadge is deprecated
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/tools/roblox-cloud/SKILL.md
   check:
     type: member_exists
     class: BadgeService
     member: AwardBadgeAsync
   verified: 2026-09-05
-- id: badge-getbadgeinfoasync-exists
-  claim: BadgeService:GetBadgeInfoAsync(badgeId) yields a dictionary including IsEnabled;
-    check it before awarding
-  files:
-  - path: skills/tools/roblox-cloud/references/full.md
-  check:
-    type: member_exists
-    class: BadgeService
-    member: GetBadgeInfoAsync
-  verified: 2026-09-05
-- id: httpservice-getsecret-exists
-  claim: HttpService:GetSecret(key) returns the experience secret store value and
-    works from server scripts
-  files:
-  - path: skills/tools/roblox-cloud/references/full.md
-  teaching_needles:
-  - HttpService:GetSecret
-  check:
-    type: member_exists
-    class: HttpService
-    member: GetSecret
-  verified: 2026-09-13
 - id: httpservice-getsecret-returns-secret
   claim: HttpService:GetSecret returns a Secret datatype, not a plain string
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/tools/roblox-cloud/SKILL.md
   check:
     type: method_return_type
     class: HttpService
@@ -643,7 +354,7 @@ entries:
   claim: DataStoreGetOptions.UseCache exists, defaults to true, and lets GetAsync
     return a locally cached value
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - UseCache
   check:
@@ -655,7 +366,7 @@ entries:
   claim: Player.User is the domain-scoped identity value and the documented standard
     for identifying users in new code
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - player.User
   check:
@@ -666,7 +377,7 @@ entries:
 - id: players-banasync-exists
   claim: Players:BanAsync is the native enforcement API and is gated by Players.BanningEnabled
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   teaching_needles:
   - BanAsync
   - BanningEnabled
@@ -679,7 +390,7 @@ entries:
   claim: Players.BanningEnabled is the property that enables and disables the ban
     API
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Players
@@ -689,7 +400,7 @@ entries:
   claim: Players:UnbanAsync lifts a ban, including a device block that only unban
     can clear
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Players
@@ -698,7 +409,7 @@ entries:
 - id: players-getbanhistoryasync-exists
   claim: Players:GetBanHistoryAsync reads an account's ban history
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Players
@@ -708,7 +419,7 @@ entries:
   claim: Data store version history is read through ListVersionsAsync, GetVersionAsync,
     GetVersionAtTimeAsync, and RemoveVersionAsync
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - ListVersionsAsync
   - GetVersionAtTimeAsync
@@ -721,7 +432,7 @@ entries:
   claim: UIFlexItem children control flex layout through FlexMode, GrowRatio, ShrinkRatio,
     and ItemLineAlignment
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles:
   - UIFlexItem
   check:
@@ -733,7 +444,7 @@ entries:
   claim: UIListLayout gains UIListLayout.HorizontalFlex and UIListLayout.VerticalFlex
     for flex-based list layout
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles:
   - HorizontalFlex
   check:
@@ -745,8 +456,7 @@ entries:
   claim: GlobalDataStore:BatchGetAsync reads multiple keys in one call and is supported
     on ordered data stores
   files:
-  - path: skills/core/roblox-data/references/full.md
-  - path: skills/core/roblox-server-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles:
   - BatchGetAsync
   check:
@@ -758,7 +468,7 @@ entries:
   claim: Instance.Sandboxed marks an instance as sandboxed and Instance.Capabilities
     grants its thread a capability set
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   teaching_needles:
   - Sandboxed
   check:
@@ -766,24 +476,11 @@ entries:
     class: Instance
     property: Sandboxed
   verified: 2026-09-13
-- id: runservice-setpredictionmode-exists
-  claim: RunService:SetPredictionMode forces prediction for an instance and is a client-side
-    call
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  teaching_needles:
-  - SetPredictionMode
-  check:
-    type: member_exists
-    class: RunService
-    member: SetPredictionMode
-  verified: 2026-09-13
 - id: debug-library-profiler-members
   claim: The debug library exposes profilebegin, profileend, and setmemorycategory
     for custom MicroProfiler labels and Developer Console memory categories
   files:
   - path: skills/core/roblox-performance/SKILL.md
-  - path: skills/core/roblox-performance/references/full.md
   teaching_needles:
   - debug.profilebegin
   - debug.profileend
@@ -793,32 +490,10 @@ entries:
     library: debug
     member: profilebegin
   verified: true
-- id: luau-core-vector-lerp-exists
-  claim: vector.lerp interpolates Luau vectors; Vector3 uses its Lerp method
-  files:
-  - path: skills/core/roblox-luau-core/references/full.md
-  teaching_needles:
-  - vector.lerp
-  check:
-    type: library_member_exists
-    library: vector
-    member: lerp
-  verified: 2026-10-02
-- id: input-dpadup-keycode-exists
-  claim: Enum.KeyCode.DPadUp is a digital gamepad input for ContextActionService
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  teaching_needles:
-  - Enum.KeyCode.DPadUp
-  check:
-    type: enum_item_exists
-    enum: KeyCode
-    item: DPadUp
-  verified: 2026-10-02
 - id: networking-shared-server-clock
   claim: Workspace.GetServerTimeNow supplies the shared clock used in hit validation
   files:
-  - path: skills/core/roblox-networking/references/full.md
+  - path: skills/core/roblox-networking/SKILL.md
   teaching_needles: [GetServerTimeNow]
   check:
     type: member_exists
@@ -828,78 +503,27 @@ entries:
 - id: performance-actor-parallel-message-binding
   claim: Actor.BindToMessageParallel runs the worker callback in parallel
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   teaching_needles: [BindToMessageParallel]
   check:
     type: member_exists
     class: Actor
     member: BindToMessageParallel
   verified: 2026-10-02
-- id: security-filter-nonchat-per-user
-  claim: Non-chat text for one recipient uses GetNonChatStringForUserAsync
-  files:
-  - path: skills/core/roblox-security/references/full.md
-  teaching_needles: [GetNonChatStringForUserAsync]
-  check:
-    type: member_exists
-    class: TextFilterResult
-    member: GetNonChatStringForUserAsync
-  verified: 2026-10-02
-- id: security-filter-nonchat-broadcast
-  claim: Public non-chat text uses GetNonChatStringForBroadcastAsync
-  files:
-  - path: skills/core/roblox-security/references/full.md
-  teaching_needles: [GetNonChatStringForBroadcastAsync]
-  check:
-    type: member_exists
-    class: TextFilterResult
-    member: GetNonChatStringForBroadcastAsync
-  verified: 2026-10-02
-- id: animation-ended-event
-  claim: AnimationTrack.Ended is the post-fade cleanup signal
-  files:
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
-  teaching_needles: [Ended]
-  check:
-    type: member_exists
-    class: AnimationTrack
-    member: Ended
-  verified: 2026-10-02
 - id: data-scheduled-restart-event
   claim: DataModel.ServerRestartScheduled supplies advance restart notice
   files:
-  - path: skills/core/roblox-data/references/full.md
+  - path: skills/core/roblox-data/SKILL.md
   teaching_needles: [ServerRestartScheduled]
   check:
     type: member_exists
     class: DataModel
     member: ServerRestartScheduled
   verified: 2026-10-02
-- id: analytics-trace-shutdown-budget
-  claim: BindToClose waits at most 30 seconds for all bound functions
-  files:
-  - path: skills/design/roblox-analytics/references/full.md
-  teaching_needles: [BindToClose, 30-second]
-  check:
-    type: method_description_contains
-    class: DataModel
-    method: BindToClose
-    contains: waits 30 seconds
-  verified: 2026-10-04
-- id: analytics-trace-serialized-size-check
-  claim: HttpService.JSONEncode provides the serialized representation for trace size checks
-  files:
-  - path: skills/design/roblox-analytics/references/full.md
-  teaching_needles: [JSONEncode]
-  check:
-    type: member_exists
-    class: HttpService
-    member: JSONEncode
-  verified: 2026-10-04
 - id: monetization-pass-purchase-refresh
   claim: MarketplaceService.PromptGamePassPurchaseFinished supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [PromptGamePassPurchaseFinished]
   check:
     type: method_description_contains
@@ -910,7 +534,7 @@ entries:
 - id: monetization-subscription-status-query
   claim: MarketplaceService.GetUserSubscriptionStatusAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [GetUserSubscriptionStatusAsync]
   check:
     type: method_description_contains
@@ -921,7 +545,7 @@ entries:
 - id: monetization-subscription-status-event
   claim: Players.UserSubscriptionStatusChanged supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [UserSubscriptionStatusChanged]
   check:
     type: member_exists
@@ -931,7 +555,7 @@ entries:
 - id: monetization-robux-transfer-prompt
   claim: MarketplaceService.PromptRobuxTransferAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [PromptRobuxTransferAsync]
   check:
     type: method_description_contains
@@ -942,7 +566,7 @@ entries:
 - id: monetization-dynamic-product-pricing
   claim: MarketplaceService.GetProductInfoAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [GetProductInfoAsync]
   check:
     type: member_exists
@@ -952,7 +576,7 @@ entries:
 - id: monetization-gift-price-levels
   claim: MarketplaceService.GetUsersPriceLevelsAsync supports the documented entitlement or pricing flow
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   teaching_needles: [GetUsersPriceLevelsAsync]
   check:
     type: member_exists
@@ -962,7 +586,7 @@ entries:
 - id: gui-mobile-submit
   claim: TextBox.ReturnPressedFromOnScreenKeyboard supports the documented workflow
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles: [ReturnPressedFromOnScreenKeyboard]
   check:
     type: member_exists
@@ -972,7 +596,7 @@ entries:
 - id: gui-grid-layout
   claim: UIGridLayout.FillDirectionMaxCells supports the documented workflow
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles: [FillDirectionMaxCells]
   check:
     type: member_exists
@@ -982,7 +606,7 @@ entries:
 - id: tooling-editor-source-update
   claim: ScriptEditorService.UpdateSourceAsync supports the documented workflow
   files:
-  - path: skills/tools/roblox-tooling/references/full.md
+  - path: skills/tools/roblox-tooling/SKILL.md
   teaching_needles: [UpdateSourceAsync]
   check:
     type: member_exists
@@ -992,28 +616,17 @@ entries:
 - id: tooling-undo-recording
   claim: ChangeHistoryService.TryBeginRecording supports the documented workflow
   files:
-  - path: skills/tools/roblox-tooling/references/full.md
+  - path: skills/tools/roblox-tooling/SKILL.md
   teaching_needles: [TryBeginRecording]
   check:
     type: member_exists
     class: ChangeHistoryService
     member: TryBeginRecording
   verified: 2026-10-04
-- id: gui-legacy-position-tween-deprecated
-  claim: GuiObject.TweenPosition is deprecated in favor of TweenService
-  files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
-  check:
-    type: method_deprecation_status
-    class: GuiObject
-    member: TweenPosition
-    expected: deprecated
-  verified: 2026-10-04
 - id: preferred-input-enum
   claim: UserInputService.PreferredInput uses Enum.PreferredInput (Touch, Gamepad, KeyboardAndMouse)
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   teaching_needles:
   - PreferredInput
   check:
@@ -1024,7 +637,7 @@ entries:
 - id: guiservice-tenfoot-deprecated
   claim: GuiService:IsTenFootInterface is deprecated in favor of ViewportDisplaySize
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: method_deprecation_status
     class: GuiService
@@ -1034,8 +647,7 @@ entries:
 - id: guiservice-viewport-display-size
   claim: GuiService.ViewportDisplaySize decides large-display (TV) layout
   files:
-  - path: skills/gameplay/roblox-gui/SKILL.md
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: GuiService
@@ -1044,8 +656,7 @@ entries:
 - id: screeninsets-coreui-safe
   claim: Enum.ScreenInsets.CoreUISafeInsets is the safe area for interactive UI
   files:
-  - path: skills/gameplay/roblox-gui/SKILL.md
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: enum_item_exists
     enum: ScreenInsets
@@ -1054,17 +665,28 @@ entries:
 - id: guiservice-topbar-inset
   claim: GuiService.TopbarInset is the dynamic free strip in the top bar
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: GuiService
     property: TopbarInset
   verified: 2026-10-14
+- id: startergui-screenorientation-exists
+  claim: StarterGui.ScreenOrientation sets mobile orientation on join; PlayerGui.ScreenOrientation changes it for a player already in
+  files:
+  - path: skills/gameplay/roblox-ui/SKILL.md
+  teaching_needles:
+  - StarterGui.ScreenOrientation
+  - PlayerGui.ScreenOrientation
+  check:
+    type: property_exists
+    class: StarterGui
+    property: ScreenOrientation
+  verified: 2026-11-28
 - id: guiservice-menu-is-open
   claim: GuiService.MenuIsOpen reports an open Roblox core menu for gameplay gating
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: property_exists
     class: GuiService
@@ -1073,8 +695,7 @@ entries:
 - id: guibase2d-selection-group
   claim: GuiBase2d.SelectionGroup bounds gamepad selection with SelectionBehavior
   files:
-  - path: skills/gameplay/roblox-gui/SKILL.md
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: GuiBase2d
@@ -1084,7 +705,6 @@ entries:
   claim: GetStringForKeyCode accepts Enum.KeyCodeStringFormat.Abbreviated
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: enum_item_exists
     enum: KeyCodeStringFormat
@@ -1094,7 +714,6 @@ entries:
   claim: UserInputService:GetImageForKeyCode returns the platform icon for a key
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: member_exists
     class: UserInputService
@@ -1104,7 +723,6 @@ entries:
   claim: Default control scripts bind ButtonR2 through ContextActionService:BindActivate
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   teaching_needles:
   - BindActivate
   check:
@@ -1117,7 +735,6 @@ entries:
   claim: Tool.ManualActivationOnly suppresses BindActivate (gamepad R2) activation
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: property_exists
     class: Tool
@@ -1126,7 +743,7 @@ entries:
 - id: teleport-should-reserve-server-deprecated
   claim: TeleportOptions.ShouldReserveServer is deprecated in favor of ReservedServerId
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   teaching_needles:
   - ShouldReserveServer
   - ReservedServerId
@@ -1140,7 +757,7 @@ entries:
   claim: TeleportOptions.ReservedServerAccessCode is deprecated in favor of ReservedServerId
     and VipServerId
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   teaching_needles:
   - ReservedServerAccessCode
   - VipServerId
@@ -1153,7 +770,7 @@ entries:
 - id: teleport-reserved-server-id-exists
   claim: TeleportOptions.ReservedServerId targets a developer-created reserved server
   files:
-  - path: skills/tools/roblox-cloud/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: property_exists
     class: TeleportOptions
@@ -1163,37 +780,17 @@ entries:
   claim: Workspace.PlayerCharacterDestroyBehavior controls automatic destruction of old
     characters and departed Player objects
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: property_exists
     class: Workspace
     property: PlayerCharacterDestroyBehavior
   verified: 2026-11-27
 # --- B2 November 2026 refresh ---
-- id: b2-gui-clips-rotation-rollout
-  claim: StarterGui.ClipsDescendantsSupportsRotation controls clipping of rotated descendants
-  files:
-  - path: skills/gameplay/roblox-gui/references/full.md
-  check:
-    type: property_exists
-    class: StarterGui
-    property: ClipsDescendantsSupportsRotation
-  verified: 2026-11-27
-- id: b2-gui-preloadasync-contentidlist
-  claim: ContentProvider:PreloadAsync takes a contentIdList array
-  files:
-  - path: skills/gameplay/roblox-gui/references/full.md
-  check:
-    type: method_parameter_type
-    class: ContentProvider
-    method: PreloadAsync
-    parameter: contentIdList
-    expected: Array
-  verified: 2026-11-27
 - id: b2-gui-navigation-direction
   claim: GuiNavigationDirection includes Forward and Backward
   files:
-  - path: skills/gameplay/roblox-gui/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   teaching_needles:
   - GuiNavigationDirection
   check:
@@ -1204,8 +801,7 @@ entries:
 - id: b2-components-uigradient-type
   claim: UIGradient.Type selects the gradient shape
   files:
-  - path: skills/gameplay/roblox-gui-components/SKILL.md
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: UIGradient
@@ -1214,8 +810,7 @@ entries:
 - id: b2-components-uigradient-tilemode
   claim: UIGradient.TileMode sets Clamp, Repeat or Mirror tiling
   files:
-  - path: skills/gameplay/roblox-gui-components/SKILL.md
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: UIGradient
@@ -1224,7 +819,7 @@ entries:
 - id: b2-components-gradienttype-elliptical
   claim: GradientType has an Elliptical item
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: enum_item_exists
     enum: GradientType
@@ -1233,7 +828,7 @@ entries:
 - id: b2-components-particleemitter2d-emissionmode
   claim: ParticleEmitter2D.EmissionMode selects Point or BoundingBox emission
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: ParticleEmitter2D
@@ -1242,7 +837,7 @@ entries:
 - id: b2-components-particleemitter2d-timescale
   claim: ParticleEmitter2D.TimeScale slows or freezes UI particles
   files:
-  - path: skills/gameplay/roblox-gui-components/references/full.md
+  - path: skills/gameplay/roblox-ui/SKILL.md
   check:
     type: property_exists
     class: ParticleEmitter2D
@@ -1251,26 +846,16 @@ entries:
 - id: b2-input-preferredinput-microgamepad
   claim: Enum.PreferredInput has a MicroGamepad item
   files:
-  - path: skills/gameplay/roblox-input/references/full.md
+  - path: skills/gameplay/roblox-input/SKILL.md
   check:
     type: enum_item_exists
     enum: PreferredInput
     item: MicroGamepad
   verified: 2026-11-27
-- id: b2-input-inputactionlabel-resolvedtext
-  claim: InputActionLabel.ResolvedText exposes the resolved hint text
-  files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  check:
-    type: property_exists
-    class: InputActionLabel
-    property: ResolvedText
-  verified: 2026-11-27
 - id: b2-input-clickableprompt
   claim: ProximityPrompt.ClickablePrompt controls click activation
   files:
   - path: skills/gameplay/roblox-input/SKILL.md
-  - path: skills/gameplay/roblox-input/references/full.md
   check:
     type: property_exists
     class: ProximityPrompt
@@ -1279,8 +864,8 @@ entries:
 - id: b2-input-ias-playerscripts
   claim: Workspace.PlayerScriptsUseInputActionSystem opts default player scripts into the Input Action System
   files:
-  - path: skills/gameplay/roblox-input/references/full.md
-  - path: skills/gameplay/roblox-camera/references/full.md
+  - path: skills/gameplay/roblox-input/SKILL.md
+  - path: skills/gameplay/roblox-camera/SKILL.md
   check:
     type: property_exists
     class: Workspace
@@ -1290,7 +875,6 @@ entries:
   claim: Camera.ProjectionType selects Perspective or Orthographic
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: property_exists
     class: Camera
@@ -1300,7 +884,6 @@ entries:
   claim: Camera.OrthographicSize sets the orthographic view size in studs
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: property_exists
     class: Camera
@@ -1309,7 +892,7 @@ entries:
 - id: b2-camera-orthographicmode-maxaxis
   claim: OrthographicMode has a MaxAxis item
   files:
-  - path: skills/gameplay/roblox-camera/references/full.md
+  - path: skills/gameplay/roblox-camera/SKILL.md
   teaching_needles:
   - OrthographicMode
   check:
@@ -1321,7 +904,6 @@ entries:
   claim: Player:GetCameraState returns camera state under Server Authority
   files:
   - path: skills/gameplay/roblox-camera/SKILL.md
-  - path: skills/gameplay/roblox-camera/references/full.md
   check:
     type: member_exists
     class: Player
@@ -1331,7 +913,6 @@ entries:
   claim: SoundService.AcousticSimulationEnabled is the global acoustic simulation switch
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
   check:
     type: property_exists
     class: SoundService
@@ -1341,7 +922,6 @@ entries:
   claim: AudioEmitter.DistanceAttenuationMode selects a preset or custom curve
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
   check:
     type: property_exists
     class: AudioEmitter
@@ -1350,7 +930,7 @@ entries:
 - id: b2-audio-emitter-simulation-fidelity
   claim: AudioEmitter.SimulationFidelity controls simulation detail
   files:
-  - path: skills/gameplay/roblox-audio/references/full.md
+  - path: skills/gameplay/roblox-audio/SKILL.md
   check:
     type: property_exists
     class: AudioEmitter
@@ -1360,26 +940,15 @@ entries:
   claim: AudioTextToSpeech.AutoLocalize translates text-to-speech
   files:
   - path: skills/gameplay/roblox-audio/SKILL.md
-  - path: skills/gameplay/roblox-audio/references/full.md
-  - path: skills/gameplay/roblox-localization/references/full.md
   check:
     type: property_exists
     class: AudioTextToSpeech
     property: AutoLocalize
   verified: 2026-11-27
-- id: b2-audio-search-sorttype
-  claim: AudioSearchParams.SortType orders audio search results
-  files:
-  - path: skills/gameplay/roblox-audio/references/full.md
-  check:
-    type: property_exists
-    class: AudioSearchParams
-    property: SortType
-  verified: 2026-11-27
 - id: b2-audio-stream-reader-read
   claim: AudioStreamReader:Read reads raw samples
   files:
-  - path: skills/gameplay/roblox-audio/references/full.md
+  - path: skills/gameplay/roblox-audio/SKILL.md
   teaching_needles:
   - AudioStreamReader
   check:
@@ -1390,7 +959,7 @@ entries:
 - id: b2-textchat-platform-integrated-security
   claim: TextChatService.PlatformIntegratedChat is not script-writable
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: property_write_security
     class: TextChatService
@@ -1400,7 +969,7 @@ entries:
 - id: b2-textchat-channel-window-target
   claim: TextChannelWindow.Target binds the window to one TextChannel
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   teaching_needles:
   - TextChannelWindow
   check:
@@ -1408,19 +977,10 @@ entries:
     class: TextChannelWindow
     property: Target
   verified: 2026-11-27
-- id: b2-textchat-matchmode-wholeword
-  claim: TextChatCommandMatchMode has a WholeWord item
-  files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
-  check:
-    type: enum_item_exists
-    enum: TextChatCommandMatchMode
-    item: WholeWord
-  verified: 2026-11-27
 - id: b2-textchat-direct-chat-requester
   claim: TextChannel:SetDirectChatRequester marks direct chat channels
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: TextChannel
@@ -1429,7 +989,7 @@ entries:
 - id: b2-textchat-chat-groups
   claim: TextChatService:GetChatGroupsAsync returns chat group ids
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: TextChatService
@@ -1438,7 +998,7 @@ entries:
 - id: b2-textfilter-broadcast
   claim: TextFilterResult:GetNonChatStringForBroadcastAsync filters text everyone sees
   files:
-  - path: skills/gameplay/roblox-text-chat/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: member_exists
     class: TextFilterResult
@@ -1447,27 +1007,16 @@ entries:
 - id: b2-debugging-getlogger
   claim: LogService:GetLogger returns a named Logger
   files:
-  - path: skills/tools/roblox-debugging/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: LogService
     member: GetLogger
   verified: 2026-11-27
-- id: b2-debugging-logger-fullpath
-  claim: Logger.FullPath is the dot-joined logger path
-  files:
-  - path: skills/tools/roblox-debugging/references/full.md
-  teaching_needles:
-  - Logger
-  check:
-    type: property_exists
-    class: Logger
-    property: FullPath
-  verified: 2026-11-27
 - id: b2-debugging-loghistoryasync
   claim: LogService:GetLogHistoryAsync reads logs of Team Test participants
   files:
-  - path: skills/tools/roblox-debugging/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: LogService
@@ -1476,7 +1025,7 @@ entries:
 - id: b2-debugging-profilebegin
   claim: debug.profilebegin labels code in the MicroProfiler
   files:
-  - path: skills/tools/roblox-debugging/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   teaching_needles:
   - profilebegin
   check:
@@ -1487,35 +1036,55 @@ entries:
 - id: b2-localization-guibase2d-autolocalize
   claim: GuiBase2d.AutoLocalize opts an image or text out of translation
   files:
-  - path: skills/gameplay/roblox-localization/references/full.md
+  - path: skills/gameplay/roblox-text/SKILL.md
   check:
     type: property_exists
     class: GuiBase2d
     property: AutoLocalize
 
 # --- B3 November 2026 refresh ---
+- id: v3-debugging-scriptcontext-error
+  claim: ScriptContext.Error fires for unhandled script errors (not watchdog timeouts)
+  files:
+  - path: skills/tools/roblox-debugging/SKILL.md
+  teaching_needles:
+  - ScriptContext.Error
+  check:
+    type: member_exists
+    class: ScriptContext
+    member: Error
+  verified: 2026-11-29
+- id: v3-debugging-scriptcontext-coverage
+  claim: ScriptContext:EnableCoverage marks scripts for code coverage (PluginOrOpenCloud)
+  files:
+  - path: skills/tools/roblox-debugging/SKILL.md
+  check:
+    type: member_exists
+    class: ScriptContext
+    member: EnableCoverage
+  verified: 2026-11-29
+- id: v3-debugging-getservertimenow
+  claim: Workspace:GetServerTimeNow gives a shared clock for timestamping the client-server path
+  files:
+  - path: skills/tools/roblox-debugging/SKILL.md
+  check:
+    type: member_exists
+    class: Workspace
+    member: GetServerTimeNow
+  verified: 2026-11-29
 - id: b3-testing-testservice-runtestsasync
   claim: TestService:RunTestsAsync runs registered tests and returns a TestRunResult
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: TestService
     member: RunTestsAsync
   verified: 2026-11-27
-- id: b3-testing-testservice-registersuite
-  claim: TestService:RegisterSuite groups tests that share tags and a timeout
-  files:
-  - path: skills/tools/roblox-testing/references/full.md
-  check:
-    type: member_exists
-    class: TestService
-    member: RegisterSuite
-  verified: 2026-11-27
 - id: b3-testing-testservice-enabled
   claim: TestService.Enabled gates the test APIs to playtests
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: property_exists
     class: TestService
@@ -1524,7 +1093,7 @@ entries:
 - id: b3-testing-testcase-check
   claim: TestCase:Check records a failed comparison and continues
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: TestCase
@@ -1533,34 +1102,16 @@ entries:
 - id: b3-testing-testcase-require
   claim: TestCase:Require stops the test on a failed comparison
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: member_exists
     class: TestCase
     member: Require
   verified: 2026-11-27
-- id: b3-testing-context-skip
-  claim: TestExecutionContext:Skip records a test as skipped
-  files:
-  - path: skills/tools/roblox-testing/references/full.md
-  check:
-    type: member_exists
-    class: TestExecutionContext
-    member: Skip
-  verified: 2026-11-27
-- id: b3-testing-testcasestatus-timedout
-  claim: Enum.TestCaseStatus has TimedOut
-  files:
-  - path: skills/tools/roblox-testing/references/full.md
-  check:
-    type: enum_item_exists
-    enum: TestCaseStatus
-    item: TimedOut
-  verified: 2026-11-27
 - id: b3-testing-testrunstatus-notests
   claim: Enum.TestRunStatus has NoTests
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
   check:
     type: enum_item_exists
     enum: TestRunStatus
@@ -1569,7 +1120,9 @@ entries:
 - id: b3-testing-studiotestservice-multiplayer
   claim: StudioTestService:ExecuteMultiplayerTestAsync runs scripted multi-client tests
   files:
-  - path: skills/tools/roblox-testing/references/full.md
+  - path: skills/tools/roblox-debugging/SKILL.md
+  teaching_needles:
+  - StudioTestService
   check:
     type: member_exists
     class: StudioTestService
@@ -1578,7 +1131,7 @@ entries:
 - id: b3-security-device-trust-callback
   claim: IntegrityService.EvaluatePlayerDeviceTrust accepts or rejects joining players
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: IntegrityService
@@ -1587,7 +1140,7 @@ entries:
 - id: b3-security-device-trust-level
   claim: Player.DeviceTrustLevel reports the device trust level
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: property_exists
     class: Player
@@ -1596,7 +1149,7 @@ entries:
 - id: b3-security-device-trust-unknown
   claim: Enum.PlayerDeviceTrustLevel has Unknown
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: enum_item_exists
     enum: PlayerDeviceTrustLevel
@@ -1605,7 +1158,7 @@ entries:
 - id: b3-security-prompt-age-check
   claim: Player:PromptAgeCheck asks a player to complete an age check
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: member_exists
     class: Player
@@ -1614,43 +1167,16 @@ entries:
 - id: b3-security-age-checked
   claim: Player.AgeChecked reports the age-check status
   files:
-  - path: skills/core/roblox-security/references/full.md
+  - path: skills/core/roblox-security/SKILL.md
   check:
     type: property_exists
     class: Player
     property: AgeChecked
   verified: 2026-11-27
-- id: b3-networking-server-region
-  claim: DataModel.ServerRegion reports the server's region code
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  check:
-    type: property_exists
-    class: DataModel
-    property: ServerRegion
-  verified: 2026-11-27
-- id: b3-networking-friends-in-server
-  claim: Player:GetFriendsInServerAsync returns friends in the current server
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  check:
-    type: member_exists
-    class: Player
-    member: GetFriendsInServerAsync
-  verified: 2026-11-27
-- id: b3-networking-friends-in-universe
-  claim: Player:GetFriendsInUniverseAsync returns friends across the universe
-  files:
-  - path: skills/core/roblox-networking/references/full.md
-  check:
-    type: member_exists
-    class: Player
-    member: GetFriendsInUniverseAsync
-  verified: 2026-11-27
 - id: b3-monetization-open-shop
   claim: MarketplaceService:OpenShop opens the in-game Shop overlay
   files:
-  - path: skills/design/roblox-monetization/references/full.md
+  - path: skills/design/roblox-monetization/SKILL.md
   check:
     type: member_exists
     class: MarketplaceService
@@ -1659,7 +1185,7 @@ entries:
 - id: b3-analytics-log-journey-event
   claim: AnalyticsService:LogJourneyEvent logs a journey node
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -1668,7 +1194,7 @@ entries:
 - id: b3-analytics-player-segments
   claim: AnalyticsService:GetPlayerSegmentsAsync returns player segments
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: member_exists
     class: AnalyticsService
@@ -1677,7 +1203,7 @@ entries:
 - id: b3-analytics-acquisition-home
   claim: Enum.UserAcquisitionSource has HomeRecommendation
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: enum_item_exists
     enum: UserAcquisitionSource
@@ -1686,7 +1212,7 @@ entries:
 - id: b3-analytics-engagement-high
   claim: Enum.EngagementLevel has High
   files:
-  - path: skills/design/roblox-analytics/references/full.md
+  - path: skills/design/roblox-analytics/SKILL.md
   check:
     type: enum_item_exists
     enum: EngagementLevel
@@ -1695,7 +1221,7 @@ entries:
 - id: b1-player-frustum-streaming
   claim: Player.FrustumStreaming controls frustum-based streaming per player
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: property_exists
     class: Player
@@ -1704,7 +1230,7 @@ entries:
 - id: b1-frustum-streaming-mode-automatic
   claim: FrustumStreamingMode has an Automatic item
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   teaching_needles:
   - FrustumStreaming
   check:
@@ -1715,7 +1241,7 @@ entries:
 - id: b1-workspace-predictive-streaming-mode
   claim: Workspace.PredictiveStreamingMode exists
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: property_exists
     class: Workspace
@@ -1724,7 +1250,7 @@ entries:
 - id: b1-model-level-of-detail-slim
   claim: ModelLevelOfDetail has a SLIM item
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: enum_item_exists
     enum: ModelLevelOfDetail
@@ -1733,7 +1259,7 @@ entries:
 - id: b1-datamodel-server-low-memory-warning
   claim: DataModel.ServerLowMemoryWarning fires when the server runs low on memory
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: member_exists
     class: DataModel
@@ -1742,16 +1268,26 @@ entries:
 - id: b1-basepart-bind-to-collision-summaries
   claim: BasePart:BindToCollisionSummaries exists
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: member_exists
     class: BasePart
     member: BindToCollisionSummaries
   verified: 2026-11-27
+- id: physics-geometryservice-fragmentasync-exists
+  claim: GeometryService:FragmentAsync splits a BasePart into MeshParts by Voronoi
+    decomposition
+  files:
+  - path: skills/gameplay/roblox-physics/SKILL.md
+  check:
+    type: member_exists
+    class: GeometryService
+    member: FragmentAsync
+  verified: 2026-11-28
 - id: b1-collision-fidelity-tunable
   claim: CollisionFidelity has a Tunable item
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: enum_item_exists
     enum: CollisionFidelity
@@ -1760,7 +1296,7 @@ entries:
 - id: b1-trianglemeshpart-collision-precision
   claim: TriangleMeshPart.CollisionPrecision exists
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_exists
     class: TriangleMeshPart
@@ -1769,7 +1305,7 @@ entries:
 - id: b1-animationconstraint-is-kinematic
   claim: AnimationConstraint.IsKinematic toggles kinematic vs simulated joints
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_exists
     class: AnimationConstraint
@@ -1778,7 +1314,7 @@ entries:
 - id: b1-animationconstraint-angular-strength
   claim: AnimationConstraint.AngularStrength sets rotational tracking strength
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_exists
     class: AnimationConstraint
@@ -1787,7 +1323,7 @@ entries:
 - id: b1-animationconstraint-transform-writable
   claim: AnimationConstraint.Transform is script-writable
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_write_security
     class: AnimationConstraint
@@ -1797,7 +1333,7 @@ entries:
 - id: b1-starterplayer-avatar-joint-upgrade-security
   claim: StarterPlayer.AvatarJointUpgrade is not script-writable
   files:
-  - path: skills/gameplay/roblox-physics/references/full.md
+  - path: skills/gameplay/roblox-physics/SKILL.md
   check:
     type: property_write_security
     class: StarterPlayer
@@ -1807,7 +1343,7 @@ entries:
 - id: b1-editablemesh-batch-add
   claim: EditableMesh:BatchAdd exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: EditableMesh
@@ -1816,7 +1352,7 @@ entries:
 - id: b1-editablemesh-batch-set-values
   claim: EditableMesh:BatchSetValues exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: EditableMesh
@@ -1825,7 +1361,7 @@ entries:
 - id: b1-terrain-set-material-slot
   claim: Terrain:SetMaterialSlot assigns custom terrain material slots
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: Terrain
@@ -1834,7 +1370,7 @@ entries:
 - id: b1-assetservice-create-decal-async
   claim: AssetService:CreateDecalAsync exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: AssetService
@@ -1843,7 +1379,7 @@ entries:
 - id: b1-assetservice-prompt-create-platform-content
   claim: AssetService:PromptCreatePlatformContentAsync exists
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: member_exists
     class: AssetService
@@ -1852,7 +1388,7 @@ entries:
 - id: b1-animationtrack-set-parameter
   claim: AnimationTrack:SetParameter drives Animation Graph parameters
   files:
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
+  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
   check:
     type: member_exists
     class: AnimationTrack
@@ -1861,7 +1397,7 @@ entries:
 - id: b1-animation-node-blend-mode-add
   claim: AnimationNodeBlendMode has an Add item
   files:
-  - path: skills/gameplay/roblox-animation-vfx/references/full.md
+  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
   teaching_needles:
   - AnimationNodeBlendMode
   check:
@@ -1872,7 +1408,7 @@ entries:
 - id: b1-lighting-lighting-style
   claim: Lighting.LightingStyle exists
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Lighting
@@ -1881,7 +1417,7 @@ entries:
 - id: b1-lighting-prioritize-quality-writable
   claim: Lighting.PrioritizeLightingQuality is script-writable
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_write_security
     class: Lighting
@@ -1891,7 +1427,7 @@ entries:
 - id: b1-lighting-technology-deprecated
   claim: Lighting.Technology is deprecated
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_deprecation_status
     class: Lighting
@@ -1901,7 +1437,7 @@ entries:
 - id: b1-decal-emissive-mask-content
   claim: Decal.EmissiveMaskContent makes decals glow
   files:
-  - path: skills/gameplay/roblox-lighting/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: property_exists
     class: Decal
@@ -1910,7 +1446,7 @@ entries:
 - id: b1-buffer-readvectorf32x3
   claim: buffer.readvectorf32x3 reads a Vector3
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: library_member_exists
     library: buffer
@@ -1919,7 +1455,7 @@ entries:
 - id: b1-buffer-writevectorf32x2
   claim: buffer.writevectorf32x2 writes X and Y only
   files:
-  - path: skills/core/roblox-luau-core/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: library_member_exists
     library: buffer
@@ -1928,7 +1464,7 @@ entries:
 - id: b1-coroutine-finally
   claim: coroutine.finally registers a callback for when a coroutine ends
   files:
-  - path: skills/core/roblox-luau-patterns/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   teaching_needles:
   - coroutine.finally
   check:
@@ -1939,56 +1475,16 @@ entries:
 - id: b1-workspace-use-new-luau-type-solver
   claim: Workspace.UseNewLuauTypeSolver selects the type solver
   files:
-  - path: skills/core/roblox-luau-types/references/full.md
+  - path: skills/core/roblox-luau/SKILL.md
   check:
     type: property_exists
     class: Workspace
     property: UseNewLuauTypeSolver
   verified: 2026-11-27
-- id: b1-runservice-get-prediction-status
-  claim: RunService:GetPredictionStatus reports whether an instance is predicted
-  files:
-  - path: skills/core/roblox-architecture/references/full.md
-  check:
-    type: member_exists
-    class: RunService
-    member: GetPredictionStatus
-  verified: 2026-11-27
-- id: b1-collectionservice-get-tagged-datamodel
-  claim: CollectionService:GetTagged returns tagged DataModel descendants
-  files:
-  - path: skills/core/roblox-architecture/references/full.md
-  teaching_needles:
-  - GetTagged
-  check:
-    type: method_description_contains
-    class: CollectionService
-    method: GetTagged
-    contains: descendants of the `Class.DataModel`
-  verified: 2026-11-27
-- id: b1-serialization-service-serialize
-  claim: SerializationService:SerializeInstancesAsync returns an rbxm buffer
-  files:
-  - path: skills/core/roblox-architecture/references/full.md
-  check:
-    type: member_exists
-    class: SerializationService
-    member: SerializeInstancesAsync
-  verified: 2026-11-27
-- id: b1-serialization-service-deserialize
-  claim: SerializationService:DeserializeInstancesAsync restores instances
-  files:
-  - path: skills/core/roblox-architecture/references/full.md
-  check:
-    type: member_exists
-    class: SerializationService
-    member: DeserializeInstancesAsync
-  verified: 2026-11-27
 - id: b1-player-load-character-deprecated
   claim: Player:LoadCharacter is deprecated in favor of LoadCharacterAsync
   files:
   - path: skills/core/roblox-architecture/SKILL.md
-  - path: skills/core/roblox-architecture/references/full.md
   teaching_needles:
   - LoadCharacter
   - LoadCharacterAsync
@@ -2001,7 +1497,7 @@ entries:
 - id: b1-player-load-character-async-exists
   claim: Player:LoadCharacterAsync spawns a character
   files:
-  - path: skills/core/roblox-architecture/references/full.md
+  - path: skills/core/roblox-architecture/SKILL.md
   check:
     type: member_exists
     class: Player
@@ -2010,7 +1506,7 @@ entries:
 - id: b1-editablemesh-add-face-tuple
   claim: EditableMesh:AddFace takes vertex IDs as a tuple (triangles or quads)
   files:
-  - path: skills/gameplay/roblox-building/references/full.md
+  - path: skills/gameplay/roblox-building/SKILL.md
   check:
     type: method_parameter_type
     class: EditableMesh
@@ -2021,9 +1517,76 @@ entries:
 - id: b1-player-request-stream-around-async
   claim: Player:RequestStreamAroundAsync pre-streams an area
   files:
-  - path: skills/core/roblox-performance/references/full.md
+  - path: skills/core/roblox-performance/SKILL.md
   check:
     type: member_exists
     class: Player
     member: RequestStreamAroundAsync
   verified: 2026-11-27
+- id: growth-configservice-getconfigforplayerasync-exists
+  claim: ConfigService:GetConfigForPlayerAsync gives the per-player snapshot experiments need
+  files:
+  - path: skills/design/roblox-growth/SKILL.md
+  teaching_needles:
+  - GetConfigForPlayerAsync
+  check:
+    type: member_exists
+    class: ConfigService
+    member: GetConfigForPlayerAsync
+  verified: 2026-11-28
+- id: growth-notifications-canpromptoptinasync-exists
+  claim: ExperienceNotificationService:CanPromptOptInAsync gates PromptOptIn
+  files:
+  - path: skills/design/roblox-growth/SKILL.md
+  teaching_needles:
+  - CanPromptOptInAsync
+  check:
+    type: member_exists
+    class: ExperienceNotificationService
+    member: CanPromptOptInAsync
+  verified: 2026-11-28
+- id: v3-monetization-group-cache-client-only
+  claim: Player:IsInGroupAsync caches per peer and PromptJoinAsync clears only the prompting client's cache
+  files:
+  - path: skills/design/roblox-monetization/SKILL.md
+  teaching_needles: [IsInGroupAsync, PromptJoinAsync]
+  check:
+    type: method_description_contains
+    class: Player
+    method: IsInGroupAsync
+    contains: cleared on the client where the prompt was shown
+  verified: 2026-11-29
+- id: v3-monetization-pass-studio-mock
+  claim: Studio mocked pass purchases don't check that the pass belongs to the current game
+  files:
+  - path: skills/design/roblox-monetization/SKILL.md
+  teaching_needles: [TargetId]
+  check:
+    type: method_description_contains
+    class: MarketplaceService
+    method: PromptGamePassPurchase
+    contains: mocked purchases don't check
+  verified: 2026-11-29
+- id: animator-prefer-lod-enabled
+  claim: Animator.PreferLodEnabled controls per-animator animation LOD throttling
+  files:
+  - path: skills/gameplay/roblox-animation-vfx/SKILL.md
+  teaching_needles:
+  - PreferLodEnabled
+  check:
+    type: property_exists
+    class: Animator
+    property: PreferLodEnabled
+  verified: 2026-11-29
+- id: collectionservice-createcollection-exists
+  claim: CollectionService:CreateCollection(query, root) creates a live query-based
+    Collection (root defaults to Workspace) that keeps running until Destroy
+  files:
+  - path: skills/core/roblox-architecture/SKILL.md
+  teaching_needles:
+  - CreateCollection
+  check:
+    type: member_exists
+    class: CollectionService
+    member: CreateCollection
+  verified: 2026-11-29

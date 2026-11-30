@@ -1,57 +1,67 @@
 ---
 name: roblox-security
-description: "Use when auditing or hardening Roblox code against exploits: authority, remotes, economy, purchases, and DataStore flows."
-when_to_use: "Also for security reviews, cheaters or exploiters, duplicated items or currency, trusting client values, admin commands, and pre-release audits."
-last_reviewed: 2026-11-27
+description: "Use when auditing or hardening a Roblox game against exploits: duplication, economy, purchases, admin, leaks, bans, device trust."
+when_to_use: "Also for security reviews, cheaters or exploiters, duplicated items or currency, rollback exploits, free purchases, admin commands abused, players reaching locked places, leaked unreleased content, banning, false positives, and pre-release audits."
+last_reviewed: 2026-11-29
 sources:
-  - https://create.roblox.com/docs/ui/text-filtering
-  - https://create.roblox.com/docs/scripting/security/security-tactics
-  - https://create.roblox.com/docs/scripting/security/client-server-boundary
-  - https://create.roblox.com/docs/projects/server-authority
-  - https://create.roblox.com/docs/projects/server-authority/techniques
-  - https://create.roblox.com/docs/reference/engine/classes/Players
-  - https://create.roblox.com/docs/scripting/capabilities
-  - https://create.roblox.com/docs/scripting/security/device-trust
+  - https://devforum.roblox.com/t/protect-your-games-with-script-capabilities-sandboxing/4634642
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/client-server-boundary.md
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/access-control.md
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/network-ownership.md
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/server-side-detection.md
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/device-trust.md
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/IntegrityService.yaml
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/Players.yaml
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/Player.yaml
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/SocialService.yaml
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/capabilities.md
   - original
-  - https://create.roblox.com/docs/reference/engine/classes/Player
-  - https://create.roblox.com/docs/reference/engine/classes/SocialService
 ---
 
 # Roblox Security
 
 ## When to Load
 
-Load for authority, remote abuse, economy, saves, bans, or sandboxing audits. Remote validation/rate limits: `roblox-networking`.
+What attackers exploit beyond one remote: duplication, economy, purchases, admin paths, place access, leaks, detection and bans, plus the pre-release audit. Validating a single remote (types, NaN, tables, rate, hit tolerances): `roblox-networking`; saves and cross-key moves: `roblox-data`; receipts: `roblox-monetization`; text filtering: `roblox-text`.
 
-## Quick Reference
+## Traps and review checklist (symptom -> cause -> fix)
 
-**Core:** Client is always compromised. The server remains the source of truth, but the implementation depends on the authority model.
+- **Items duplicated after a trade** -> docs case: the player trades, leaves at once, and their save fails on invalid data; they rejoin with the old items while the partner keeps the new ones. Validate every party's data before committing, write a transfer record and apply each side idempotently (`roblox-data` §3), revert all on any failure.
+- **Reward granted twice, or marked claimed and never granted** -> mark claimed only after the grant succeeds, or do both in one idempotent write keyed by an operation id (`roblox-data` §4).
+- **Admin command used by a normal player** -> the caller is checked on the client, or by a remote argument ("isAdmin", a name). Check the caller's `UserId` or group rank on the server on every call, deny when the check errors, log every use with the caller and arguments.
+- **Players reach locked, test or unreleased places** -> once in a universe a client can teleport to any place in it; turning off Direct Access only hides the Join button, and kicking after join is too late because replication starts first. Set Access Control for Places to **Secure within universe only** (server teleports only); keep dev and test places in a separate private universe; default-deny in join checks.
+- **Unreleased content leaked** -> anything replicated can be dumped, and every LocalScript, client `RunContext` Script and replicated ModuleScript can be decompiled even if disabled or never required. A ModuleScript with server and client branches ships the server code. Keep server code in `ServerScriptService`/`ServerStorage`; don't publish content before it is live. Multi-place games: give the lobby its own Rojo project that maps only the modules it needs (one team's report).
+- **Fling, speed or "Touched never fired"** -> an exploiter with network ownership (own character, nearby unanchored parts) can teleport, set any `WalkSpeed` without the server seeing a property change, write NaN/inf CFrames and velocities that fling others, and fire or suppress `Touched`. Anchor or server-own gameplay-critical parts; don't pay out from `Touched` on client-owned parts. Server Authority: `roblox-physics` §3.
+- **Spam drains DataStore or server CPU** -> rate-limit every client-triggerable path (remotes, `Touched`, prompts, detectors), not only remotes, sized to backend limits (DataStore, BadgeService) and costly work such as cloning big models. Saves run on a server timer, never per request.
+- **Legit players banned** -> one heuristic fired. Treat each as a signal: add to a suspicion score and act only on several different signals. Prefer silent logging, then quiet mitigation (rubber-band, clamp, drop), then restrictions, then bans; delay visible consequences; version detection rules and track consequence rates.
+- **Probing exploiters go unseen** -> add a honeypot remote no client script fires, and track each remote's direction: a client firing a server->client remote is a near-certain signal.
+- **Ranked mode open to tampered devices** -> gate on device trust (§2), but never treat a low level as proof of cheating.
+- **Toolbox or player-authored scripts run with full rights** -> script sandboxing (beta): set `Workspace.SandboxedInstanceMode = Experimental` in Studio, else `Instance.Sandboxed` does nothing; grant `Instance.Capabilities` narrowly and avoid `AccessOutsideWrite`. <!-- temporal: 2026-09 -->
+- **Store model "broke" with a capability error in Output** -> since 2026-05 Studio auto-sandboxes Creator Store inserts and blocks `require(id)`/`LoadAsset`, `loadstring`, `CapabilityControl` and `getfenv`/`setfenv` at runtime (a few grandfathered admin tools excepted). That is the backdoor pattern: replace the asset, don't lift the sandbox. <!-- temporal: 2026-05 -->
 
-### Authority Models
+## 1. Ban API limits (official)
 
-- **Classic replication:** validate client requests against server state. Never trust client damage, currency, inventory, permissions, or positions.
-- **Server Authority:** `Workspace.AuthorityMode = Server`: the server owns core simulation while clients predict and recover from misprediction. `BindToSimulation()` (needs `UseFixedSimulation`), not `Heartbeat` fixes.
-- **Both:** validate attacks, purchases, teleports, permissions, and custom remotes at the server boundary.
+`Players:BanAsync`, `UnbanAsync`, `GetBanHistoryAsync`: server only, need `Players.BanningEnabled` (set in Studio, not scriptable), HTTP calls that can be throttled or fail: `pcall` them. Studio and team test don't ban production.
 
-### Audit Checklist
+| Field | Rule |
+|---|---|
+| `DisplayReason` | max 400 chars, filtered, shown to the user |
+| `ApplyDeviceBlock` | blocks the device 24 h; only `UnbanAsync` lifts it, not Creator Hub or Open Cloud |
 
-**CRITICAL:** Server-authoritative state · Documented authority model · Validate all arg types · Rate limit remotes · Session-lock DataStore · No client currency mutations · ProcessReceipt verification · No secrets in client code
-
-**HIGH:** Validate movement and action transitions · BindToClose · Atomic trading · InputActions for Server Authority input · Validate ProximityPrompt/ClickDetector/DragDetector like remotes
-
-**MEDIUM:** Server cooldowns · server leaderboards · anti-AFK checks · TextService filtering · sandboxing third-party code
-
-### Device Trust and accounts
+## 2. Device trust and account signals (official)
 
 <!-- temporal: 2026-11 -->
-`Player.DeviceTrustLevel` is a risk signal: most platforms report `Unknown` today. Gate ranked modes via `IntegrityService.EvaluatePlayerDeviceTrust` with an explicit accepted set; errors and timeouts accept. Age check: `Player:PromptAgeCheck()`, `Player.AgeChecked`.
 
-### Enforcement
+- `Player.DeviceTrustLevel`: `Pending`, `Unknown`, `None`, `Standard`, `Full`. Starts `Pending`, changes once, may stay `Pending` all session (treat as not trusted); always `Pending` in Studio; only the player's own client sees it, so read it on the server.
+- Coverage: Android, Chromebook, Meta Quest supported; web browser `None`; iOS, macOS, Windows, Xbox, PlayStation `Unknown`. So most players are `Unknown`, which means "can't tell", not untrusted. Never compare levels numerically: use an explicit accepted set.
+- `IntegrityService.EvaluatePlayerDeviceTrust`: server only, one per place (last assignment wins), runs after `PlayerAdded` with the level resolved, can yield while the player already plays, not called in Studio. Missing callback, error, nil or invalid return, or no return in time all mean the player stays.
+- Gate ranked or trading on `{ Standard, Full }`, or route by level to a ranked place; keep casual play open.
+- `Player:PromptAgeCheck()` and `Player.AgeChecked` (`Unchecked`/`Checked`, server-set): gate age-appropriate features on the server.
 
-`Players:BanAsync`/`UnbanAsync` are server-only and need `Players.BanningEnabled`; `pcall` them. Duration, reason limits and device blocks: full.md.
+## 3. Pre-release audit
 
-### Anti-Patterns
-
-Don't obfuscate client code, use `_G` for security, kick without logging, over-validate movement, or rely on client anti-cheat. Lag-aware hit tolerances and shared hitboxes: full.md.
-
-Examples: full.md.
+- **Authority:** every grant, price, damage and permission computed on the server from server data; each remote and prompt handler passes the `roblox-networking` checklist; client-relayed effects validated and rate-limited before `FireAllClients`.
+- **Economy:** trades and gifts use transfer records; claims idempotent; purchases only via `ProcessReceipt`; heuristics on rate of gain.
+- **Data:** session locking from a maintained library or the full protocol (`roblox-data`); persisted client values type- and size-checked.
+- **Access:** Secure within universe only; no test places in the live universe; no secrets or server branches in replicated scripts.
+- **Enforcement:** `BanningEnabled` on, rules and an appeal path published, detection logs with reason codes, no auto-ban from one signal.
