@@ -14,6 +14,7 @@ sources:
   - https://create.roblox.com/docs/reference/engine/classes/AudioTextToSpeech
   - https://create.roblox.com/docs/reference/engine/classes/AudioStreamReader
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/Sound.yaml
+  - https://devforum.roblox.com/t/full-release-acoustic-simulation-emit-audio-with-presence/4307121
   - https://devforum.roblox.com/t/studio-beta-sounds-support-acoustic-simulation-for-more-immersive-audio/5003368
   - original
 ---
@@ -40,7 +41,7 @@ Playing, mixing, leveling or debugging audio with the audio API (`AudioPlayer`, 
 - **Gunshot sounds clipped, held drill clicks** -> region cut mid-ring (fade only once the tail is ~30 dB down) / held sound built from repeated slices. Play a held sound as one looped voice over a flat-RMS loop region, fast fade in, slow fade out.
 - **Test counts too few plays** -> `Sound.Played` did not fire for replays of region-sliced sounds while `IsPlaying` showed them (field case). Count `IsPlaying` rising edges or count in your own play wrapper.
 - **"Famous" platform sound is the wrong recording** -> most Creator Store copies titled as a classic sound were different recordings (field case). Some classics ship with the client by content path (`rbxasset://sounds/oof.ogg`).
-- **Assuming walls muffle sound now** -> acoustic simulation exists but was Studio-only per a Roblox staff post on 2026-11-24 (legacy `Sound` support then in Studio beta) <!-- temporal: 2026-11 -->. Confirm it in a published server and keep a raycast-muffling fallback (§2).
+- **Walls muffle `AudioEmitter`s but not a `Sound`** -> acoustic simulation is live in published games for the audio API only (out of beta 2026-09-22). `Sound` support ("Sounds Use Wiring") is a Studio-only beta since 2026-11-24 <!-- temporal: 2026-11 -->. Put occluded sources on the audio API, or keep raycast muffling for `Sound`s (§2).
 
 ## Limits
 

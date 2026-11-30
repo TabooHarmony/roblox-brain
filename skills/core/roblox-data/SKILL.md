@@ -88,6 +88,7 @@ Per minute unless noted. Read live headroom with `GetRequestBudgetForRequestType
 | `Player.User` (`Id`, `DomainType`, `DomainId`) <!-- temporal: 2026-09 --> | standard identity in new code; `UserId` still valid and account-wide. `User.Id` is scoped per experience: never mix the two in one key scheme |
 | `game.ServerRestartScheduled(restartTime, source, attributes)` | earliest restart time: flush saves and stop new rounds before shutdown |
 | PlayerList Friends/Global boards (beta) <!-- temporal: 2026-11 --> | read one OrderedDataStore registered in Creator Hub, one per experience; your server writes the scores |
+| `Player:GetFriendsWhoPlayedAsync()` <!-- temporal: 2026-11 --> | custom friend boards: fetch only friends who played this experience (user IDs), not the whole friends list, to stay inside DataStore budgets |
 | MemoryStore per-partition limits, Open Cloud `memory-store:flush` (`scope=LIVE` or `TEST`, clears every structure in it), Extended Services for paid quota <!-- temporal: 2026-10 --> | shard hot sorted maps and keys; flush only when the game can lose all of it |
 | `OnUpdateAsync`, `RemoveVersionAsync` deprecated; scopes legacy | MessagingService; key prefixes (`ListKeysAsync(prefix)`) for new games |
 

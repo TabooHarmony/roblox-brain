@@ -40,11 +40,12 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 - "Make an ad video" -> ad creatives are 16:9 **images** (up to 10, evenly distributed; others auto-resized). A sponsored tile can show the game's own **preview video** instead, if the billing account allows it; you can't upload a campaign video. The trailer goes in Creator Dashboard > Configurations > Places > a place > **Videos** (reviewed; shown first on the detail page, can show on Home; 3 uploads/month, rejections count) (§3, §4).
 - Home thumbnails "don't change anything" -> Home thumbnails are a **separate pool** (Home Page tab / Thumbnail Personalization API), not the detail-page images. Needs 2-5 active; judge each by **Qualified Play Through Rate**; personalization shifts impressions to each segment's winner by itself (§4).
 - No Home impressions at all -> default thumbnail only (custom one required), **Exclude from recommendations** on (Home metrics read zero), or a reduced-exposure banner in the Creator Dashboard (§1).
-- Impressions fell, game unchanged -> Saturday weekly peak, school/holiday seasonality, competitors improving, or Roblox exploring less-matched cohorts. Weak start carries no penalty: signals use a moving window and re-test (§1).
+- Impressions fell, game unchanged -> weekly/holiday seasonality, competitors improving, or Roblox exploring less-matched cohorts. A weak start carries no penalty: signals use a moving window (§1).
 - A/B "winner" on day 2 -> Roblox Experiments run 14-60 days and are locked once started; read the full window. Experiment metrics are **cumulative** per player, dashboards **daily**: numbers won't match (§5).
 - Tuning change never reached players -> a live Config key with the same name wins over the code default (`GetValue("x") or DEFAULT`). Diff live keys against code after each release (§5).
 - Targeted experiment players "drop out" -> experiments started after **2026-11-17** treat targeting as an entry check (enrolled players stay); older ones re-check per session (§5).
-- Small game, big verdict -> show denominators ("D1 4/37") and the uncertainty; a small sample can locate the drop-off, not prove there is no audience.
+- "Is my D1 / session time / PTR good?" -> Analytics Overview **benchmark scorecards**: similar-player games (else genre, else all), shown as the **P50-P90 band**, daily; overlay in Explore. Needs **100+ DAU**; below that there is no official benchmark, so compare against your own past builds. Benchmarks are not a ranking signal.
+- New players land alone in a small game -> **Server Fill** (place settings) reserving social slots: with max 6 and most slots held for friends, a 1-player server reads full to strangers (field case: 93% solo at 5-7 CCU). Use the default or **Maximum** fill, or reserve fewer; change only that, then measure.
 
 ## Limits
 
@@ -55,7 +56,7 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 | First-play bounce buckets | < 60 s and 61-180 s (negative signal) |
 | Playtime signal cap | 60 min per user, per game, per day |
 | Experiments | 14-60 days; control + up to 2 variants (matchmaking: up to 3) |
-| Ad creatives | up to 10 images per campaign, 16:9; plays/earnings lag up to 48 h |
+| Ad creatives | up to 10 images per campaign, 16:9 (1920×1080 ideal); plays/earnings lag up to 48 h |
 | Ad attribution | new users 30 days; resurrected (7+ days away) 7 days; recent (< 7 days) that session only |
 | Home thumbnails | 2-5 active (API: up to 5), 1920×1080, < 3 MB |
 | Events | 10 ongoing/upcoming; Trending: started ≤ 7 days ago + 1,000 RSVPs |
@@ -65,7 +66,7 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 
 - Two stages: **retrieval** needs only a very low number of plays from any source (why old games can regrow); **ranking** uses only RFY-acquired users. PTR and bounce count those users' **first session** only; D2-7 and D8-28 keep following them even via Continue.
 - Most important signals: play through rate, first-play bounce, play days per user (D1, D2-7, D8-28), playtime per user. Next: intentional co-play days, qualified play sessions, spend days, Robux spent. Per-user averages, so small games aren't disadvantaged. D-windows count separately and combined; a strong D8-28 with weak D1/D2-7 is unlikely.
-- Diagnose a drop: Analytics > Acquisition > **Home Recommendations**; impression drops typically follow falling PTR, play days, playtime or rising bounce. If those are stable, check the second group.
+- Diagnose a drop: Analytics > Acquisition > **Home Recommendations**; check the first group of signals, then the second.
 - Misleading metadata (title/thumbnail promising content the game lacks) and near-copies of existing games get reduced exposure; the Creator Dashboard banner updates daily. Appeal via Support > Discovery Content Quality.
 
 ## 2. Audience gate and fees (official, 2026-11)
@@ -74,15 +75,15 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 - All-ages publishing needs good standing, verification, 2FA, a content rating (Kids: Minimal/Mild; Select adds Moderate) and **either** a Roblox Plus/Premium subscription held 2 consecutive months **or** a refundable fee. The subscription is checked only at publish/update time.
 - Highly engaged player: account tenure, playtime in your game, and a purchase **anywhere on Roblox** in the last 60 days plus time in your game in that window. No spend in your game needed; criteria "will evolve".
 - Ads Manager objective **Qualify for Kids and Select** targets these players, costs more per play, stops at the threshold; give it its own budget.
-- Fee refunds: the docs disagree. Publish page: the 1,000 R$ fee refunds when the game keeps **25** highly engaged players for 60 days without moderation. Kids & Select FAQ: auto-refund **90 days after eligibility** (or 90 days after payment if never eligible). Expedited fee: withdrawable after 90 days in good standing with 25 highly engaged players. None refund after permanent moderation. Quote both and point to Creator Hub.
+- Fee refunds, docs disagree: publish page says the 1,000 R$ fee refunds after **25** highly engaged players for 60 days without moderation; Kids & Select FAQ says auto-refund **90 days after eligibility** (or after payment if never eligible). Expedited fee: withdrawable after 90 days in good standing with 25. No refund after permanent moderation. Quote both.
 
 ## 3. Ads (official unless marked)
 
 <!-- temporal: 2026-11 -->
 - Placement: Home and search. A sponsored tile and the RFY tile can both show to one user. Games resembling existing games (metadata and place files) aren't prioritized; campaigns may not work.
-- Reporting: impressions and clicks are real time; plays and earnings use attribution (see Limits) and can take 48 h. When All Users looks weak, check Recent Users and Resurrected Users views.
+- Reporting: when All Users looks weak, check the Recent Users and Resurrected Users views.
 - Campaigns can be created and read through the Ads API (Open Cloud) or the Studio MCP without an API key (scopes `ad.campaign:read`/`write`). Cost per click is only a proxy: `ENGAGEMENT`/`ROBUX_SPEND` objectives optimize after the click.
-- Field reports: ad players are cold traffic (lower playtime and D1 than Home); spend sets speed, not ceiling. Until the gate clears, all-ages targeting wastes impressions on players who can't join. Delivery can shift the audience within an hour at the same spend, so compare builds within one CTR band. CTR "benchmarks" are folklore; compare your own creatives.
+- Field reports: ad players are cold traffic (lower playtime and D1 than Home); spend sets speed, not ceiling. Until the gate clears, all-ages targeting wastes impressions on players who can't join. Delivery can shift the audience within an hour at the same spend, so compare builds within one CTR band. Community CTR "benchmarks" are folklore; compare your own creatives.
 
 ## 4. Thumbnails, icon, title (official unless marked)
 
@@ -104,7 +105,5 @@ Facts below were checked against the creator-docs on 2026-11-25 unless marked "f
 ## 6. LiveOps (official unless marked)
 
 - Four update types: content cadence, major updates, quality of life, bug fixes. Cadence releases: art-led, under 3 weeks of effort, every 2-4 weeks, not instantly consumable (progression, limited-time, season pass).
-- Per update or event: target KPI first, player actions, economy impact, communication timing, hourly source/sink monitoring.
 - Season pass: about one month, at least a week's rest between seasons, about ten tiers, auto-enroll, visible Season UI, worthwhile final reward.
 - Events: give each its own thumbnail; joins carry the event ID in `GameJoinContext`. Off-Platform Featuring: submit ≥ 7 days before start. Notifications reach opted-in 13+ users; call `ExperienceNotificationService:CanPromptOptInAsync()` in a `pcall` before `PromptOptIn()`.
-- Field reports: one target stat per update; patches ship any time.
