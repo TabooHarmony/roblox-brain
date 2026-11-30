@@ -32,7 +32,7 @@ sources:
 
 Any Roblox screen, world or menu UI: placement, scaling, layering, gamepad focus, UI effects. Touch/gamepad bindings and on-screen action buttons: `roblox-input`; UI cost: `roblox-performance`; player text and translation: `roblox-text`.
 
-"Field-measured" = measured in one of the owner's projects; verify on your content.
+"Field-measured" = measured in one of the owner's projects; verify on your content. Platform values (insets, top bar, hotbar, console rules) are as of 2026-11.
 
 ## Traps and review checklist (symptom -> cause -> fix)
 

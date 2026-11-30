@@ -50,6 +50,10 @@ skills, so remove them first with the `npx skills remove ...` line under "Upgrad
   input 6, audio 5, animation-vfx 5, architecture 4, debugging 3, performance 3, studio-mcp 3, monetization 1;
   growth and building none. Write-time rules and release gates stayed even when known (paid random item odds,
   `AnimationConstraint` rigs, the asset and rating gates).
+- Fast-changing facts carry a date, since installs stay on the version they got: the skills heavy on policy, tools
+  and limits (`roblox-monetization`, `roblox-growth`, `roblox-analytics`, `roblox-studio-mcp`, `roblox-cloud`,
+  `roblox-ui`, `roblox-publish-checklist`) state the month their values are from, and betas, rollouts and policy
+  changes are dated where they appear.
 - Studio-verified 2026-11-29: the default hotbar shows 10 slots on desktop but 3 on touch devices (`roblox-ui`);
   a Model with no `PrimaryPart` freezes its `WorldPivot` once `PivotTo` sets it, so effects parented to the model
   stop following welded parts (`roblox-animation-vfx`); `SerializationService` backs up instances to `.rbxm` from
