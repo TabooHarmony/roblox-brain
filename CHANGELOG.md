@@ -6,7 +6,7 @@ All notable changes to `roblox-brain` are documented here.
 
 v3 rewrites the library for strong models (tuned on Claude Opus 5.5). Each skill is one `SKILL.md` of at most
 12,000 characters, holding only what the model gets wrong without it: traps (symptom -> cause -> fix), exact
-limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 225 KB.
+limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 222 KB.
 
 Why: in the 2026-11 probe (86 real cases mined from game projects, Opus 5.5 with and without the skills), the old
 long references made answers broad and hedged, and facts left in an unread `references/full.md` were missed. On the
@@ -35,8 +35,9 @@ skills, so remove them first with the `npx skills remove ...` line under "Upgrad
 
 ### Added
 
-- README: the skills can be installed into Studio's built-in Assistant through the Studio MCP `create_skill`
-  tool (tested 2026-11-30 with one full-size skill; the whole set at once is not yet tested).
+- The skills can be installed into Studio's built-in Assistant through the Studio MCP `create_skill` tool. The
+  README has the prompt to paste into your agent.
+- README: new hero and skills graphics, a three-step quick start, and collapsible detail sections.
 
 ### Changed
 
