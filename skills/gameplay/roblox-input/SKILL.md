@@ -37,7 +37,6 @@ Handling touch, gamepad, keyboard/mouse or TV-remote input: binds, on-screen act
 - **Interactive `SurfaceGui` buttons ignore clicks** -> the `SurfaceGui` must live under `PlayerGui` (`Adornee` = the part), **and the adorned part needs `CanQuery = true`**, or input never reaches the button. Mounting it right is not enough if the sign part is `CanQuery = false`.
 - **Cursor trapped in a menu in first person / shift-lock** -> a visible `GuiButton` with `Modal = true` overrides `MouseBehavior` (unless right mouse is held), but the icon can stay hidden and per-frame camera code re-locks it. Set `MouseIconEnabled = true` too, drive both from one "any menu open" state that the camera code also reads (per-screen mouse code left invisible cursors and locked cameras, field case, repeated), restore on close, and close with a key and gamepad B (§1).
 - **Clicks dropped near a proximity prompt in a locked-mouse game** -> `ClickablePrompt = true` (default) puts the prompt button under the centred cursor; it sinks `MouseButton1` (`gameProcessedEvent = true`) and drops held actions (field case). Set `ClickablePrompt = false` when the prompt is created (in `PromptShown` was too late); tap still works on mobile per the docs.
-- **Touch action button fires when dragging the camera** -> fire only for a touch that **began** on the button; keep that `InputObject` from began to ended. A drag sliding over it, or a tap elsewhere while drag-to-look, must not attack.
 - **Touch buttons show on a PC, or stay after plugging in a pad** -> layout picked once from `TouchEnabled`. Show controls from `UserInputService.PreferredInput` and re-run on `GetPropertyChangedSignal("PreferredInput")`. `GetLastInputType()` flips on every input and reports `Focus` on window focus; don't drive layout from it.
 - **TV remote not detected** -> `Enum.PreferredInput.MicroGamepad` exists but is **not set yet** for these devices <!-- temporal: 2026-11 -->. Check `Gamepad1` connected and `GamepadSupports` false for both `Thumbstick1` and `Thumbstick2` (`ButtonCenter` too for a TV remote). Never detect by keycode: centre arrives as `ButtonA`, back as `ButtonB`, arrows as D-pad in menus but `Thumbstick1`/`Thumbstick2` in gameplay, same as a full pad.
 - **Controller stuck in a menu** -> the gamepad button that opened the menu is still bound and swallows navigation. Menu binds must `Pass` (or their context be disabled) while any window is open; the D-pad that opened a window can't close it (it moves focus there), so close with B. Third-party top-bar libraries may listen on raw `InputBegan` for D-pad Up. Focus graph: `roblox-ui` §2.
@@ -48,7 +47,6 @@ Handling touch, gamepad, keyboard/mouse or TV-remote input: binds, on-screen act
 - **Wrong glyph or "Press 1" on console** -> hardcoded key names. Use `GetStringForKeyCode(key, Enum.KeyCodeStringFormat.Abbreviated)` / `GetImageForKeyCode(key)` (separate PlayStation and Xbox image sets; Studio emulation returned PlayStation in a field case) or `InputActionLabel`; refresh on `PreferredInput` change, including tooltips and tutorial text. Hotbar cycles on `ButtonL1`/`ButtonR1`, not number hints.
 - **Feels like auto-fire** -> presses refused during cooldown are queued. Act only on a press that arrives when ready; clear the queued flag on every refused press.
 - **Gadget runs forever after equip** -> hold-to-run is a toggle on touch/gamepad (correct: the thumb also steers) but a trigger already down at equip lands its release in the toggle path. Clear the held flag on equip and unequip.
-- **Held thumbstick action moves once then stops (IAS)** -> `InputAction.StateChanged` fires only when the value changes. Poll `GetState()` each frame and scale by `dt`.
 - **Move vector reads nothing** -> `Workspace.PlayerScriptsUseInputActionSystem` (Studio property) makes the default controls run through input actions; code requiring `PlayerScripts.PlayerModule` for the move vector gets nothing. Read the movement `InputAction`.
 
 ## What changed
@@ -57,18 +55,9 @@ Handling touch, gamepad, keyboard/mouse or TV-remote input: binds, on-screen act
 |---|---|
 | `ContextActionService:BindAction` and related binds "planned for deprecation" <!-- temporal: 2026-11 --> | Input Action System: `InputContext` > `InputAction` > `InputBinding` instances (key, pad, `UIButton`). Keep old CAS code, migrate on touch |
 | `InputAction:Fire()` deprecated | `InputBinding:Fire(state)` on a binding with `Type = Scriptable`; silently ignored if the action or its context is disabled; errors on a type mismatch |
-| `UserInputService.ModalEnabled` deprecated | `GuiService.TouchControlsEnabled` |
 | `PreferredInput` (`KeyboardAndMouse`, `Gamepad`, `Touch`, `MicroGamepad`) | Present controls from it; `InputAction.PreferredBinding` gives the matching binding |
 | `InputActionLabel`, Input Action Manager (Window > Input): beta <!-- temporal: 2026-11 --> | Label shows the live key/icon for an action; Manager flags missing (yellow) and duplicate (red) bindings |
 | Server Authority | Simulation input through the IAS, processed in `RunService:BindToSimulation()` (needs `Workspace.UseFixedSimulation`), not a `RemoteEvent` stream |
-
-## Limits
-
-| Item | Value |
-|---|---|
-| `InputContext.Sink` | blocks only its bound keys, only for lower-`Priority` contexts; equal priority still receives |
-| CAS auto touch buttons | 7 max; the 8th is silently not created |
-| IAS touch | `InputBinding.UIButton` drives `Bool` actions only |
 
 ## 1. Menus and keys
 

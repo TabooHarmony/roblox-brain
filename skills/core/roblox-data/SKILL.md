@@ -28,12 +28,8 @@ DataStore, OrderedDataStore, MemoryStore and MessagingService work: saves, quota
 ## Traps and review checklist (symptom -> cause -> fix)
 
 - **Coins doubled or a grant applied twice** -> `UpdateAsync` reruns the transform whenever another server wrote between its read and write, discarding earlier results. The transform can't yield and must be pure: no granting, remotes or counters outside it. Apply side effects after it returns.
-- **Save "worked" but metadata or `UserIds` vanished** -> the transform returns `(value, userIds, metadata)`; returning only the value clears both. Return `keyInfo:GetUserIds()` and `keyInfo:GetMetadata()`. `SetAsync` without metadata also drops it.
 - **Grant reported failed but the player got it anyway** -> a failed write call means no success response reached the server, not that nothing was written (error-codes doc). Before retrying or refunding, read back with `DataStoreGetOptions.UseCache = false`; key the grant by an operation id.
-- **Read shows old value right after a write** -> `GetAsync` serves a 4 s local cache per data store instance; another server's write stays invisible to it. Cached reads cost no budget. Verify-after-write and cross-server checks: `UseCache = false`.
-- **Transform returned `nil`, caller logged success** -> `nil` cancels the write and `UpdateAsync` returns `nil`. Check the return value, not just `pcall`'s flag.
 - **Studio playtest changed real player data** -> with "Enable Studio Access to API Services" on, Studio (and Studio MCP `execute_luau`) uses the **live** data stores; docs: enable it only on a separate test game. Suffix the store name under `RunService:IsStudio()` at least. MemoryStore is the opposite: Studio and production scopes are isolated.
-- **Admin reset or Open Cloud fix reverted** -> the live server holds the profile in memory and its next save overwrites the key. Edit through the session owner, or kick, wait for release, then write.
 - **Progress lost on shutdown** -> all `BindToClose` callbacks run in parallel and the server waits 30 s total. Save every player concurrently (`task.spawn` each, then wait), not in a serial loop; calls after teardown fail with 401/402.
 - **`Request was added to queue` warning, then 301-306 errors** -> over the server or experience budget; each request queue holds 30, then requests drop. Gate bursts on `DataStoreService:GetRequestBudgetForRequestType`. `UpdateAsync` spends one read and one write.
 - **`KeyThrottled` on one hot key** -> per-key throughput is 25 MB read / 4 MB write per minute across all servers, each request rounded up to 1 KB. Shard hot shared keys; batch counter increments.
@@ -43,7 +39,6 @@ DataStore, OrderedDataStore, MemoryStore and MessagingService work: saves, quota
 - **Leaderboard missing history, or `MinValue must be an integer`** -> `OrderedDataStore` holds integers only, has no versioning or metadata (every write overwrites); `GetSortedAsync` pages hold 1-100 entries. `BatchGetAsync` works only on ordered stores and omits missing keys.
 - **Global ordered board lags or drops writes** -> ordered writes per server default to only 30 + 5/player per minute. Batch increments per player, flush on a timer and on leave/close, keep failed writes for the next flush, cache top pages.
 - **MemoryStore item gone or writes failing** -> it isn't durable: max expiry 45 days, and at the memory quota every write that grows usage fails (reads and deletes still work). Keep the source of truth in a DataStore; delete processed items.
-- **Queue item processed twice** -> `ReadAsync` hides items only until the invisibility timeout; a slow or crashed worker lets them reappear. `RemoveAsync(readId)` only after durable success; make processing idempotent by request id.
 - **Cross-server message missed or out of order** -> MessagingService is best effort, unordered, no replay; `PublishAsync` yields only until the backend has it. No ack is an unknown outcome: replay the same request id. Long-lived state goes in MemoryStore or a DataStore.
 - **Server misses broadcasts at scale** -> receive caps are game-wide and shared by every topic (§1). Prefer pull from MemoryStore over push fan-out.
 - **RTBF request can't be automated** -> deletion templates need the user ID as a static part of the store name, scope or key (`player_{UserId}`; `{UserId}` is case-sensitive). Hashed keys force manual erasure.
@@ -57,9 +52,6 @@ Per minute unless noted. Read live headroom with `GetRequestBudgetForRequestType
 | Experience budget (all servers + Open Cloud, shared) | read 300 + 40×CCU, write 300 + 20×CCU, list 300 + 2×CCU, remove 300 + 40×CCU; same for ordered |
 | Per-server default (`SetRateLimitForRequestType` to change) | read 60 + 40×players, write 60 + 40×players, list 5 + 2×players, remove 60 + 40×players |
 | Per-server ordered | read 60 + 40×players, **write and remove 30 + 5×players**, list 5 + 2×players |
-| Throttle queue | 30 requests per queue (set, ordered set, get, ordered get); full -> 301-306 dropped |
-| Name / key / scope | 50 chars each |
-| Value | 4,194,304 chars per key (`JSONEncode` length) |
 | Metadata | key 50, value 250, all pairs 300 chars total |
 | Per-key throughput | 25 MB read, 4 MB write, 1 KB minimum per request |
 | Storage | 500 MB + 1 MB × lifetime users; compressed latest versions only, so don't pre-compress |
@@ -70,13 +62,11 @@ Per minute unless noted. Read live headroom with `GetRequestBudgetForRequestType
 | Request units | 1000 + 120×CCU; `GetRangeAsync`/`ReadAsync` 1 per returned item, `ReadAsync` +1 per 2 s waiting, hash-map `UpdateAsync` ≥2, `ListItemsAsync` partitions + items |
 | Memory | 64 KB + 1.2 KB × users; quota drops 8 days after users leave |
 | Per partition | throttling from about 30,000 units; one sorted map or queue = one partition; hash-map key about 5,000 write / 15,000 read units (`PartitionRequestsOverLimit`) |
-| Per structure | 1,000,000 items, 100 MB (sorted map or queue) |
 | Item | value 32 KB, key 128 chars, expiry max and default 45 days |
 
 | MessagingService | Value |
 |---|---|
 | Message / topic | 1 kB / 1-80 chars |
-| Sent per server | 600 + 240×players |
 | Received per topic / whole game | 40 + 80×servers / 400 + 200×servers |
 | Subscriptions per server / subscribe requests | 20 + 8×players / 240 per minute |
 

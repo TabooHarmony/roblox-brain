@@ -56,9 +56,7 @@ Tool names move between releases: route on the connected tool list, not this tab
 - **`get_studio_state` first.** A playtest you didn't start is the user's: don't stop it. `Server`/`Client` contexts exist only during play; Edit writes don't reach a running playtest.
 - **`execute_luau` freezes Studio until it yields** and the connection can drop. Chunk heavy work (~1,000 items) with one `task.wait()` per chunk; build each chunk outside the DataModel and parent it per chunk (a `.Parent` write costs the whole subtree).
 - **Stateless, with its own require cache.** Nothing persists between calls (`_G`, spawned loops die on return). In `Server`/`Client`, requiring a started service returns a fresh unstarted copy: read state through instances and attributes, fire existing remotes. Edit mode caches `require` for the session: `require(m:Clone())` after a re-sync (field-observed).
-- **A bare `Unknown error` may still have run** (one started a map-wide rebuild). Read the target back before any retry; never blind-retry a mutation after a timeout.
 - **`Source` over 200,000 chars is refused** with only `Unknown error`: split generated data into ~180 KB child modules (field-observed).
-- **In a Rojo or Script Sync project, files own the code.** `multi_edit` changes only Studio and the next sync overwrites it: edit files on disk, use MCP to inspect, run and playtest (`roblox-tooling`).
 - **Captures lie when Studio isn't rendering** (minimised, covered, display off): black/grey frames, `PreRender` stops, ProximityPrompts never show, the Device Simulator reads 1x1. `AlwaysOnTop` BillboardGuis and CoreGui are missing. Never report a missing element from a capture alone (field-observed).
 - **Device Simulator persists into new playtests**; clicks arrive as touch. Set the device before Play. Taps don't map screenshot pixels: click at `AbsolutePosition + AbsoluteSize / 2` plus `GetGuiInset`, and confirm with an `InputBegan` print.
 - **No multi-client tool.** For remotes, replication or co-op, use Studio **Test -> Server & Clients** and say what you didn't verify.
@@ -94,7 +92,6 @@ Solo Play runs edit, server and client in one process: a heavy server rebuild ca
 
 - The Studio is often the user's, in use. Ask before bringing it to the front, sending input or starting Play; without a yes, measure what focus doesn't affect.
 - Hand back clean: stop sessions you started; zero the Network Simulator (the default Ideal Fiber preset adds 8 ms each way); stop device simulation; restore cameras and time scale.
-- `save_place` needs one manual save of a never-saved place first.
 
 ## 4. Around the MCP
 
