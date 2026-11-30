@@ -28,7 +28,7 @@ sources:
 
 Open Cloud from a backend, CI, bot, webhook receiver or `HttpService`. An agent in Studio calls Open Cloud with no key through `open_cloud_invoke` (`roblox-studio-mcp` §2); keys are for CI, servers and scopes the MCP can't grant (badges, data store control, alerts). Data store semantics: `roblox-data`; CI publish key: `roblox-tooling`; server restarts: `roblox-publish-checklist`.
 
-"Observed" = seen in the owner's projects; re-test on yours.
+"Observed" = seen in the owner's projects; re-test on yours. Limits, scopes and endpoints are as of 2026-11.
 
 ## Traps (symptom -> cause -> fix)
 

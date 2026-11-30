@@ -23,6 +23,8 @@ sources:
 
 Publishing, updating or restarting a live game, and checking a build is really live. All-ages gate and fees: `roblox-growth` §2. Open Cloud from Studio with no API key: `roblox-studio-mcp` §2. Tests and live-only bugs: `roblox-debugging`.
 
+Release policy, menus and limits are as of 2026-11; recheck the docs before quoting them to the owner.
+
 ## Owner's yes before irreversible actions
 
 Writing the code or preparing the change is fine. Running these needs the owner's explicit yes at that moment: publishing a place, restarting or shutting down live servers, uploading assets (permanent, see below), writing or deleting live DataStore keys, creating or changing developer products and passes, anything that spends Robux, changing access or audience settings. Approval authorizes an action; it is not evidence and never turns a failed or untested gate into a pass. A platform policy (paid random items, ratings) can't be risk-accepted.
