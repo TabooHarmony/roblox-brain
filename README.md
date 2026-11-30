@@ -172,8 +172,6 @@ The three skipped skills cover external agents and tooling that Assistant does n
 
 They show up in Assistant's [Skills tab](https://create.roblox.com/docs/assistant/skills) and load when a request matches, or when you type `/` and pick one.
 
-<sub>Tested 2026-11-30 with one full-size skill, which installed complete. Installing the whole set at once and loading on its own are not yet tested.</sub>
-
 ## Upgrading from v2
 
 v3 merges 33 skills into 23. Installing it over v2 leaves old and new side by side (38 skills) giving conflicting advice, and `npx skills update` does not fix that. Remove the old names first:
