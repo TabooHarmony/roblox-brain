@@ -17,16 +17,6 @@ Coding agents write decent Luau from memory, then walk into the same Roblox trap
 > [!IMPORTANT]
 > **Already on v2?** v3 is a full rewrite and a strongly recommended update. Do not install it over v2: follow the two commands under [Upgrading from v2](#upgrading-from-v2).
 
-## What a skill looks like
-
-Each skill is one file of at most 12,000 characters: traps written as symptom, cause and fix, exact limits, what changed recently, and a review checklist. Three lines from the skills, trimmed:
-
-> **Free-trial players keep rewards.** Since 2026-12-02 starting a trial fires `PromptGamePassPurchaseFinished` with success true, and `UserOwnsGamePassAsync` is true during the trial. Permanent grants only when `GetPassOwnershipAsync(player, passId).Owned` is true. From `roblox-monetization`.
-
-> **Progress lost on shutdown.** All `BindToClose` callbacks run in parallel and the server waits 30 s total. Save every player concurrently (`task.spawn` each, then wait), not in a serial loop. From `roblox-data`.
-
-> **4th+ tool missing on phones.** The default hotbar shows 10 slots on desktop but only 3 on touch devices, set at spawn by touch input, not screen width (Studio-verified 2026-11-29). From `roblox-ui`.
-
 ## Install
 
 ```bash
