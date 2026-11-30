@@ -8,7 +8,7 @@
 
 <img src="assets/hero-dark.png" alt="roblox-brain v3: Roblox skills for your coding agent. Tasks fully passed on 85 real Roblox cases with Claude Opus 5.5: 52% with no skills, 61% with v2, 79% with v3. Install with npx skills add TabooHarmony/roblox-brain" width="100%">
 
-[Install](#install) · [Upgrading from v2](#upgrading-from-v2) · [Studio connection](#studio-connection) · [Skills](#skills-23) · [Benchmarks](#benchmarks)
+[Install](#install) · [Upgrading from v2](#upgrading-from-v2) · [Studio connection](#studio-connection) · [Roblox Assistant](#roblox-assistant) · [Skills](#skills-23) · [Benchmarks](#benchmarks)
 
 </div>
 
@@ -77,6 +77,24 @@ The skills work best when your agent can see and test the game. Use Roblox's [bu
 2. Under **Quick connect**, enable your client: Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code or Antigravity.
 
 Your agent can then inspect the game tree, edit scripts, run Luau, playtest, capture screenshots and video, simulate input, generate assets, and upload assets or manage passes and products [without an API key](https://create.roblox.com/docs/studio/mcp-open-cloud). `roblox-studio-mcp` covers every tool and its traps.
+
+## Roblox Assistant
+
+The skills also work inside Studio's built-in Assistant. Assistant keeps its own [skills](https://create.roblox.com/docs/assistant/skills) and does not read your agent's skills folder, so your connected agent installs them for you through the Studio MCP. Paste this into your agent with Studio open:
+
+```text
+Install roblox-brain into Roblox Assistant. For every roblox-* skill from
+TabooHarmony/roblox-brain except roblox-studio-mcp, roblox-cloud and roblox-tooling,
+call the Studio MCP tool create_skill with:
+- skill_name: the skill's name
+- skill_description: its description and when_to_use joined into one line
+- skill_body: everything below the frontmatter, unchanged
+If a skill already exists, update it with edit_skill. List what you installed.
+```
+
+The skills then appear in Assistant's **Skills** tab and load when a request matches their description, or when you type `/` and pick one. The three skipped skills cover external agents and tooling that Assistant does not use.
+
+Tested 2026-11-30 with one full-size skill, which installed complete. Installing the whole set at once and loading on its own are not yet tested.
 
 ## Skills (23)
 

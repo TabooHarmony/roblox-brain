@@ -33,6 +33,11 @@ skills, so remove them first with the `npx skills remove ...` line under "Upgrad
 | `roblox-game-design`, `roblox-player-psychology` | removed; Roblox policy and platform rules (paid random items, odds, verifiable social rewards) moved to `roblox-monetization` |
 | `roblox-collaboration-mode` | removed; see below |
 
+### Added
+
+- README: the skills can be installed into Studio's built-in Assistant through the Studio MCP `create_skill`
+  tool (tested 2026-11-30 with one full-size skill; the whole set at once is not yet tested).
+
 ### Changed
 
 - Every skill is one file. `references/full.md` is gone; a `references/` folder is allowed only by exception and
