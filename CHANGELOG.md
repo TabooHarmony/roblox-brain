@@ -45,12 +45,15 @@ skills, so remove them first with the `npx skills remove ...` line under "Upgrad
   "data not saving"), not only on building.
 - Teleports and reserved servers moved from `roblox-cloud` to `roblox-architecture`.
 - Line quiz: every line was asked of Opus 5.5 with no skills as a developer question, and lines it answered
-  fully in two of two samples were cut (`roblox-luau` 17 of 41 lines; physics 8, tooling 7, performance 3,
-  debugging 3, monetization 1; growth and building none). Write-time rules stayed even when known (paid random
-  item odds, `AnimationConstraint` rigs).
+  fully in two of two samples were cut: `roblox-luau` 17 of 41, analytics 13 of 40, ui 11 of 45, data 10 of 49,
+  cloud 9, networking 9, security 9, physics 8, publish-checklist 8, camera 7, npc-ai 7, text 7, tooling 7,
+  input 6, audio 5, animation-vfx 5, architecture 4, debugging 3, performance 3, studio-mcp 3, monetization 1;
+  growth and building none. Write-time rules and release gates stayed even when known (paid random item odds,
+  `AnimationConstraint` rigs, the asset and rating gates).
 - Studio-verified 2026-11-29: the default hotbar shows 10 slots on desktop but 3 on touch devices (`roblox-ui`);
-  any partial `Head.Transparency` on a dynamic head drops the skin but leaves eyes and mouth opaque
-  (`roblox-animation-vfx`).
+  a Model with no `PrimaryPart` freezes its `WorldPivot` once `PivotTo` sets it, so effects parented to the model
+  stop following welded parts (`roblox-animation-vfx`); `SerializationService` backs up instances to `.rbxm` from
+  MCP Luau (`roblox-studio-mcp`).
 
 ### Added
 
