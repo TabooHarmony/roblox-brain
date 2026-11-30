@@ -1,19 +1,16 @@
 <div align="center">
 
-<img src="assets/hero-dark.png" alt="roblox-brain v3: Roblox skills for your coding agent. Tasks fully passed on 85 real Roblox cases with Claude Opus 5.5: 52% with no skills, 61% with v2, 79% with v3. Install with npx skills add TabooHarmony/roblox-brain" width="100%">
-
-<br />
-<br />
+# roblox-brain 🧠
 
 [![GitHub Release](https://img.shields.io/github/v/release/TabooHarmony/roblox-brain?display_name=tag&sort=date&style=flat-square)](https://github.com/TabooHarmony/roblox-brain/releases)
 [![License](https://img.shields.io/github/license/TabooHarmony/roblox-brain?style=flat-square)](LICENSE)
 [![skills.sh](https://skills.sh/b/TabooHarmony/roblox-brain)](https://skills.sh/TabooHarmony/roblox-brain)
 
+<img src="assets/hero-dark.png" alt="roblox-brain v3: Roblox skills for your coding agent. Tasks fully passed on 85 real Roblox cases with Claude Opus 5.5: 52% with no skills, 61% with v2, 79% with v3. Install with npx skills add TabooHarmony/roblox-brain" width="100%">
+
 [Install](#install) · [Upgrading from v2](#upgrading-from-v2) · [Studio connection](#studio-connection) · [Skills](#skills-23) · [Benchmarks](#benchmarks)
 
 </div>
-
-# roblox-brain 🧠
 
 Coding agents write decent Luau from memory, then walk into the same Roblox traps: an API that changed last month, a limit they misremember, a default that differs on phones. `roblox-brain` is 23 skill files that hold only those facts. Every line is there because a strong model got it wrong without it.
 
