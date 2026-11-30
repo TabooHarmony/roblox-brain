@@ -80,14 +80,19 @@ Your agent can then inspect the game tree, edit scripts, run Luau, playtest, cap
 
 ## Roblox Assistant
 
-The skills also work inside Studio's built-in Assistant. Assistant keeps its own [skills](https://create.roblox.com/docs/assistant/skills) and does not read your agent's skills folder, so your connected agent installs them for you through the Studio MCP. Paste this into your agent with Studio open:
+The skills also work inside Studio's built-in Assistant. Assistant keeps its own [skills](https://create.roblox.com/docs/assistant/skills) and does not read your agent's skills folder, so your connected agent installs them for you through the Studio MCP. [Install the skills](#install) for your agent first, then paste this into it with Studio open:
 
 ```text
-Install roblox-brain into Roblox Assistant. For every roblox-* skill from
-TabooHarmony/roblox-brain except roblox-studio-mcp, roblox-cloud and roblox-tooling,
-call the Studio MCP tool create_skill with:
-- skill_name: the skill's name
-- skill_description: its description and when_to_use joined into one line
+Install the roblox-brain skills into Roblox Assistant.
+
+The skills are the roblox-* folders in your skills directory, each with a SKILL.md
+(installed with: npx skills add TabooHarmony/roblox-brain). If they are not installed,
+get them from https://github.com/TabooHarmony/roblox-brain (the skills/ folder).
+
+For each one except roblox-studio-mcp, roblox-cloud and roblox-tooling, read its
+SKILL.md and call the Studio MCP tool create_skill with:
+- skill_name: the name from the frontmatter
+- skill_description: the description and when_to_use joined into one line
 - skill_body: everything below the frontmatter, unchanged
 If a skill already exists, update it with edit_skill. List what you installed.
 ```
