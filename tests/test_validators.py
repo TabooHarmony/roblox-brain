@@ -559,6 +559,7 @@ class ValidatorRegressionTests(unittest.TestCase):
         for token in ("search_asset", "insert_asset", "wait_job_finished", "studio_id", "open_cloud_invoke"):
             self.assertIn(token, skill)
         self.assertIn("read the target back", skill.lower())
+        self.assertIn("files own the code", skill.lower())
 
     def test_mirror_check_reports_presence_not_freshness(self):
         # F16 regression: --check output must state it is presence-only and
