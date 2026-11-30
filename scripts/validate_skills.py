@@ -352,7 +352,7 @@ def validate_catalog(all_skill_names: set[str], root: Path = REPO_ROOT) -> list[
 
     readme = readme_path.read_text(encoding="utf-8")
     count_patterns = (
-        (readme, r"(?m)^## Skills \((\d+)\)$", "README heading"),
+        (readme, r"(?m)^## (?:\S+ )?Skills \((\d+)\)$", "README heading"),
     )
     for document, pattern, label in count_patterns:
         match = re.search(pattern, document)

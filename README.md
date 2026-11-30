@@ -18,6 +18,8 @@ Coding agents write decent Luau from memory, then walk into the same Roblox trap
 > **Already on v2?**
 > v3 is a full rewrite and a strongly recommended update. Do not install it over v2: see [Upgrading from v2](#upgrading-from-v2).
 
+<a id="quick-start"></a>
+
 ## ⚡ Quick start
 
 **1. Install the skills**
@@ -73,6 +75,8 @@ Turn on Roblox's [built-in Studio MCP server](https://create.roblox.com/docs/stu
 Inspect the game tree, edit scripts, run Luau, playtest, capture screenshots and video, simulate input, generate assets, and upload assets or manage passes and products [without an API key](https://create.roblox.com/docs/studio/mcp-open-cloud). `roblox-studio-mcp` covers every tool and its traps.
 
 </details>
+
+<a id="skills-23"></a>
 
 ## 📚 Skills (23)
 
@@ -143,6 +147,8 @@ Inspect the game tree, edit scripts, run Luau, playtest, capture screenshots and
 
 </details>
 
+<a id="roblox-assistant"></a>
+
 ## 🤖 Roblox Assistant
 
 The skills also work inside Studio's built-in Assistant. Your connected agent installs them for you through the Studio MCP: do the [Quick start](#quick-start), then paste the prompt below into your agent with Studio open.
@@ -173,8 +179,10 @@ The three skipped skills cover external agents and tooling that Assistant does n
 
 They show up in Assistant's [Skills tab](https://create.roblox.com/docs/assistant/skills) and load when a request matches, or when you type `/` and pick one.
 
+<a id="upgrading-from-v2"></a>
+
 ## ⬆️ Upgrading from v2
- 
+
 v3 merges 33 skills into 23. Installing it over v2 leaves old and new side by side (38 skills) giving conflicting advice, and `npx skills update` does not fix that. Remove the old names first:
 
 ```bash
@@ -183,6 +191,8 @@ npx skills add TabooHarmony/roblox-brain
 ```
 
 <sub>Add `-g` to both commands if you installed globally. The full rename table is in [CHANGELOG.md](CHANGELOG.md).</sub>
+
+<a id="benchmarks"></a>
 
 ## 📊 Benchmarks
 
