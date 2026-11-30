@@ -103,9 +103,12 @@ Tested 2026-11-30 with one full-size skill, which installed complete. Installing
 
 ## Skills (23)
 
-### Core
+Four libraries. Install them all, or start with Core. Click a library to see its skills.
 
-Luau and the foundations every game needs.
+<details>
+<summary><strong>Core</strong> · 6 skills · Luau and the foundations every game needs</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
@@ -116,9 +119,12 @@ Luau and the foundations every game needs.
 | `roblox-data` | DataStore, MemoryStore and MessagingService traps and quotas |
 | `roblox-performance` | Profiling, pooling, streaming and mobile performance |
 
-### Gameplay
+</details>
 
-What players see and do.
+<details>
+<summary><strong>Gameplay</strong> · 9 skills · What players see and do</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
@@ -132,9 +138,12 @@ What players see and do.
 | `roblox-audio` | Upload permissions, the audio API, flat and 3D cues, leveling |
 | `roblox-text` | Filtering and `####`, player-written text, chat compliance, translation |
 
-### Design
+</details>
 
-Growth, data and economy.
+<details>
+<summary><strong>Design</strong> · 3 skills · Growth, data and economy</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
@@ -142,9 +151,12 @@ Growth, data and economy.
 | `roblox-analytics` | Economy, funnel, Journeys and custom events, with their limits |
 | `roblox-monetization` | Passes and free trials, receipts, subscriptions, paid random items |
 
-### Tools
+</details>
 
-Studio and shipping.
+<details>
+<summary><strong>Tools</strong> · 5 skills · Studio and shipping</summary>
+
+<br />
 
 | Skill | Covers |
 | :-- | :-- |
@@ -153,6 +165,8 @@ Studio and shipping.
 | `roblox-cloud` | Open Cloud: API keys and scopes, OAuth, webhooks, rate limits |
 | `roblox-debugging` | Live-only bugs, logs, the debugger, TestService, Jest, CI test runs |
 | `roblox-publish-checklist` | Publish and save, subplaces, server restarts, the ratings gate |
+
+</details>
 
 ## Benchmarks
 
