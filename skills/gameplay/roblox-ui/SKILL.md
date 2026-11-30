@@ -41,9 +41,7 @@ Any Roblox screen, world or menu UI: placement, scaling, layering, gamepad focus
 - Top-centre pill off-centre -> `TopbarSafeInsets` is lopsided (a centred pill sat at 63% of width). Place by `GuiService.TopbarInset`, which changes at runtime (§1).
 - Button under the thumb -> lower-left is the thumbstick zone, jump bottom-right, Roblox menu/chat top-left; top-centre is usually free. Place custom touch buttons from the live jump button in `PlayerGui.TouchGui` (§1).
 - Overlaps only in play -> overlap comes from state pairs (weapon button + round menu, spectate bar + hotbar, toast + timer). Check every pair that can show together on the smallest phone with touch controls up.
-- Too small -> one scale-to-fit factor shrinks every target: a 900×580 window on an 844×390 phone renders ~0.6×, a 58 px close button ~34 px, 18 px text ~11 px. Reflow (fewer columns, scroll, detail view); shrink decoration before tap targets.
 - Text tiny on PC / huge on phone under a `UIScale` stage -> `UITextSizeConstraint` caps are screen pixels and ignore `UIScale` (field-measured, two projects). Scale caps with the stage or drop the constraint. `TextScaled` stops at 100 px.
-- Rotated or rounded frame spills children -> clipping **by** a rotated container or by `UICorner` is unsupported; rotated **descendants** clip only with `StarterGui.ClipsDescendantsSupportsRotation`. Use a `CanvasGroup`, which clips to its box (inset outlines/shadows).
 - Whole screen soft/blurry -> it lives in a `CanvasGroup`, whose texture resolution the quality level caps. Keep screens in a plain `Frame`; reparent into a `CanvasGroup` only for the fade (field-measured). A `UIGradient` on a `CanvasGroup` tints everything inside.
 - Controller stuck, or focus jumps to the HUD behind a menu -> no `SelectionGroup` boundary (default `SelectionBehavior` is `Escape`), entry focus on a hidden button, or a top-bar library binding D-pad Up (§2).
 - Jump/attack dead after closing a menu on gamepad -> `GuiService.SelectedObject` still set, so gamepad buttons drive UI. Clear it on close; gate gameplay input on it.
@@ -53,9 +51,7 @@ Any Roblox screen, world or menu UI: placement, scaling, layering, gamepad focus
 - Menu opens twice / reopens blank -> a stale close tween's `Completed` ran after reopen. One controller per window, every open path through it, a token that cancels stale tweens, undo list for outside changes (hidden HUD, `TouchControlsEnabled`, mouse) run on close, destroy and respawn. Leak test: descendants back to baseline after 10 open/close cycles, including close mid-tween.
 - Outside-click closes the menu when clicking inside -> a plain `Frame` passes input. `Active = true` on the panel, panel above the close button.
 - List opens scrolled to the middle -> `UIListLayout.VerticalAlignment = Center` in a `ScrollingFrame`. Use `Top`.
-- Template visible in game -> GUI under a `Folder` in a ScreenGui still renders (observed). Keep templates in `ReplicatedStorage`.
 - Kit piece drawn over its own button -> `ZIndexBehavior` differs from the kit's (`Sibling`: children above parent; `Global`: `ZIndex` across the ScreenGui). Match the kit.
-- Simulator shows desktop layout on a phone preset -> code read `TouchEnabled` once at load. Set the device **before** Play.
 
 ## Limits
 
@@ -73,16 +69,11 @@ Any Roblox screen, world or menu UI: placement, scaling, layering, gamepad focus
 - Phone windows go under `TopbarInset.Max.Y`, centred, not slid sideways. `GuiService.TouchControlsEnabled = false` hides thumbstick and jump; restore on close.
 - `PlayerGui.TouchGui` has its own insets (field: 685×280 vs a 685×338 HUD): convert before comparing. It can appear after your first layout: re-fit on `PlayerGui.ChildAdded` and when `PreferredInput` becomes `Touch`.
 - `Camera:WorldToViewportPoint` matches a ScreenGui with `IgnoreGuiInset = true`. `GetMouseLocation()` includes the inset; `PlayerGui:GetGuiObjectsAtPosition()` expects it removed.
-- `UIPadding` on a button also insets its child overlays; a slot's own `UIScale` changes its footprint in a `UIListLayout` and shoves neighbours.
-- Measure text with `TextService:GetTextBoundsAsync` (`GetTextBoundsParams.Font = label.FontFace`); legacy `GetTextSize` takes a `Font` enum and mis-sizes `FontFace` text.
 - `BillboardGui` children sized in offset don't shrink with distance and balloon across the screen: use scale + `TextScaled`.
 
 ## 2. Gamepad focus
 
 One owner of `GuiService.SelectedObject` per view:
-- **Entry:** a control visible in the *current* tab; re-check after tab switch and list rebuild (reselect the same item id).
-- **Boundary:** `SelectionGroup = true` on the window root, `SelectionBehaviorUp/Down/Left/Right = Enum.SelectionBehavior.Stop` on edges.
-- **Lost focus:** `SelectedObject` went nil while open -> restore a visible control on a deferred call.
 - **Back** unwinds one layer; **exit** restores the opener if visible, else clears. Auto panels never steal focus. Menu keys must `Pass` while any window is open (`roblox-input`).
 - `SelectionGained`/`SelectionLost` pass a `GuiNavigationDirection` (`None` when not from navigation): treat as hover. Thin default outline on TV: set `PlayerGui.SelectionImageObject`.
 
@@ -92,9 +83,7 @@ One owner of `GuiService.SelectedObject` per view:
 - `UIGradient`: animate `Offset`/`Rotation`, not `Color`/`Transparency` (rebuilds); not on `ScrollingFrame`/`TextBox`; `Radial` ignores `Rotation`; `Type` also `Elliptical`/`Conical`; `TileMode` `Clamp/Repeat/Mirror`.
 - `ParticleEmitter2D` (beta "UI Particles", enable in Beta Features) <!-- temporal: 2026-11 -->: `Emit()` works while disabled; `Clear()` removes live particles; `EmissionMode` `Point/BoundingBox`; `TimeScale = 0` freezes for capture. `Size`/`Speed` are offset units: a desktop-sized effect covered half a phone's UI (DevForum), so scale from `AbsoluteSize`.
 - Fusion `Hydrate` puts the instance in the scope (cleanup destroys it); Fluid `root()` teardown does not destroy `create()` instances.
-- Robux price: built-in fonts render U+E002 (`"\u{E002}"`) as the Robux icon (observed).
 - Never `RichText` on player text (tags inject styling).
-- `ContentProvider:PreloadAsync(contentIdList)` accepts content-ID strings (field); a moderated image renders nothing: check each `AssetFetchStatus`.
 - Looping tweens with `DelayTime` park at the end between loops. `ViewportFrame` meshes can take seconds to appear after Play.
 
 ## 4. Verification

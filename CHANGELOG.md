@@ -6,7 +6,7 @@ All notable changes to `roblox-brain` are documented here.
 
 v3 rewrites the library for strong models (tuned on Claude Opus 5.5). Each skill is one `SKILL.md` of at most
 12,000 characters, holding only what the model gets wrong without it: traps (symptom -> cause -> fix), exact
-limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 250 KB.
+limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 225 KB.
 
 Why: in the 2026-11 probe (86 real cases mined from game projects, Opus 5.5 with and without the skills), the old
 long references made answers broad and hedged, and facts left in an unread `references/full.md` were missed. On the
@@ -17,7 +17,9 @@ held-out cases their cutter never saw. Final check on all 85 graded cases (item 
 
 ### Breaking: renamed, merged and removed skills
 
-Installs that name a skill (`--skill <name>`) need the new name.
+Installs that name a skill (`--skill <name>`) need the new name. Adding v3 over v2 does not delete the old
+skills, so remove them first with the `npx skills remove ...` line under "Upgrading from v2" in the README
+(tested 2026-11-29: v3 over v2 left 38 skills installed, the remove line brought it back to 23).
 
 | Old skill | Now |
 |---|---|
@@ -43,12 +45,15 @@ Installs that name a skill (`--skill <name>`) need the new name.
   "data not saving"), not only on building.
 - Teleports and reserved servers moved from `roblox-cloud` to `roblox-architecture`.
 - Line quiz: every line was asked of Opus 5.5 with no skills as a developer question, and lines it answered
-  fully in two of two samples were cut (`roblox-luau` 17 of 41 lines; physics 8, tooling 7, performance 3,
-  debugging 3, monetization 1; growth and building none). Write-time rules stayed even when known (paid random
-  item odds, `AnimationConstraint` rigs).
+  fully in two of two samples were cut: `roblox-luau` 17 of 41, analytics 13 of 40, ui 11 of 45, data 10 of 49,
+  cloud 9, networking 9, security 9, physics 8, publish-checklist 8, camera 7, npc-ai 7, text 7, tooling 7,
+  input 6, audio 5, animation-vfx 5, architecture 4, debugging 3, performance 3, studio-mcp 3, monetization 1;
+  growth and building none. Write-time rules and release gates stayed even when known (paid random item odds,
+  `AnimationConstraint` rigs, the asset and rating gates).
 - Studio-verified 2026-11-29: the default hotbar shows 10 slots on desktop but 3 on touch devices (`roblox-ui`);
-  any partial `Head.Transparency` on a dynamic head drops the skin but leaves eyes and mouth opaque
-  (`roblox-animation-vfx`).
+  a Model with no `PrimaryPart` freezes its `WorldPivot` once `PivotTo` sets it, so effects parented to the model
+  stop following welded parts (`roblox-animation-vfx`); `SerializationService` backs up instances to `.rbxm` from
+  MCP Luau (`roblox-studio-mcp`).
 
 ### Added
 

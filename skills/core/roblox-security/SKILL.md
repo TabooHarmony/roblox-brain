@@ -4,6 +4,7 @@ description: "Use when auditing or hardening a Roblox game against exploits: dup
 when_to_use: "Also for security reviews, cheaters or exploiters, duplicated items or currency, rollback exploits, free purchases, admin commands abused, players reaching locked places, leaked unreleased content, banning, false positives, and pre-release audits."
 last_reviewed: 2026-11-29
 sources:
+  - https://devforum.roblox.com/t/protect-your-games-with-script-capabilities-sandboxing/4634642
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/client-server-boundary.md
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/access-control.md
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/scripting/security/network-ownership.md
@@ -26,10 +27,7 @@ What attackers exploit beyond one remote: duplication, economy, purchases, admin
 ## Traps and review checklist (symptom -> cause -> fix)
 
 - **Items duplicated after a trade** -> docs case: the player trades, leaves at once, and their save fails on invalid data; they rejoin with the old items while the partner keeps the new ones. Validate every party's data before committing, write a transfer record and apply each side idempotently (`roblox-data` §3), revert all on any failure.
-- **Rollback dupes through a settings or naming remote** -> a client value stored into the save (Instance, NaN/inf, invalid UTF-8, unbounded string, arbitrary table keys) makes the next save throw, so the player keeps rolling back to a duplicate-friendly state. Validate every persisted field at the remote (`roblox-networking`); `utf8.len` must return a count; cap strings and key counts.
 - **Reward granted twice, or marked claimed and never granted** -> mark claimed only after the grant succeeds, or do both in one idempotent write keyed by an operation id (`roblox-data` §4).
-- **Free purchase** -> a client signal (`PromptProductPurchaseFinished`, a "bought" remote) is spoofable. Grant only from `ProcessReceipt` (`roblox-monetization`).
-- **Referral reward farmed** -> `SocialService.GameInvitePromptClosed` only means the prompt closed. Reward from the invited player's server-observed join and `Player:GetJoinData()` `ReferredByPlayerId`, reject self-referral, grant idempotently.
 - **Admin command used by a normal player** -> the caller is checked on the client, or by a remote argument ("isAdmin", a name). Check the caller's `UserId` or group rank on the server on every call, deny when the check errors, log every use with the caller and arguments.
 - **Players reach locked, test or unreleased places** -> once in a universe a client can teleport to any place in it; turning off Direct Access only hides the Join button, and kicking after join is too late because replication starts first. Set Access Control for Places to **Secure within universe only** (server teleports only); keep dev and test places in a separate private universe; default-deny in join checks.
 - **Unreleased content leaked** -> anything replicated can be dumped, and every LocalScript, client `RunContext` Script and replicated ModuleScript can be decompiled even if disabled or never required. A ModuleScript with server and client branches ships the server code. Keep server code in `ServerScriptService`/`ServerStorage`; don't publish content before it is live. Multi-place games: give the lobby its own Rojo project that maps only the modules it needs (one team's report).
@@ -37,9 +35,9 @@ What attackers exploit beyond one remote: duplication, economy, purchases, admin
 - **Spam drains DataStore or server CPU** -> rate-limit every client-triggerable path (remotes, `Touched`, prompts, detectors), not only remotes, sized to backend limits (DataStore, BadgeService) and costly work such as cloning big models. Saves run on a server timer, never per request.
 - **Legit players banned** -> one heuristic fired. Treat each as a signal: add to a suspicion score and act only on several different signals. Prefer silent logging, then quiet mitigation (rubber-band, clamp, drop), then restrictions, then bans; delay visible consequences; version detection rules and track consequence rates.
 - **Probing exploiters go unseen** -> add a honeypot remote no client script fires, and track each remote's direction: a client firing a server->client remote is a near-certain signal.
-- **Kick loop, banned player back** -> use `Players:BanAsync` (§1), not repeated kicks.
 - **Ranked mode open to tampered devices** -> gate on device trust (§2), but never treat a low level as proof of cheating.
 - **Toolbox or player-authored scripts run with full rights** -> script sandboxing (beta): set `Workspace.SandboxedInstanceMode = Experimental` in Studio, else `Instance.Sandboxed` does nothing; grant `Instance.Capabilities` narrowly and avoid `AccessOutsideWrite`. <!-- temporal: 2026-09 -->
+- **Store model "broke" with a capability error in Output** -> since 2026-05 Studio auto-sandboxes Creator Store inserts and blocks `require(id)`/`LoadAsset`, `loadstring`, `CapabilityControl` and `getfenv`/`setfenv` at runtime (a few grandfathered admin tools excepted). That is the backdoor pattern: replace the asset, don't lift the sandbox. <!-- temporal: 2026-05 -->
 
 ## 1. Ban API limits (official)
 
@@ -47,12 +45,7 @@ What attackers exploit beyond one remote: duplication, economy, purchases, admin
 
 | Field | Rule |
 |---|---|
-| `UserIds` | max 50 |
-| `Duration` | seconds; `-1` permanent; `0` and other negatives invalid |
 | `DisplayReason` | max 400 chars, filtered, shown to the user |
-| `PrivateReason` | max 1000 chars, never shown; read back from ban history |
-| `ApplyToUniverse` | default `true`; an unban lifts only bans of the same scope |
-| `ExcludeAltAccounts` | default `false` (alts are banned too) |
 | `ApplyDeviceBlock` | blocks the device 24 h; only `UnbanAsync` lifts it, not Creator Hub or Open Cloud |
 
 ## 2. Device trust and account signals (official)
