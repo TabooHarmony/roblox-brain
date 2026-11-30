@@ -2,70 +2,54 @@
 
 # roblox-brain 🧠
 
-**The Roblox Studio knowledge your coding agent is missing.**
+**The Roblox Studio traps, limits, and recent API changes your coding agent still misses.**
 
-[![GitHub Release](https://img.shields.io/github/v/release/TabooHarmony/roblox-brain?display_name=tag&sort=date)](https://github.com/TabooHarmony/roblox-brain/releases)
-[![License](https://img.shields.io/github/license/TabooHarmony/roblox-brain)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/TabooHarmony/roblox-brain?display_name=tag&sort=date&style=flat-square)](https://github.com/TabooHarmony/roblox-brain/releases)
+[![License](https://img.shields.io/github/license/TabooHarmony/roblox-brain?style=flat-square)](LICENSE)
 [![skills.sh](https://skills.sh/b/TabooHarmony/roblox-brain)](https://skills.sh/TabooHarmony/roblox-brain)
 
-<img src="assets/before-after.png" alt="Side-by-side examples of Roblox code without and with roblox-brain: shop menu on phones, cheater-proof purchases, saving progress, and server memory over time" width="100%">
+[Quick Start](#quick-start) · [Upgrading from v2](#upgrading-from-v2) · [Studio MCP](#studio-connection) · [Skills (23)](#skills-23) · [Benchmarks](#benchmarks)
 
-<sub><em>These are illustrative examples. Results depend on your model and how you use it.</em></sub>
+<br />
+
+<img src="assets/hero-dark.png" alt="roblox-brain v3: Roblox skills for your coding agent. Tasks fully passed on 85 real Roblox cases with Claude Opus 5.5: 52% with no skills, 61% with v2, 79% with v3. Install with npx skills add TabooHarmony/roblox-brain" width="100%">
+
+<sub><em>Tested on 85 real Roblox cases with Claude Opus 5.5. Results depend on your model and workflow.</em></sub>
 
 </div>
 
+<br />
+
 > [!IMPORTANT]
-> **v3.0 is a ground-up rewrite** — 33 skills became 23 single-file skills (~1.2 MB → ~222 KB), tested on 85 real Roblox cases (61% → 79% full-pass rate, ~27% lower cost, ~half the turns on held-out cases). Covers the Dec 2, 2026 Game Pass Free Trials trap, built-in Studio MCP, and removes `roblox-collaboration-mode`. **Already on v2?** `npx skills update` will not cleanly migrate you — follow [Upgrading from v2](#upgrading-from-v2) first.
+> **Upgrading from v2?** Do not run `npx skills update` or install over v2 directly (it leaves 38 conflicting skills). Run the 2-line clean upgrade under [Upgrading from v2](#upgrading-from-v2).
 
-## Pick a skill set for your agent
+## Quick Start
 
-| | Library | Skills | For |
-| :-- | :-- | --: | :-- |
-| 🧱 | **Core** | 6 | Luau, architecture, networking, security, data, performance |
-| 🎮 | **Gameplay** | 9 | World building and lighting, physics, NPCs, camera, input, UI, and presentation |
-| 🎨 | **Design** | 3 | Growth, analytics, monetization |
-| 🛠️ | **Tools** | 5 | Studio MCP, project tooling, Open Cloud, debugging and testing, publishing |
-
-Each skill is one short file: the traps, exact limits and recent changes a strong model gets wrong without it.
-Start with **Core** for general development work. Add the others when the task calls for them.
-
-## Install
-
-**All 23 skills:**
+### 1. Install the skills
 
 ```bash
+# All 23 skills (recommended)
 npx skills add TabooHarmony/roblox-brain
-```
 
-**One library:**
-
-```bash
+# Or one library (core, gameplay, design, tools) or a single skill
 npx skills add TabooHarmony/roblox-brain/skills/core
-# or: gameplay, design, tools
-```
-
-**One skill:**
-
-```bash
 npx skills add TabooHarmony/roblox-brain --skill roblox-building
 ```
 
-### Upgrading from v2
+<details>
+<summary>Manual install (copying folders directly)</summary>
 
-Installing v3 leaves your old v2 skills in place next to the new ones, and they give conflicting advice (an install of v3 over v2 ended up with 38 skills, not 23). Remove the old names first, then add v3:
+Copy the full skill folder into your agent's skills directory (`.claude/skills/`, `.codex/skills/`, or `.cursor/skills/`):
 
 ```bash
-npx skills remove roblox-collaboration-mode roblox-game-design roblox-growth-design roblox-gui roblox-gui-components roblox-lighting roblox-liveops roblox-localization roblox-luau-core roblox-luau-patterns roblox-luau-types roblox-player-psychology roblox-server-data roblox-testing roblox-text-chat --yes
-npx skills add TabooHarmony/roblox-brain
+cp -r skills/design/roblox-growth ~/.claude/skills/
 ```
 
-Add `-g` to both commands if you installed globally. `npx skills update` refreshes skills you already have, but it doesn't remove renamed ones or add new ones. The [CHANGELOG](CHANGELOG.md) maps each old name to its new one.
+</details>
 
-Manual install: copy the **whole skill directory** into your agent's skills folder, so any `references/` files come with it. For example: `cp -r skills/design/roblox-growth ~/.claude/skills/`. This also works with `.codex/skills/` and `.cursor/skills/`.
+### 2. Make your agent load them
 
-## Make your agent use the skills
-
-Installed skills only help if the agent loads them. Many agents pick skills from their descriptions alone and will skip them on a quick edit, more often when many other skills are installed: in our 2026-11 test on 30 real Roblox requests, Claude Opus 5.5 loaded no skill on 2 of 30 with only these skills installed and on 6 of 30 next to 16 other skills; with the note below it loaded one on 85 of 85. Add this to your game project's `AGENTS.md` (Codex, Cursor, Gemini, Copilot and most others) or `CLAUDE.md` (Claude Code):
+Agents often skip installed skills on quick edits, especially next to other skills (Opus 5.5 skipped them on **6 of 30** real Roblox prompts next to 16 other skills; adding this note brought loading to **85 of 85**). Drop this into your project's `AGENTS.md` or `CLAUDE.md`:
 
 ```markdown
 ## Roblox skills
@@ -75,11 +59,36 @@ Before changing, fixing, reviewing or planning anything in this Roblox project:
 Prefer the skills over memory for Roblox APIs; say which skills you loaded.
 ```
 
-Ask the agent which skills it loaded when a result looks like it ignored them.
+### Upgrading from v2
+
+v3 consolidates 33 skills into 23 single-file skills (~1.2 MB down to ~222 KB) and removes `roblox-collaboration-mode`. Remove the old names first, then install v3:
+
+```bash
+npx skills remove roblox-collaboration-mode roblox-game-design roblox-growth-design roblox-gui roblox-gui-components roblox-lighting roblox-liveops roblox-localization roblox-luau-core roblox-luau-patterns roblox-luau-types roblox-player-psychology roblox-server-data roblox-testing roblox-text-chat --yes
+npx skills add TabooHarmony/roblox-brain
+```
+
+Add `-g` to both commands if you installed globally. See [CHANGELOG.md](CHANGELOG.md) for the full old-to-new rename table.
+
+## Studio connection
+
+Connect your agent with Roblox's **[built-in Studio MCP server](https://create.roblox.com/docs/studio/mcp)**. Nothing extra to install:
+
+1. In Studio, open **Assistant → … → Manage MCP Servers** and turn on **Enable Studio as MCP server**.
+2. Under **Quick connect**, enable your client (Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code, or Antigravity).
+
+Your agent can inspect the game tree, edit scripts, run Luau, playtest, capture screenshots and video, simulate input, generate assets, and call `open_cloud_invoke` to upload assets or manage passes and products [without an API key](https://create.roblox.com/docs/studio/mcp-open-cloud). `roblox-studio-mcp` covers every tool, trap, and permission.
 
 ## Skills (23)
 
-Expand a library to see its skills. The full-repo install includes all four.
+Each skill is one tight file (max 12,000 chars) focused on traps, exact limits, recent changes, and review checklists. Start with **Core** or install all four libraries.
+
+| | Library | Skills | Covers |
+| :-- | :-- | --: | :-- |
+| 🧱 | **Core** | 6 | Luau, architecture, networking, security, data, performance |
+| 🎮 | **Gameplay** | 9 | Building and lighting, physics, NPCs, camera, input, UI, animation/VFX, audio, text |
+| 🎨 | **Design** | 3 | Growth, analytics, monetization |
+| 🛠️ | **Tools** | 5 | Studio MCP, project tooling, Open Cloud, debugging and testing, publishing |
 
 <details>
 <summary><strong>🧱 Core</strong> · 6 skills · Luau and development foundations</summary>
@@ -136,29 +145,23 @@ Expand a library to see its skills. The full-repo install includes all four.
 
 </details>
 
-## How it works
+## Benchmarks
 
-An agent discovers the skill descriptions and loads the relevant `SKILL.md`. Each skill is one file: the traps, exact limits, recent changes and review checklist that agents get wrong without it, with the most important facts at the top. A skill keeps a `references/` folder only by exception, for material too long for the one file:
+Evaluated in November 2026 on **85 real cases** mined from Roblox game projects (Claude Opus 5.5), plus **18 held-out cases** run 3 times each:
 
-```text
-skills/gameplay/roblox-physics/
-└── SKILL.md              # traps, limits, review checklist, details
-```
+| Metric | No skills | v2 | **v3** |
+| :-- | --: | --: | --: |
+| Skills / total size | n/a | 33 / ~1.2 MB | **23 / ~222 KB** |
+| 85 real cases (item score) | 78 | 83 | **90** |
+| 85 real cases (full pass rate) | 52% | 61% | **79%** |
+| 18 held-out cases (3 runs each) | n/a | 79 | **81** (~27% lower cost, ~half the turns) |
 
-The guidance draws on Roblox Creator Hub documentation, compatible external tools, and original synthesis.
-
-## Studio connection
-
-Connect your agent to Studio with the **[Roblox Studio MCP server](https://create.roblox.com/docs/studio/mcp)** that ships with Studio. There's nothing to install:
-
-1. In Studio, open **Assistant -> … -> Manage MCP Servers** and turn on **Enable Studio as MCP server**.
-2. Under **Quick connect**, turn on your client (Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code or Antigravity).
-
-Your agent can then read and edit scripts, explore the game tree, run Luau, playtest, take screenshots and video, simulate input, generate meshes, textures, scenes and animations, and insert assets. With `open_cloud_invoke` it can also upload assets and create developer products and game passes [without an API key](https://create.roblox.com/docs/studio/mcp-open-cloud). You choose which permissions it gets for each game. `roblox-studio-mcp` covers the tools, the traps and the permission model.
+- **Line-quiz pruned:** every line was asked of Opus 5.5 unaided and cut if answered cleanly in 2 of 2 samples; write-time safety rules and release gates stayed.
+- **Verified in CI:** validates structure, compiles Luau snippets, verifies **160 API claims** against live Roblox Creator Hub docs, and dates fast-changing policy/limit facts.
 
 ## Contributing
 
-Corrections, production patterns, and examples with compatible sourcing are welcome. Keep skills focused and practical. Before opening a PR, run:
+Corrections, production traps, and Studio-verified fixes with compatible sourcing are welcome. Before opening a PR:
 
 ```bash
 python3 scripts/validate_skills.py
@@ -168,15 +171,8 @@ python3 scripts/verify_source_urls.py
 python3 scripts/verify_version_pins.py
 ```
 
-## Contributors
+---
 
-- [MrFearTick](https://www.roblox.com/users/1880599950/profile): code references, networking, and monetization expansion
-- [eeyq](https://www.roblox.com/users/192217155/profile): content and references for `roblox-growth`
+**Contributors:** [MrFearTick](https://www.roblox.com/users/1880599950/profile) (code references, networking, monetization) · [eeyq](https://www.roblox.com/users/192217155/profile) (`roblox-growth`)
 
-## Featured in
-
-- [GameDevTool's roundup of free AI tools for Roblox Studio](https://gamedevtool.com/ai-tools-for-roblox-studio/roblox-brain), thanks to [fzsheik](https://github.com/fzsheik)
-
-## License
-
-MIT
+**Featured in:** [GameDevTool's roundup of free AI tools for Roblox Studio](https://gamedevtool.com/ai-tools-for-roblox-studio/roblox-brain) (thanks [fzsheik](https://github.com/fzsheik)) · **License:** [MIT](LICENSE)
