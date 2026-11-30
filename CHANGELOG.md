@@ -6,7 +6,7 @@ All notable changes to `roblox-brain` are documented here.
 
 v3 rewrites the library for strong models (tuned on Claude Opus 5.5). Each skill is one `SKILL.md` of at most
 12,000 characters, holding only what the model gets wrong without it: traps (symptom -> cause -> fix), exact
-limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 250 KB.
+limits, recent changes and a review checklist. 33 skills became 23, and about 1.2 MB of text became about 225 KB.
 
 Why: in the 2026-11 probe (86 real cases mined from game projects, Opus 5.5 with and without the skills), the old
 long references made answers broad and hedged, and facts left in an unread `references/full.md` were missed. On the
