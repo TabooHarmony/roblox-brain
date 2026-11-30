@@ -2,7 +2,7 @@
 
 All notable changes to `roblox-brain` are documented here.
 
-## [3.0.0] - Unreleased
+## [3.0.0] - 2026-11-30
 
 v3 rewrites the library for strong models (tuned on Claude Opus 5.5). Each skill is one `SKILL.md` of at most
 12,000 characters, holding only what the model gets wrong without it: traps (symptom -> cause -> fix), exact

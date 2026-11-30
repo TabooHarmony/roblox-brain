@@ -14,6 +14,9 @@
 
 </div>
 
+> [!IMPORTANT]
+> **v3.0 is a ground-up rewrite** — 33 skills became 23 single-file skills (~1.2 MB → ~222 KB), tested on 85 real Roblox cases (61% → 79% full-pass rate, ~27% lower cost, ~half the turns on held-out cases). Covers the Dec 2, 2026 Game Pass Free Trials trap, built-in Studio MCP, and removes `roblox-collaboration-mode`. **Already on v2?** `npx skills update` will not cleanly migrate you — follow [Upgrading from v2](#upgrading-from-v2) first.
+
 ## Pick a skill set for your agent
 
 | | Library | Skills | For |
@@ -47,7 +50,9 @@ npx skills add TabooHarmony/roblox-brain/skills/core
 npx skills add TabooHarmony/roblox-brain --skill roblox-building
 ```
 
-**Upgrading from v2:** installing v3 leaves your old v2 skills in place next to the new ones, and they give conflicting advice (an install of v3 over v2 ended up with 38 skills, not 23). Remove the old names first, then add v3:
+### Upgrading from v2
+
+Installing v3 leaves your old v2 skills in place next to the new ones, and they give conflicting advice (an install of v3 over v2 ended up with 38 skills, not 23). Remove the old names first, then add v3:
 
 ```bash
 npx skills remove roblox-collaboration-mode roblox-game-design roblox-growth-design roblox-gui roblox-gui-components roblox-lighting roblox-liveops roblox-localization roblox-luau-core roblox-luau-patterns roblox-luau-types roblox-player-psychology roblox-server-data roblox-testing roblox-text-chat --yes
