@@ -75,7 +75,7 @@ Per minute unless noted. Read live headroom with `GetRequestBudgetForRequestType
 | Change | Use now |
 |---|---|
 | `InvalidJson` on nesting depth > 400 <!-- temporal: 2026-11 --> | flatten recursive trees before saving |
-| `Player.User` (`Id`, `DomainType`, `DomainId`) <!-- temporal: 2026-09 --> | standard identity in new code; `UserId` still valid and account-wide. `User.Id` is scoped per experience: never mix the two in one key scheme |
+| `Player.User` (`Id`, `DomainType`, `DomainId`) <!-- temporal: 2026-09 --> | standard identity in new code; `Player.User.Id` equals `Player.UserId` (both return the effective ID: global for pre-rollout users, per-experience for post-rollout). Use `User:ToString()`/`fromString()` across domains |
 | `game.ServerRestartScheduled(restartTime, source, attributes)` | earliest restart time: flush saves and stop new rounds before shutdown |
 | PlayerList Friends/Global boards (beta) <!-- temporal: 2026-11 --> | read one OrderedDataStore registered in Creator Hub, one per experience; your server writes the scores |
 | `Player:GetFriendsWhoPlayedAsync()` <!-- temporal: 2026-11 --> | custom friend boards: fetch only friends who played this experience (user IDs), not the whole friends list, to stay inside DataStore budgets |
