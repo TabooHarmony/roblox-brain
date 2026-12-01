@@ -479,37 +479,35 @@ def main(argv: list[str] | None = None) -> int:
         stale_threshold = 30
         aged: list[tuple[str, str, int]] = []
         unknown_date: set[str] = set()
+        hash_mismatch_set: set[str] = set()
+        snapshot_dates_set: set[str] = set()
         for category, name in sorted(served_from_mirror):
-            age = snapshot_age_days(category, name)
-            if age is None:
-                unknown_date.add(f"{category}/{name}.yaml")
-            elif age > stale_threshold:
+            rel = f"{category}/{name}.yaml"
+            metadata = read_snapshot_metadata(category, name)
+            recorded = str(metadata.get("content_sha256") or "") if metadata else ""
+            if not metadata or not recorded:
+                unknown_date.add(rel)
+                continue
+            mirror_path = MIRROR_DIR / category / f"{name}.yaml"
+            if not mirror_path.is_file():
+                hash_mismatch_set.add(rel)
+                continue
+            actual = hashlib.sha256(mirror_path.read_bytes()).hexdigest()
+            if actual != recorded:
+                hash_mismatch_set.add(rel)
+                continue
+            try:
+                retrieved_raw = str(metadata.get("retrieved_at"))
+                retrieved = datetime.strptime(retrieved_raw, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            except ValueError:
+                unknown_date.add(rel)
+                continue
+            snapshot_dates_set.add(retrieved_raw)
+            age = max((datetime.now(timezone.utc) - retrieved).days, 0)
+            if age > stale_threshold:
                 aged.append((category, name, age))
-        snapshot_dates = sorted({
-            str(metadata.get("retrieved_at"))
-            for category, name in served_from_mirror
-            for metadata in [read_snapshot_metadata(category, name)]
-            # R10: only trust a sidecar date when its recorded content hash
-            # matches the actual cached bytes; a mismatched sidecar is a
-            # corrupt/mismatched identity and must not date the snapshot.
-            if metadata
-            and str(metadata.get("content_sha256") or "")
-            and (MIRROR_DIR / category / f"{name}.yaml").is_file()
-            and hashlib.sha256((MIRROR_DIR / category / f"{name}.yaml").read_bytes()).hexdigest()
-            == str(metadata.get("content_sha256"))
-        })
-        hash_mismatch = sorted({
-            f"{category}/{name}.yaml"
-            for category, name in served_from_mirror
-            for metadata in [read_snapshot_metadata(category, name)]
-            if metadata
-            and str(metadata.get("content_sha256") or "")
-            and (
-                not (MIRROR_DIR / category / f"{name}.yaml").is_file()
-                or hashlib.sha256((MIRROR_DIR / category / f"{name}.yaml").read_bytes()).hexdigest()
-                != str(metadata.get("content_sha256"))
-            )
-        })
+        snapshot_dates = sorted(snapshot_dates_set)
+        hash_mismatch = sorted(hash_mismatch_set)
         if snapshot_dates:
             dates = ", ".join(snapshot_dates)
             print(f"Snapshot: checked against local mirror retrieved {dates} (not live docs)")
