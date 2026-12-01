@@ -63,7 +63,8 @@ def parse_frontmatter(content: str) -> dict:
 def extract_description(content: str) -> str:
     """Get the description string from frontmatter, handling multi-line form."""
     fm = parse_frontmatter(content)
-    return str(fm.get("description", ""))
+    value = fm.get("description")
+    return "" if value is None else str(value)
 
 
 BACKTICK_FENCE_RE = re.compile(r"^ *(?P<fence>`{3,})(?P<info>[^`]*)$")
@@ -155,7 +156,8 @@ def validate_luau_syntax(
                 )
                 compiled += 1
                 if result.returncode:
-                    detail = (result.stderr or result.stdout).strip().splitlines()[0]
+                    output_lines = (result.stderr or result.stdout).strip().splitlines()
+                    detail = output_lines[0] if output_lines else f"exit code {result.returncode}"
                     try:
                         label = document.relative_to(REPO_ROOT)
                     except ValueError:
@@ -169,7 +171,8 @@ def validate_luau_syntax(
             )
             compiled += 1
             if result.returncode:
-                detail = (result.stderr or result.stdout).strip().splitlines()[0]
+                output_lines = (result.stderr or result.stdout).strip().splitlines()
+                detail = output_lines[0] if output_lines else f"exit code {result.returncode}"
                 try:
                     label = source.relative_to(REPO_ROOT)
                 except ValueError:
@@ -243,10 +246,14 @@ def validate_skill(skill_dir: str) -> list[str]:
                 errors.append(
                     f"{skill_name}: when_to_use is {len(when_to_use)} chars (max {MAX_WHEN_TO_USE_CHARS})"
                 )
-            line = next(
-                (l for l in content.splitlines() if l.startswith("when_to_use:")), ""
-            )
-            counted -= len(line) + 1
+            fm_match = re.match(r"^---\r?\n(.+?\r?\n)---(?:\r?\n|$)", content, re.DOTALL)
+            if fm_match:
+                wtu_match = re.search(
+                    r"(?m)^when_to_use:[^\r\n]*(?:\r?\n(?:[ \t]*\r?\n)*[ \t]+[^\r\n]*)*\r?\n",
+                    fm_match.group(1),
+                )
+                if wtu_match:
+                    counted -= len(wtu_match.group(0))
 
     if counted > MAX_SKILL_CHARS:
         errors.append(
