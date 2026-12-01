@@ -423,17 +423,23 @@ def main(argv: list[str] | None = None) -> int:
     # never triggers a network refresh; refreshing stays opt-in via
     # mirror_creator_docs.py --refresh.
     served_from_mirror: set[tuple[str, str]] = set()
+    mirror_cache: dict[tuple[str, str], dict[str, Any]] = {}
     original_fetch_doc = fetch_doc
 
     def tracking_fetch_doc(category: str, name: str) -> dict[str, Any]:
+        key = (category, name)
+        if key in mirror_cache:
+            served_from_mirror.add(key)
+            return mirror_cache[key]
         mirror_path = MIRROR_DIR / category / f"{name}.yaml"
         if mirror_path.is_file():
-            served_from_mirror.add((category, name))
+            served_from_mirror.add(key)
             # Serve the snapshot directly: reading the mirror must never
             # trigger a network fetch, even when fetch_doc has been stubbed.
             data = yaml.safe_load(mirror_path.read_text(encoding="utf-8"))
             if not isinstance(data, dict):
                 raise RuntimeError(f"{mirror_path} did not parse as a YAML mapping")
+            mirror_cache[key] = data
             return data
         return original_fetch_doc(category, name)
 
