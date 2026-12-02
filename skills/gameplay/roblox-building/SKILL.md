@@ -22,9 +22,9 @@ sources:
 
 # Roblox Building and Lighting
 
-## When to Load
+## Scope
 
-Building, fixing or reviewing world geometry, maps, props, generated or store assets, terrain, lighting, atmosphere or post-processing. Draw calls, triangle and memory budgets: `roblox-performance`; constraints, assemblies, rig joints in motion: `roblox-physics`; the full Studio MCP tool list and session rules: `roblox-studio-mcp`.
+World geometry, maps, props, generated or store assets, terrain, lighting, atmosphere or post-processing. Draw calls, triangle and memory budgets: `roblox-performance`; constraints, assemblies, rig joints in motion: `roblox-physics`; the full Studio MCP tool list and session rules: `roblox-studio-mcp`.
 
 "Field case" = measured in one of the owner's projects; verify on your content.
 

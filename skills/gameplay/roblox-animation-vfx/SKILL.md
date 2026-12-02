@@ -22,7 +22,7 @@ sources:
 
 # Roblox Animation and VFX
 
-## When to Load
+## Scope
 
 Animator playback, Animation Graphs, particles, beams, trails, `Highlight` and effect cleanup. Joints, `AnimationConstraint`, IK and ragdolls: `roblox-physics` (§1); effect budgets and quality tiers: `roblox-performance`; lighting and post effects: `roblox-building`.
 

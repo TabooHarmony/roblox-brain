@@ -10,7 +10,8 @@ Checks:
 - Description under 150 chars
 - Frontmatter has name, description, last_reviewed, sources
 - sources field is not empty (use [original] for synthesis)
-- '## When to Load' section exists
+- '## Scope' section exists (what the skill covers and where related topics live;
+  hosts pick skills from description + when_to_use, never from the body)
 - No '## Overview' or '## 1. Overview' in SKILL.md
 - No '## Full Reference' in SKILL.md
 - No unbalanced or nested fenced code blocks
@@ -290,9 +291,15 @@ def validate_skill(skill_dir: str) -> list[str]:
             f"{skill_name}: description is {len(desc)} chars (max {MAX_DESC_CHARS})"
         )
 
-    # '## When to Load' section
-    if "## When to Load" not in content:
-        errors.append(f"{skill_name}: missing '## When to Load' section")
+    # '## Scope' section. Hosts choose skills from description + when_to_use
+    # only, so trigger phrasing belongs there, not in the body.
+    if re.search(r"^## When to Load\s*$", content, re.MULTILINE):
+        errors.append(
+            f"{skill_name}: rename '## When to Load' to '## Scope' "
+            "(trigger phrases go in description/when_to_use)"
+        )
+    elif not re.search(r"^## Scope\s*$", content, re.MULTILINE):
+        errors.append(f"{skill_name}: missing '## Scope' section")
 
     # Full Reference should NOT be in SKILL.md
     if re.search(r"^## Full Reference\s*$", content, re.MULTILINE):
@@ -305,7 +312,7 @@ def validate_skill(skill_dir: str) -> list[str]:
         r"^##\s+(?:1\.\s+)?Overview\s*$", content, re.MULTILINE | re.IGNORECASE
     ):
         errors.append(
-            f"{skill_name}: '## Overview' found in SKILL.md (remove it, start with When to Load then Traps)"
+            f"{skill_name}: '## Overview' found in SKILL.md (remove it, start with Scope then Traps)"
         )
 
     # No ```lua code blocks (must use ```luau)

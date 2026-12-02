@@ -26,7 +26,7 @@ sources:
 
 # Roblox Architecture
 
-## When to Load
+## Scope
 
 Engine facts that decide where code runs, when it starts, what a `require` shares, and how places and servers connect. Remotes and replication payloads: `roblox-networking`; Parallel Luau cost and `SharedTable`: `roblox-performance`; teleport behavior in Studio tests: `roblox-debugging`; saving across a teleport: `roblox-data`.
 

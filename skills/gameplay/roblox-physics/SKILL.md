@@ -15,9 +15,9 @@ sources:
 
 # Roblox Physics
 
-## When to Load
+## Scope
 
-Fixing or reviewing ragdolls, corpses, knockback, ownership, hit queries or physics cost. Server Authority: `roblox-networking`.
+Ragdolls, corpses, knockback, network ownership, hit queries and physics cost. Server Authority: `roblox-networking`.
 
 "Field-measured" = measured in one of the owner's projects; verify on your content.
 

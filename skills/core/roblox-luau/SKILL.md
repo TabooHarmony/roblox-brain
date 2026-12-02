@@ -27,7 +27,7 @@ sources:
 
 # Roblox Luau
 
-## When to Load
+## Scope
 
 Luau where scheduling, cleanup, metatables, buffers or the type checker can bite. Run contexts, load order and `require` scope: `roblox-architecture`; hot paths: `roblox-performance`; luau-lsp/Selene/StyLua: `roblox-tooling`; bug hunts: `roblox-debugging`.
 

@@ -28,7 +28,7 @@ sources:
 
 # Roblox Monetization
 
-## When to Load
+## Scope
 
 Purchases, receipts, prices, paid random items, purchase policy, platform payouts, and rewards for social actions (like, favourite, group). Durable idempotent grants: `roblox-data` §3/§4. Creating products and passes from an agent: `open_cloud_invoke` (`roblox-studio-mcp` §2). Spoofed purchase remotes: `roblox-security`.
 

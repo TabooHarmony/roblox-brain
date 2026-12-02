@@ -38,9 +38,9 @@ sources:
 
 # Skill Title
 
-## When to Load
+## Scope
 
-1-2 sentences on when an agent should load this skill. Include cross-refs to related skills in backticks.
+1-2 sentences on what the skill covers and where neighbouring topics live (cross-refs in backticks), plus any evidence legend ("Field case" = ...). Hosts never read the body when choosing a skill: trigger phrases go in `description` and `when_to_use`.
 
 ## Traps
 
@@ -59,7 +59,7 @@ Symptom -> what to check -> fix (may be merged into Traps when every trap is sym
 Numbered sections for the evidence and short snippets the top sections point to (`roblox-physics` §2). Code examples in ```luau blocks, only when the trap is the code.
 ```
 
-**Required sections**: `## When to Load`
+**Required sections**: `## Scope`
 **Banned sections**: `## Overview`, `## 1. Overview`, `## Full Reference`
 
 ## Adding a New Skill
@@ -77,7 +77,7 @@ Run `python3 scripts/validate_skills.py` before committing. Checks:
 - Description under 150 chars
 - Required frontmatter: name, description, last_reviewed, sources
 - sources field is not empty (use `[original]` for synthesis)
-- `## When to Load` section present
+- `## Scope` section present (an old `## When to Load` heading fails with a rename hint)
 - No `## Overview` or `## 1. Overview` in SKILL.md
 - No `## Full Reference` in SKILL.md
 - No ```lua code blocks (use ```luau)
@@ -134,6 +134,6 @@ CI runs on all branches (`.github/workflows/ci.yml`).
 - Don't commit without running `python3 scripts/validate_skills.py`
 - Don't leave `sources: []`: use `[original]` for synthesis
 - Don't use ```lua; use ```luau
-- Don't add `## Overview` sections; start with `## When to Load`, then `## Traps`
+- Don't add `## Overview` sections; start with `## Scope`, then `## Traps`
 - Don't split a skill into SKILL.md + a reference file; keep it one file unless a reference file is truly needed
 - Don't use `github.com/blob/` URLs; use `raw.githubusercontent.com`

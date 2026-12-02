@@ -28,7 +28,7 @@ sources:
 
 # Roblox UI
 
-## When to Load
+## Scope
 
 Any Roblox screen, world or menu UI: placement, scaling, layering, gamepad focus, UI effects. Touch/gamepad bindings and on-screen action buttons: `roblox-input`; UI cost: `roblox-performance`; player text and translation: `roblox-text`.
 
