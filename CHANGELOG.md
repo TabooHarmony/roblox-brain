@@ -2,6 +2,25 @@
 
 All notable changes to `roblox-brain` are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- `roblox-data` was wrong about `Player.User.Id`: it said `UserId` is account-wide and `User.Id` is scoped, so the
+  two must never share a key scheme. Per the creator-docs, both return the same effective user ID (global for users
+  who joined before the scoped-ID rollout, scoped for those after), so existing keys keep working; store
+  `User:ToString()` only when another domain reads the ID (thanks to Spagles, #40).
+- Validator and CI fixes: the creator-docs mirror download is retried with the drift check, mirror snapshots are
+  dated only after their hash matches, `description: null` and multi-line `when_to_use` are counted correctly,
+  cross-reference line numbers are right, and every `references/*.md` file is checked (thanks to Spagles, #40).
+
+### Changed
+
+- The required body section `## When to Load` is now `## Scope`. Hosts pick a skill from `description` and
+  `when_to_use` only and read the body after loading it, so the section now says what it does: the skill's scope,
+  where neighbouring topics live, and the evidence legend. Trigger phrases belong in `when_to_use`. The validator
+  rejects the old heading with a rename hint (thanks to christopher-buss, #41).
+
 ## [3.0.0] - 2026-11-30
 
 v3 rewrites the library for strong models (tuned on Claude Opus 5.5). Each skill is one `SKILL.md` of at most
