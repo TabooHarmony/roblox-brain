@@ -2,7 +2,7 @@
 
 All notable changes to `roblox-brain` are documented here.
 
-## [Unreleased]
+## [3.0.1] - 2026-12-02
 
 ### Fixed
 
