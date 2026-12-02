@@ -19,7 +19,7 @@ sources:
 
 # Roblox NPC & AI
 
-## When to Load
+## Scope
 
 NPC, enemy or bot movement and upkeep: pathfinding, Humanoid walking, ownership, streaming, server cost of many NPCs. Physics ownership in depth: `roblox-physics` §3; profiling: `roblox-performance`; corpses and ragdolls: `roblox-physics` §2.
 

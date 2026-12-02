@@ -21,7 +21,7 @@ sources:
 
 # Roblox Data
 
-## When to Load
+## Scope
 
 DataStore, OrderedDataStore, MemoryStore and MessagingService work: saves, quotas, leaderboards, cross-server state. Open Cloud access from outside: `roblox-cloud`; Studio MCP access: `roblox-studio-mcp` §2; client trust: `roblox-security`; receipt idempotency: `roblox-monetization`.
 

@@ -25,9 +25,9 @@ sources:
 
 # Roblox Input
 
-## When to Load
+## Scope
 
-Handling touch, gamepad, keyboard/mouse or TV-remote input: binds, on-screen action buttons, cancel paths, button hints. Layout, safe areas, touch-button placement from `TouchGui` and gamepad focus graphs: `roblox-ui` (§1, §2); aim and shoulder cameras: `roblox-camera`; sending input to the server: `roblox-networking`.
+Touch, gamepad, keyboard/mouse and TV-remote input: binds, on-screen action buttons, cancel paths, button hints. Layout, safe areas, touch-button placement from `TouchGui` and gamepad focus graphs: `roblox-ui` (§1, §2); aim and shoulder cameras: `roblox-camera`; sending input to the server: `roblox-networking`.
 
 "Field case" = seen in one of the owner's projects; verify on your content.
 

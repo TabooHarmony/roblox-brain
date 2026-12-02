@@ -24,7 +24,7 @@ sources:
 
 # Roblox Tooling
 
-## When to Load
+## Scope
 
 Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and CI. Open Cloud keys and scopes: `roblox-cloud`. Writing tests: `roblox-debugging`.
 

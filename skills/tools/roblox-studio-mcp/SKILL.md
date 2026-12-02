@@ -15,9 +15,9 @@ sources:
 
 # Roblox Studio MCP
 
-## When to Load
+## Scope
 
-Any work in Studio through the **built-in Roblox Studio MCP server**, the recommended bridge: it ships with Studio, connects in one click, and calls Open Cloud without an API key. Other bridges name tools differently: trust the live tool list. Bug-hunt method: `roblox-debugging`.
+Working in Studio through the **built-in Roblox Studio MCP server**, the recommended bridge: it ships with Studio, connects in one click, and calls Open Cloud without an API key. Other bridges name tools differently: trust the live tool list. Bug-hunt method: `roblox-debugging`.
 
 "Field-observed" = seen in the owner's projects; recheck after Studio updates. Menus, tools, scopes and limits are as of 2026-11.
 

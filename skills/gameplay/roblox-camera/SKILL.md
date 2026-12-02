@@ -21,9 +21,9 @@ sources:
 
 # Roblox Camera
 
-## When to Load
+## Scope
 
-Changing the default camera's behaviour or replacing it: occlusion, screen-to-world rays, zoom and mouse-lock settings, first person, shake and recoil, cutscenes, spectate. Input binds: `roblox-input`; screen insets and safe areas: `roblox-ui` §1.
+The default camera's behaviour and custom replacements: occlusion, screen-to-world rays, zoom and mouse-lock settings, first person, shake and recoil, cutscenes, spectate. Input binds: `roblox-input`; screen insets and safe areas: `roblox-ui` §1.
 
 "Field case" = seen in one of the owner's projects; verify on your content.
 

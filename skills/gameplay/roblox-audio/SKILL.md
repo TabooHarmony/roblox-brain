@@ -21,9 +21,9 @@ sources:
 
 # Roblox Audio
 
-## When to Load
+## Scope
 
-Playing, mixing, leveling or debugging audio with the audio API (`AudioPlayer`, `AudioEmitter`, `AudioListener`, `Wire`, `Audio*` effects) or legacy `Sound`/`SoundGroup`. Generating or picking sounds: tool skills; translated speech text: `roblox-text`.
+Audio playback, mixing, levels and debugging with the audio API (`AudioPlayer`, `AudioEmitter`, `AudioListener`, `Wire`, `Audio*` effects) or legacy `Sound`/`SoundGroup`. Generating or picking sounds: tool skills; translated speech text: `roblox-text`.
 
 "Field case" = seen in one of the owner's projects; verify on your content.
 

@@ -20,7 +20,7 @@ sources:
 
 # Roblox Networking
 
-## When to Load
+## Scope
 
 How data moves between client and server: remotes, replication, argument validation, hit and movement checks, prediction. Economy, purchases, admin and audits: `roblox-security`; ownership and Server Authority physics: `roblox-physics` §3; bandwidth measurement: `roblox-performance`.
 

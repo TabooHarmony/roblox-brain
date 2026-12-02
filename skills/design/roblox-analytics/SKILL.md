@@ -17,9 +17,9 @@ sources:
 
 # Roblox Analytics (AnalyticsService)
 
-## When to Load
+## Scope
 
-Writing or reviewing `AnalyticsService` calls and the Economy, Funnel, Journeys and Explore (custom) dashboards they feed. Reading Creator Dashboard stats, experiments and Home signals: `roblox-growth`. Purchase grants: `roblox-monetization`. The built-in Studio MCP ships `rbx-instrument-analytics` to audit and add economy, funnel and custom events (`roblox-studio-mcp`).
+`AnalyticsService` calls and the Economy, Funnel, Journeys and Explore (custom) dashboards they feed. Reading Creator Dashboard stats, experiments and Home signals: `roblox-growth`. Purchase grants: `roblox-monetization`. The built-in Studio MCP ships `rbx-instrument-analytics` to audit and add economy, funnel and custom events (`roblox-studio-mcp`).
 
 Checked against the creator-docs mirror of 2026-11-25 unless marked "field".
 

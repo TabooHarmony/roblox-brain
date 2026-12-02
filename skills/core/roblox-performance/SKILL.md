@@ -19,7 +19,7 @@ sources:
 
 # Roblox Performance
 
-## When to Load
+## Scope
 
 Frame time, memory, crashes, load time or streaming. With the Studio MCP, also load `rbx-perf-profiling` / `rbx-scene-analysis`. Physics contacts: `roblox-physics`. Cleanup and `task` traps: `roblox-luau`.
 

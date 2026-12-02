@@ -28,7 +28,7 @@ sources:
 
 # Roblox Text
 
-## When to Load
+## Scope
 
 Any text players read or write: chat, filtering, player-written text (signs, pet names, boards, feedback boxes) and translation. Validating the remote that carries text: `roblox-networking`; abuse and admin paths: `roblox-security`; fonts, `TextScaled` and overflow: `roblox-ui`; erasure webhooks: `roblox-cloud`.
 

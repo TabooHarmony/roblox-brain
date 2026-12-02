@@ -297,13 +297,32 @@ class ValidatorRegressionTests(unittest.TestCase):
             (skill_dir / "SKILL.md").write_text(
                 "---\nname: roblox-example\ndescription: example\n"
                 "last_reviewed: 2026-07-26\nsources: [original]\nkind: router\n---\n"
-                "# Example\n\n## When to Load\nNow.\n\n## Traps\nRule.\n\n"
+                "# Example\n\n## Scope\nNow.\n\n## Traps\nRule.\n\n"
                 "## Full Reference Notes\nAllowed heading.\n\n"
                 "```lua,linenos\nlocal x = 1\n```\n"
             )
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertTrue(any("found ```lua" in error for error in errors))
             self.assertFalse(any("'## Full Reference' found" in error for error in errors))
+
+    def test_scope_section_required_and_old_heading_gets_rename_hint(self):
+        # Hosts pick skills from description + when_to_use only (#41), so the
+        # body section is named for what it does: scope and related skills.
+        with tempfile.TemporaryDirectory() as tmp:
+            old = Path(tmp) / "old"
+            self._write_one_file_skill(old, "## When to Load\nNow.\n\n## Traps\nRule.\n")
+            errors = validate_skills.validate_skill(str(old))
+            self.assertTrue(any("rename '## When to Load' to '## Scope'" in e for e in errors))
+
+            missing = Path(tmp) / "missing"
+            self._write_one_file_skill(missing, "## Traps\nRule.\n")
+            errors = validate_skills.validate_skill(str(missing))
+            self.assertTrue(any("missing '## Scope' section" in e for e in errors))
+
+            ok = Path(tmp) / "ok"
+            self._write_one_file_skill(ok, "## Scope\nNow.\n\n## Traps\nRule.\n")
+            errors = validate_skills.validate_skill(str(ok))
+            self.assertFalse(any("Scope" in e for e in errors))
 
     def test_size_caps_apply_to_every_skill_and_reference_file(self):
         # A skill once sat on an exemption list and passed at roughly twice the
@@ -312,7 +331,7 @@ class ValidatorRegressionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             skill_dir = Path(tmp) / "roblox-growth"
             (skill_dir / "references").mkdir(parents=True)
-            body = "## When to Load\nNow.\n\n## Traps\n" + "x" * (validate_skills.MAX_SKILL_CHARS + 1) + "\n"
+            body = "## Scope\nNow.\n\n## Traps\n" + "x" * (validate_skills.MAX_SKILL_CHARS + 1) + "\n"
             (skill_dir / "SKILL.md").write_text(
                 "---\nname: roblox-growth\ndescription: example\n"
                 "last_reviewed: 2026-07-26\nsources: [original]\n---\n# Example\n\n" + body,
@@ -337,7 +356,7 @@ class ValidatorRegressionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             skill_dir = Path(tmp) / "roblox-example"
             # Bigger than the old 3,000 two-file cap, inside the 12,000 cap.
-            body = "## When to Load\nNow.\n\n## Traps\n" + "x" * 5000 + "\n"
+            body = "## Scope\nNow.\n\n## Traps\n" + "x" * 5000 + "\n"
             self._write_one_file_skill(skill_dir, body)
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertEqual(errors, [])
@@ -345,7 +364,7 @@ class ValidatorRegressionTests(unittest.TestCase):
     def test_skill_obeys_its_cap(self):
         with tempfile.TemporaryDirectory() as tmp:
             skill_dir = Path(tmp) / "roblox-example"
-            body = "## When to Load\nNow.\n\n## Traps\n" + "x" * validate_skills.MAX_SKILL_CHARS + "\n"
+            body = "## Scope\nNow.\n\n## Traps\n" + "x" * validate_skills.MAX_SKILL_CHARS + "\n"
             self._write_one_file_skill(skill_dir, body)
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertTrue(any(f"(max {validate_skills.MAX_SKILL_CHARS})" in error for error in errors))
@@ -356,7 +375,7 @@ class ValidatorRegressionTests(unittest.TestCase):
         # and changes nothing about SKILL.md.
         with tempfile.TemporaryDirectory() as tmp:
             skill_dir = Path(tmp) / "roblox-example"
-            body = "## When to Load\nNow.\n\n## Traps\n" + "x" * 5000 + "\n"
+            body = "## Scope\nNow.\n\n## Traps\n" + "x" * 5000 + "\n"
             self._write_one_file_skill(skill_dir, body)
             (skill_dir / "references").mkdir()
             (skill_dir / "references" / "full.md").write_text("# Full\n", encoding="utf-8")
@@ -369,7 +388,7 @@ class ValidatorRegressionTests(unittest.TestCase):
             (skill_dir / "SKILL.md").write_text(
                 "---\nname: roblox-wrong\ndescription: example\n"
                 "last_reviewed: not-a-date\nsources: []\nkind: router\n---\n"
-                "# Example\n\n## When to Load\nNow.\n\n## Traps\nRule.\n"
+                "# Example\n\n## Scope\nNow.\n\n## Traps\nRule.\n"
             )
             errors = validate_skills.validate_skill(str(skill_dir))
             self.assertTrue(any("frontmatter name must match" in error for error in errors))
@@ -379,7 +398,7 @@ class ValidatorRegressionTests(unittest.TestCase):
             (skill_dir / "SKILL.md").write_text(
                 "---\nname: roblox-example\ndescription: example\n"
                 "last_reviewed: 2026-07-26T12:00:00Z\nsources: [original]\n"
-                "kind: router\n---\n# Example\n\n## When to Load\nNow.\n\n"
+                "kind: router\n---\n# Example\n\n## Scope\nNow.\n\n"
                 "## Traps\nRule.\n"
             )
             errors = validate_skills.validate_skill(str(skill_dir))
@@ -388,7 +407,7 @@ class ValidatorRegressionTests(unittest.TestCase):
             (skill_dir / "SKILL.md").write_text(
                 "---\nname: roblox-example\ndescription: ''\n"
                 "last_reviewed: 2099-01-01\nsources: [original]\n"
-                "kind: router\n---\n# Example\n\n## When to Load\nNow.\n\n"
+                "kind: router\n---\n# Example\n\n## Scope\nNow.\n\n"
                 "## Traps\nRule.\n"
             )
             errors = validate_skills.validate_skill(str(skill_dir))

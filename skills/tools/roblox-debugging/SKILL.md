@@ -31,9 +31,9 @@ sources:
 
 # Roblox Debugging and Testing
 
-## When to Load
+## Scope
 
-Any bug hunt or test work: errors, wrong behavior, "works in Studio, broken live", flaky or lying tests, CI test runs. The Studio MCP playtest loop, console reads, captures and `subagent` unit_test mode: `roblox-studio-mcp`. Frame time and memory: `roblox-performance`. "Is the fix live?": `roblox-publish-checklist`. CI wiring and runner exit codes: `roblox-tooling` §4.
+Bug hunts and test work: errors, wrong behavior, "works in Studio, broken live", flaky or lying tests, CI test runs. The Studio MCP playtest loop, console reads, captures and `subagent` unit_test mode: `roblox-studio-mcp`. Frame time and memory: `roblox-performance`. "Is the fix live?": `roblox-publish-checklist`. CI wiring and runner exit codes: `roblox-tooling` §4.
 
 "Field-observed" = seen in the owner's projects.
 
