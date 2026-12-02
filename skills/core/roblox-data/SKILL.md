@@ -2,7 +2,7 @@
 name: roblox-data
 description: "Use when writing, fixing or reviewing Roblox persistence: DataStores, saves, leaderboards, MemoryStore, MessagingService, quotas."
 when_to_use: "Also when data is lost, rolled back, duplicated or not saving, request was added to queue, throttled, leaderboard stale, cross-server message missed, Studio wrote live data, session locks, adding a save field, RTBF deletion."
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-02
 sources:
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/cloud-services/data-stores/error-codes-and-limits.md
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/cloud-services/data-stores/versioning-listing-and-caching.md
@@ -12,6 +12,7 @@ sources:
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/GlobalDataStore.yaml
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/DataModel.yaml
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/Player.yaml
+  - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/players/users.md
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/cloud-services/memory-stores/index.md
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/MemoryStoreSortedMap.yaml
   - https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/MessagingService.yaml
@@ -75,7 +76,7 @@ Per minute unless noted. Read live headroom with `GetRequestBudgetForRequestType
 | Change | Use now |
 |---|---|
 | `InvalidJson` on nesting depth > 400 <!-- temporal: 2026-11 --> | flatten recursive trees before saving |
-| `Player.User` (`Id`, `DomainType`, `DomainId`) <!-- temporal: 2026-09 --> | standard identity in new code; `Player.User.Id` equals `Player.UserId` (both return the effective ID: global for pre-rollout users, per-experience for post-rollout). Use `User:ToString()`/`fromString()` across domains |
+| `Player.User` (`Id`, `DomainType`, `DomainId`) <!-- temporal: 2026-09 --> | standard identity in new code; `Player.User.Id` equals `Player.UserId` (both return the effective ID: global for pre-rollout users, per-experience for post-rollout). Use `User:ToString()`/`fromString()` across domains. Scoped IDs not broadly rolled out yet <!-- temporal: 2026-11 --> |
 | `game.ServerRestartScheduled(restartTime, source, attributes)` | earliest restart time: flush saves and stop new rounds before shutdown |
 | PlayerList Friends/Global boards (beta) <!-- temporal: 2026-11 --> | read one OrderedDataStore registered in Creator Hub, one per experience; your server writes the scores |
 | `Player:GetFriendsWhoPlayedAsync()` <!-- temporal: 2026-11 --> | custom friend boards: fetch only friends who played this experience (user IDs), not the whole friends list, to stay inside DataStore budgets |
