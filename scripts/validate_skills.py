@@ -63,7 +63,8 @@ def parse_frontmatter(content: str) -> dict:
 def extract_description(content: str) -> str:
     """Get the description string from frontmatter, handling multi-line form."""
     fm = parse_frontmatter(content)
-    return str(fm.get("description", ""))
+    value = fm.get("description")
+    return "" if value is None else str(value)
 
 
 BACKTICK_FENCE_RE = re.compile(r"^ *(?P<fence>`{3,})(?P<info>[^`]*)$")
@@ -155,7 +156,8 @@ def validate_luau_syntax(
                 )
                 compiled += 1
                 if result.returncode:
-                    detail = (result.stderr or result.stdout).strip().splitlines()[0]
+                    output_lines = (result.stderr or result.stdout).strip().splitlines()
+                    detail = output_lines[0] if output_lines else f"exit code {result.returncode}"
                     try:
                         label = document.relative_to(REPO_ROOT)
                     except ValueError:
@@ -169,7 +171,8 @@ def validate_luau_syntax(
             )
             compiled += 1
             if result.returncode:
-                detail = (result.stderr or result.stdout).strip().splitlines()[0]
+                output_lines = (result.stderr or result.stdout).strip().splitlines()
+                detail = output_lines[0] if output_lines else f"exit code {result.returncode}"
                 try:
                     label = source.relative_to(REPO_ROOT)
                 except ValueError:
@@ -243,10 +246,14 @@ def validate_skill(skill_dir: str) -> list[str]:
                 errors.append(
                     f"{skill_name}: when_to_use is {len(when_to_use)} chars (max {MAX_WHEN_TO_USE_CHARS})"
                 )
-            line = next(
-                (l for l in content.splitlines() if l.startswith("when_to_use:")), ""
-            )
-            counted -= len(line) + 1
+            fm_match = re.match(r"^---\r?\n(.+?\r?\n)---(?:\r?\n|$)", content, re.DOTALL)
+            if fm_match:
+                wtu_match = re.search(
+                    r"(?m)^when_to_use:[^\r\n]*(?:\r?\n(?:[ \t]*\r?\n)*[ \t]+[^\r\n]*)*\r?\n",
+                    fm_match.group(1),
+                )
+                if wtu_match:
+                    counted -= len(wtu_match.group(0))
 
     if counted > MAX_SKILL_CHARS:
         errors.append(
@@ -394,25 +401,26 @@ def validate_cross_references(all_skill_names: set[str]) -> list[str]:
     ref_pattern = re.compile(r"`(roblox-[a-z0-9]+(?:-[a-z0-9]+)*)`")
     for directory in skill_directories():
         entry = directory.name
-        for filepath in [
-            str(directory / "SKILL.md"),
-            str(directory / "references" / "full.md"),
-        ]:
-            if not os.path.exists(filepath):
+        ref_dir = directory / "references"
+        filepaths = [directory / "SKILL.md"]
+        if ref_dir.is_dir():
+            filepaths.extend(sorted(ref_dir.glob("*.md")))
+        for filepath in filepaths:
+            if not filepath.is_file():
                 continue
-            with open(filepath, encoding="utf-8") as f:
-                content = f.read()
+            content = filepath.read_text(encoding="utf-8")
             # Only scan body, not frontmatter — frontmatter has
             # `sources:` URLs we don't want to flag.
-            fm_match = re.match(r"^---\n.+?\n---\n?", content, re.DOTALL)
-            body = content[fm_match.end():] if fm_match else content
+            fm_match = re.match(r"^---\r?\n.+?\r?\n---(?:\r?\n|$)", content, re.DOTALL)
+            body_offset = fm_match.end() if fm_match else 0
+            body = content[body_offset:]
             for match in ref_pattern.finditer(body):
                 ref_name = match.group(1)
                 if ref_name not in all_skill_names:
-                    line_num = body[: match.start()].count("\n") + 1
+                    line_num = content[: body_offset + match.start()].count("\n") + 1
                     errors.append(
                         f"{entry}: references non-existent skill '{ref_name}' "
-                        f"at {os.path.basename(filepath)}:{line_num}"
+                        f"at {filepath.name}:{line_num}"
                     )
     return errors
 
@@ -452,7 +460,8 @@ def _local_reference_matches(filepath: Path, content: str):
             is_local_doc = (
                 reference.startswith("references/")
                 or reference.startswith("../")
-                or (reference.startswith("./") and "/../" in reference)
+                or "/../" in reference
+                or reference.endswith("/..")
             )
             if not is_local_doc or reference in seen:
                 continue
@@ -473,10 +482,10 @@ def validate_local_references() -> list[str]:
     inside their skill directory."""
     errors = []
     for skill_dir in skill_directories():
+        references_dir = skill_dir / "references"
         documents = [skill_dir / "SKILL.md"]
-        full_reference = skill_dir / "references" / "full.md"
-        if full_reference.exists():
-            documents.append(full_reference)
+        if references_dir.is_dir():
+            documents.extend(sorted(references_dir.glob("*.md")))
         for filepath in documents:
             if not filepath.is_file():
                 continue
@@ -507,14 +516,17 @@ def validate_reference_resources() -> list[str]:
         references_dir = skill_dir / "references"
         if not references_dir.is_dir():
             continue
-        documents = [skill_dir / "SKILL.md", references_dir / "full.md"]
-        searchable = "\n".join(
-            path.read_text(encoding="utf-8") for path in documents if path.is_file()
-        )
+        documents = [skill_dir / "SKILL.md", *sorted(references_dir.glob("*.md"))]
+        doc_texts = [
+            (path, path.read_text(encoding="utf-8"))
+            for path in documents
+            if path.is_file()
+        ]
         for resource in sorted(references_dir.rglob("*")):
-            if not resource.is_file() or resource.name == "full.md":
+            if not resource.is_file():
                 continue
             relative = resource.relative_to(skill_dir).as_posix()
+            searchable = "\n".join(text for path, text in doc_texts if path != resource)
             if relative not in searchable:
                 errors.append(
                     f"{skill_dir.name}: unlinked reference resource '{relative}'"
