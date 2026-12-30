@@ -51,7 +51,7 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 |---|---|
 | Edits not in Studio | Which server/port is connected, which checkout it serves, restarted after project edits? |
 | Package won't resolve | Realm of each dependency, the constraint pair named in the error, lockfile diff |
-| Open Cloud publish breaks materials | `MaterialVariant` TexturePack ids (§5) |
+| Open Cloud publish breaks materials | `MaterialVariant` image slots: `ColorMap`, `MetalnessMap`, `NormalMap`, `RoughnessMap` (§5) |
 
 ## 1. Rojo and Studio sync
 
@@ -83,7 +83,7 @@ Rojo and Studio sync, asset uploads, packages, tool pins, lint/format, Lune and 
 ## 5. Field-observed failure modes
 
 - **Edit-mode `require` cache:** an edit-time builder keeps old code after a module edit. Require a clone; luau-lsp rejects `require(x:Clone())`, so cast: `(require :: any)(m:Clone())`.
-- **`MaterialVariant` on Open Cloud publishes:** a Rojo-built place published through Open Cloud needed each variant's TexturePack asset set explicitly, or clients logged "Failed to load MaterialService.<Name>". ColorMaps load only from uploaded asset ids.
+- **`MaterialVariant` image assets on Open Cloud publishes:** a Rojo-built place published through Open Cloud logged "Failed to load MaterialService.<Name>" when a variant's image assets were not set. There is no `MaterialVariant.TexturePack` property; inspect the actual texture slots (`ColorMap`, `MetalnessMap`, `NormalMap`, `RoughnessMap`, plus the `*Content` variants) and use uploaded asset IDs for color maps.
 - **`Content` properties (2026-11):** new `*Content` properties sit beside legacy asset properties; `Content.Object` values don't replicate yet. A Rojo + Lune deploy broke until Lune was updated: check serializer support first ([thread](https://devforum.roblox.com/t/changes-to-asset-properties-content-property-serialization-switch/4975546)). <!-- temporal: 2026-11 -->
 - **Lune 0.10.x:** `CFrame.lookAt(at, target)` faced away (build with `CFrame.fromMatrix(at, look:Cross(up).Unit, up)` and compare with Studio); a UTF-8 BOM (PowerShell `Set-Content`) broke file reads; `BasePart.Position` missing (use `CFrame.Position`); `Image` reads as `ImageContent`.
 - **Release isolation:** keep next-release work in a worktree whose sync is disconnected from the candidate place, and inspect Studio before publishing; a clean commit doesn't prove the installed payload. Release gates: `roblox-publish-checklist`.

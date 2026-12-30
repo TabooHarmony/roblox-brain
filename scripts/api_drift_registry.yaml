@@ -1590,3 +1590,71 @@ entries:
     class: CollectionService
     member: CreateCollection
   verified: 2026-11-29
+- id: datastore-onupdate-deprecated
+  claim: GlobalDataStore:OnUpdate is a deprecated method, not OnUpdateAsync
+  files:
+  - path: skills/core/roblox-data/SKILL.md
+  teaching_needles:
+  - GlobalDataStore:OnUpdate
+  check:
+    type: method_deprecation_status
+    class: GlobalDataStore
+    member: OnUpdate
+    expected: deprecated
+  verified: 2026-12-30
+- id: datastore-removeversionasync-deprecated
+  claim: DataStore:RemoveVersionAsync is deprecated
+  files:
+  - path: skills/core/roblox-data/SKILL.md
+  teaching_needles:
+  - DataStore:RemoveVersionAsync
+  check:
+    type: method_deprecation_status
+    class: DataStore
+    member: RemoveVersionAsync
+    expected: deprecated
+  verified: 2026-12-30
+- id: materialvariant-colormap-exists
+  claim: MaterialVariant.ColorMap is a texture property and MaterialVariant has no TexturePack member
+  files:
+  - path: skills/tools/roblox-tooling/SKILL.md
+  teaching_needles:
+  - ColorMap
+  check:
+    type: property_exists
+    class: MaterialVariant
+    property: ColorMap
+  verified: 2026-12-30
+- id: materialvariant-metalnessmap-exists
+  claim: MaterialVariant.MetalnessMap is a texture property
+  files:
+  - path: skills/tools/roblox-tooling/SKILL.md
+  teaching_needles:
+  - MetalnessMap
+  check:
+    type: property_exists
+    class: MaterialVariant
+    property: MetalnessMap
+  verified: 2026-12-30
+- id: materialvariant-normalmap-exists
+  claim: MaterialVariant.NormalMap is a texture property
+  files:
+  - path: skills/tools/roblox-tooling/SKILL.md
+  teaching_needles:
+  - NormalMap
+  check:
+    type: property_exists
+    class: MaterialVariant
+    property: NormalMap
+  verified: 2026-12-30
+- id: materialvariant-roughnessmap-exists
+  claim: MaterialVariant.RoughnessMap is a texture property
+  files:
+  - path: skills/tools/roblox-tooling/SKILL.md
+  teaching_needles:
+  - RoughnessMap
+  check:
+    type: property_exists
+    class: MaterialVariant
+    property: RoughnessMap
+  verified: 2026-12-30
